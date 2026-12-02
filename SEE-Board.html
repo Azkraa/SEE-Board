@@ -777,6 +777,100 @@ a { color: var(--brand-blue); text-decoration: none; }
   text-align: center; padding: 40px 20px; color: var(--text-muted);
   background: var(--bg-surface); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg);
 }
+
+/* Auth, Upload & Approval */
+.ap-none { background: var(--bg-subtle); color: var(--text-muted); }
+.ap-pending { background: var(--warning-bg); color: var(--warning-fg); }
+.ap-revision { background: var(--danger-bg); color: var(--danger-fg); }
+.ap-approved { background: var(--status-published-bg); color: var(--status-published-fg); }
+
+.auth-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: var(--radius-md); font-size: 12px; font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #fff;
+}
+.auth-pill.is-approver {
+  background: #FEF3C7; color: #92400E; border-color: #F59E0B;
+}
+.auth-pill.is-team {
+  background: #D1FAE5; color: #065F46; border-color: #10B981;
+}
+
+.upload-zone {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  text-align: center;
+  background: var(--bg-subtle);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.upload-zone:hover, .upload-zone.drag-over {
+  border-color: var(--brand-blue);
+  background: var(--accent-bg);
+}
+.design-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.design-thumb {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  aspect-ratio: 4 / 5;
+  cursor: zoom-in;
+}
+.design-thumb img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.design-thumb-del {
+  position: absolute; top: 4px; right: 4px;
+  width: 22px; height: 22px; border-radius: 99px; border: none;
+  background: rgba(15,23,42,0.75); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 12px;
+}
+.design-thumb-del:hover { background: #DC2626; }
+.design-thumb-num {
+  position: absolute; bottom: 4px; left: 4px;
+  padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700;
+  background: rgba(15,23,42,0.75); color: #fff;
+}
+
+.approval-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  background: var(--bg-subtle);
+  margin-top: 8px;
+}
+.approval-box.is-approved { border-color: #10B981; background: rgba(16, 185, 129, 0.08); }
+.approval-box.is-pending { border-color: #F59E0B; background: rgba(245, 158, 11, 0.08); }
+.approval-box.is-revision { border-color: #EF4444; background: rgba(239, 68, 68, 0.08); }
+
+.approval-card {
+  display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 18px;
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 16px; margin-bottom: 14px;
+  box-shadow: var(--shadow-xs);
+}
+@media (max-width: 820px) { .approval-card { grid-template-columns: 1fr; } }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 250;
+  background: rgba(2, 6, 23, 0.88);
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: min(92vw, 900px); max-height: 78vh;
+  border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  background: #fff;
+}
 </style>
 </head>
 <body>
@@ -813,9 +907,13 @@ a { color: var(--brand-blue); text-decoration: none; }
         <button class="btn btn-glass btn-sm" id="btnTeamModal" title="Kelola anggota tim & PIC">
           <i class="ti ti-users" aria-hidden="true"></i>Tim
         </button>
-        <button class="btn btn-glass btn-sm" id="btnDataModal" title="Publish perubahan ke web, sync & backup JSON/CSV">
-          <i class="ti ti-cloud-upload" aria-hidden="true"></i>Sync / Publish
+        <button class="btn btn-glass btn-sm" id="btnDataModal" title="Koneksi Google Apps Script, Publish & Backup">
+          <i class="ti ti-cloud-upload" aria-hidden="true"></i>Server / Sync
           <span id="dirtyDot" style="display:none;width:7px;height:7px;border-radius:99px;background:#EFA300" title="Ada perubahan lokal yang belum di-publish"></span>
+        </button>
+        <button class="auth-pill" id="btnAuth" title="Login Anggota Tim atau Approver (Eric Sanjaya)">
+          <i class="ti ti-login" aria-hidden="true"></i>
+          <span id="authLabel">Login</span>
         </button>
         <button class="btn btn-glass btn-icon btn-sm" id="btnTheme" title="Ganti tema Terang/Gelap" aria-label="Ganti tema">
           <i class="ti ti-moon" id="themeIcon" aria-hidden="true"></i>
@@ -845,6 +943,7 @@ a { color: var(--brand-blue); text-decoration: none; }
       <button class="tab" data-tab="timeline"><i class="ti ti-list-details"></i>Jadwal &amp; Fase</button>
       <button class="tab" data-tab="calendar"><i class="ti ti-calendar-month"></i>Kalender</button>
       <button class="tab" data-tab="sketches"><i class="ti ti-pencil"></i>Sketsa &amp; Brief</button>
+      <button class="tab" data-tab="approval"><i class="ti ti-rosette-discount-check"></i>Desain &amp; Approval <span class="tab-badge" id="cntApproval">0</span></button>
       <button class="tab" data-tab="brand"><i class="ti ti-palette"></i>Brand &amp; Grid IG</button>
     </nav>
   </div>
@@ -867,6 +966,13 @@ a { color: var(--brand-blue); text-decoration: none; }
     </select>
     <select class="select-ctrl" id="fStatus" aria-label="Filter status">
       <option value="all">Semua Status</option>
+    </select>
+    <select class="select-ctrl" id="fApproval" aria-label="Filter approval">
+      <option value="all">Semua Approval</option>
+      <option value="pending">Menunggu Approval</option>
+      <option value="approved">Disetujui Eric</option>
+      <option value="revision">Perlu Revisi</option>
+      <option value="none">Belum Diajukan</option>
     </select>
     <select class="select-ctrl" id="fPic" aria-label="Filter PIC">
       <option value="all">Semua PIC</option>
@@ -914,6 +1020,21 @@ a { color: var(--brand-blue); text-decoration: none; }
   <div class="drawer-foot" id="modalFoot"></div>
 </div>
 
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div style="display:flex;justify-content:space-between;align-items:center;width:min(92vw,900px);color:#fff;margin-bottom:10px;gap:10px">
+    <div id="lbTitle" style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Preview Desain</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a id="lbDriveLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-glass" style="display:none"><i class="ti ti-external-link"></i>Buka di Drive</a>
+      <button class="btn btn-sm btn-glass" id="lbPrev"><i class="ti ti-chevron-left"></i></button>
+      <button class="btn btn-sm btn-glass" id="lbNext"><i class="ti ti-chevron-right"></i></button>
+      <button class="btn btn-sm btn-glass" id="lbClose"><i class="ti ti-x"></i></button>
+    </div>
+  </div>
+  <img id="lbImg" src="" alt="Preview desain final">
+  <div id="lbMeta" style="color:#CBD5E1;font-size:12px;margin-top:8px"></div>
+</div>
+
 <!-- TOAST -->
 <div class="toast" id="toast"><i class="ti ti-check" style="color:#34D399"></i><span id="toastMsg"></span></div>
 
@@ -928,6 +1049,18 @@ a { color: var(--brand-blue); text-decoration: none; }
   const GH_DATA_PATH = 'data.json';
   const GH_TOKEN_KEY = 'see27_gh_token';
   const SERVER_SYNC_KEY = 'see27_server_rev';
+  const GAS_URL_KEY = 'see27_gas_url';
+  const AUTH_TOKEN_KEY = 'see27_auth_token';
+  const AUTH_USER_KEY = 'see27_auth_user';
+  const APPROVER_NAME = 'Eric Sanjaya';
+  const DEFAULT_GAS_URL = '';
+
+  const APPROVAL_META = {
+    none: { label: 'Belum Diajukan', cls: 'ap-none', icon: 'ti-clock-pause' },
+    pending: { label: 'Menunggu Approval Eric', cls: 'ap-pending', icon: 'ti-hourglass-high' },
+    revision: { label: 'Perlu Revisi', cls: 'ap-revision', icon: 'ti-alert-circle' },
+    approved: { label: 'Disetujui Eric Sanjaya', cls: 'ap-approved', icon: 'ti-rosette-discount-check' }
+  };
 
   const PHASES = [
     { id: 0, name: 'Teaser', range: 'H-45 sampai H-36', color: '#7C3AED' },
@@ -1010,11 +1143,13 @@ a { color: var(--brand-blue); text-decoration: none; }
   // App State
   let state = loadState();
   let activeTab = 'dashboard';
-  let filters = { q: '', phase: 'all', format: 'all', status: 'all', pic: 'all', overdue: false };
+  let filters = { q: '', phase: 'all', format: 'all', status: 'all', approval: 'all', pic: 'all', overdue: false };
   let collapsedPhases = {};
   let calYear = 2026, calMonth = 11; // Dec 2026 (0-indexed: 11)
   let currentDrawerId = null;
   let dragItemId = null;
+  let lbItems = [];
+  let lbIndex = 0;
 
   const MONTHS_ID = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
   const MONTHS_FULL = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -1065,16 +1200,35 @@ a { color: var(--brand-blue); text-decoration: none; }
         caption: d[9],
         assetLink: '',
         subtasks: DEFAULT_SUBTASKS.map((t, k) => ({ text: t, done: k < checkedCount })),
-        comments: []
+        comments: [],
+        designs: [],
+        approvalStatus: status === 'published' ? 'approved' : 'none',
+        approvalBy: status === 'published' ? APPROVER_NAME : '',
+        approvalAt: '',
+        approvalNote: ''
       };
     });
 
     return {
-      version: 2,
+      version: 3,
       eventDate: '2027-01-14',
       theme: 'light',
       team: DEFAULT_TEAM.map(m => ({ ...m })),
       items
+    };
+  }
+
+  function normalizeItem(it) {
+    return {
+      ...it,
+      slides: Array.isArray(it.slides) ? it.slides : [],
+      subtasks: Array.isArray(it.subtasks) ? it.subtasks : DEFAULT_SUBTASKS.map(t => ({ text: t, done: false })),
+      comments: Array.isArray(it.comments) ? it.comments : [],
+      designs: Array.isArray(it.designs) ? it.designs : [],
+      approvalStatus: it.approvalStatus || (it.status === 'published' ? 'approved' : 'none'),
+      approvalBy: it.approvalBy || '',
+      approvalAt: it.approvalAt || '',
+      approvalNote: it.approvalNote || ''
     };
   }
 
@@ -1083,10 +1237,112 @@ a { color: var(--brand-blue); text-decoration: none; }
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.items)) return parsed;
+        if (parsed && Array.isArray(parsed.items)) {
+          parsed.items = parsed.items.map(normalizeItem);
+          return parsed;
+        }
       }
     } catch {}
     return buildSeedState();
+  }
+
+  function getGasUrl() {
+    try {
+      return (localStorage.getItem(GAS_URL_KEY) || DEFAULT_GAS_URL || '').trim();
+    } catch {
+      return DEFAULT_GAS_URL;
+    }
+  }
+
+  function getAuth() {
+    try {
+      const token = localStorage.getItem(AUTH_TOKEN_KEY) || '';
+      const user = JSON.parse(localStorage.getItem(AUTH_USER_KEY) || 'null');
+      if (token && user && user.name) return { token, ...user };
+    } catch {}
+    return null;
+  }
+
+  function setAuth(token, user) {
+    try {
+      if (token && user) {
+        localStorage.setItem(AUTH_TOKEN_KEY, token);
+        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
+      } else {
+        localStorage.removeItem(AUTH_TOKEN_KEY);
+        localStorage.removeItem(AUTH_USER_KEY);
+      }
+    } catch {}
+    updateAuthUI();
+  }
+
+  function isLoggedIn() {
+    return !!getAuth();
+  }
+
+  function isApprover() {
+    const a = getAuth();
+    return !!a && a.role === 'approver' && a.name === APPROVER_NAME;
+  }
+
+  function requireAuth(msg = 'Silakan login terlebih dahulu untuk menyimpan perubahan.') {
+    if (!getGasUrl()) return true;
+    if (isLoggedIn()) return true;
+    showToast(msg);
+    openLoginModal();
+    return false;
+  }
+
+  async function gasGet(action) {
+    const url = getGasUrl();
+    if (!url) throw new Error('Google Apps Script belum terhubung');
+    const sep = url.includes('?') ? '&' : '?';
+    const res = await fetch(url + sep + 'action=' + encodeURIComponent(action) + '&t=' + Date.now(), {
+      method: 'GET',
+      redirect: 'follow'
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  }
+
+  async function gasPost(payload) {
+    const url = getGasUrl();
+    if (!url) throw new Error('Google Apps Script belum terhubung');
+    const auth = getAuth();
+    const res = await fetch(url, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ ...payload, token: payload.token !== undefined ? payload.token : (auth ? auth.token : '') })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    if (json && json.code === 401) {
+      setAuth(null, null);
+      openLoginModal('approver');
+    }
+    return json;
+  }
+
+  async function verifyStoredSession() {
+    const url = getGasUrl();
+    const auth = getAuth();
+    if (!url || !auth) return;
+    try {
+      const res = await gasPost({ action: 'verifySession', token: auth.token });
+      if (!res.ok) setAuth(null, null);
+      else setAuth(auth.token, res.session);
+    } catch {}
+  }
+
+  async function pushGasItem(item) {
+    if (!getGasUrl() || !isLoggedIn()) return;
+    try {
+      const res = await gasPost({ action: 'upsertItem', item });
+      if (!res.ok) showToast(res.error || 'Gagal sinkron ke Google Sheets');
+    } catch (e) {
+      showToast('Gagal koneksi ke server: ' + e.message);
+    }
   }
 
   function saveState(markDirty = true) {
@@ -1104,6 +1360,30 @@ a { color: var(--brand-blue); text-decoration: none; }
   }
 
   async function syncFromServer(manual = false) {
+    const gasUrl = getGasUrl();
+    if (gasUrl) {
+      try {
+        const resp = await gasGet('board');
+        if (resp && resp.ok && resp.data && Array.isArray(resp.data.items) && resp.data.items.length > 0) {
+          state = {
+            version: 3,
+            updatedAt: resp.data.updatedAt || '',
+            eventDate: resp.data.eventDate || state.eventDate || '2027-01-14',
+            theme: state.theme || 'light',
+            dirty: false,
+            team: (resp.data.team && resp.data.team.length) ? resp.data.team : state.team,
+            items: resp.data.items.map(normalizeItem)
+          };
+          saveState(false);
+          render();
+          if (manual) showToast('Data tersinkron dari Google Sheets!');
+          return true;
+        }
+      } catch (e) {
+        if (manual) showToast('Gagal sync dari Google Apps Script: ' + e.message);
+      }
+    }
+
     try {
       const res = await fetch('./' + GH_DATA_PATH + '?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) return false;
@@ -1115,13 +1395,13 @@ a { color: var(--brand-blue); text-decoration: none; }
 
       if (manual || !state.dirty) {
         state = {
-          version: 2,
+          version: 3,
           updatedAt: remoteRev,
           eventDate: remote.eventDate || state.eventDate || '2027-01-14',
           theme: state.theme || 'light',
           dirty: false,
           team: remote.team,
-          items: remote.items
+          items: remote.items.map(normalizeItem)
         };
         saveState(false);
         if (remoteRev) localStorage.setItem(SERVER_SYNC_KEY, remoteRev);
@@ -1130,7 +1410,7 @@ a { color: var(--brand-blue); text-decoration: none; }
         else if (remoteRev && lastRev && remoteRev !== lastRev) showToast('Data tim terbaru disinkronkan dari web!');
         return true;
       } else if (remoteRev && remoteRev !== lastRev) {
-        showToast('Ada update baru di web. Buka Sync / Publish untuk muat ulang.');
+        showToast('Ada update baru di web. Buka Server / Sync untuk muat ulang.');
       }
     } catch {}
     return false;
@@ -1336,6 +1616,7 @@ a { color: var(--brand-blue); text-decoration: none; }
         if (filters.phase !== 'all' && it.phase !== Number(filters.phase)) return false;
         if (filters.format !== 'all' && it.format !== filters.format) return false;
         if (filters.status !== 'all' && it.status !== filters.status) return false;
+        if (filters.approval !== 'all' && (it.approvalStatus || 'none') !== filters.approval) return false;
         if (filters.pic === 'unassigned' && it.pic) return false;
         if (filters.pic !== 'all' && filters.pic !== 'unassigned' && it.pic !== filters.pic) return false;
         if (filters.overdue && !isOverdue(it)) return false;
@@ -1349,7 +1630,7 @@ a { color: var(--brand-blue); text-decoration: none; }
   }
 
   function hasActiveFilter() {
-    return filters.q || filters.phase !== 'all' || filters.format !== 'all' || filters.status !== 'all' || filters.pic !== 'all' || filters.overdue;
+    return filters.q || filters.phase !== 'all' || filters.format !== 'all' || filters.status !== 'all' || filters.approval !== 'all' || filters.pic !== 'all' || filters.overdue;
   }
 
   function populateFilterSelects() {
@@ -1378,7 +1659,28 @@ a { color: var(--brand-blue); text-decoration: none; }
     ic.className = state.theme === 'dark' ? 'ti ti-sun' : 'ti ti-moon';
   }
 
+  function updateAuthUI() {
+    const btn = document.getElementById('btnAuth');
+    const lbl = document.getElementById('authLabel');
+    if (!btn || !lbl) return;
+    const auth = getAuth();
+    btn.classList.remove('is-approver', 'is-team');
+    if (!auth) {
+      btn.querySelector('i').className = 'ti ti-login';
+      lbl.textContent = 'Login';
+    } else if (auth.role === 'approver') {
+      btn.classList.add('is-approver');
+      btn.querySelector('i').className = 'ti ti-rosette-discount-check';
+      lbl.textContent = auth.name + ' (Approver)';
+    } else {
+      btn.classList.add('is-team');
+      btn.querySelector('i').className = 'ti ti-user-check';
+      lbl.textContent = auth.name + ' (Tim)';
+    }
+  }
+
   function updateHeader() {
+    updateAuthUI();
     const evInput = document.getElementById('evDate');
     if (evInput.value !== state.eventDate) evInput.value = state.eventDate;
 
@@ -1389,15 +1691,18 @@ a { color: var(--brand-blue); text-decoration: none; }
     const total = state.items.length;
     const pub = state.items.filter(i => i.status === 'published').length;
     const wip = state.items.filter(i => i.status !== 'published' && i.status !== 'idea').length;
+    const pendAp = state.items.filter(i => i.approvalStatus === 'pending').length;
     const pct = total ? Math.round((pub / total) * 100) : 0;
 
     document.getElementById('topProgressFill').style.width = pct + '%';
     document.getElementById('topProgressText').textContent = `${pub} / ${total} konten terbit (${pct}%)`;
-    document.getElementById('topWipText').textContent = `${wip} dalam produksi/review`;
+    document.getElementById('topWipText').textContent = `${wip} dalam proses • ${pendAp} menunggu approval`;
 
     const overCnt = state.items.filter(isOverdue).length;
     document.getElementById('overdueCount').textContent = overCnt;
     document.getElementById('cntKanban').textContent = total;
+    const cntAp = document.getElementById('cntApproval');
+    if (cntAp) cntAp.textContent = pendAp;
     const dot = document.getElementById('dirtyDot');
     if (dot) dot.style.display = state.dirty ? 'inline-block' : 'none';
     document.getElementById('fOverdue').classList.toggle('active', filters.overdue);
@@ -1407,21 +1712,231 @@ a { color: var(--brand-blue); text-decoration: none; }
 
   // Status & PIC quick mutations
   function setItemStatus(id, newStatus) {
+    if (!requireAuth()) return;
     const it = state.items.find(x => x.id === id);
     if (!it) return;
     it.status = newStatus;
     if (newStatus === 'published') it.subtasks.forEach(s => s.done = true);
     saveState();
+    pushGasItem(it);
     render();
     showToast(`Status "${it.title.slice(0, 26)}..." → ${getStatus(newStatus).label}`);
   }
 
   function setItemPic(id, picId) {
+    if (!requireAuth()) return;
     const it = state.items.find(x => x.id === id);
     if (!it) return;
     it.pic = picId;
     saveState();
+    pushGasItem(it);
     render();
+  }
+
+  function approvalBadge(item, showNone = false) {
+    const st = item.approvalStatus || 'none';
+    if (st === 'none' && !showNone) return '';
+    const m = APPROVAL_META[st] || APPROVAL_META.none;
+    return `<span class="pill ${m.cls}"><i class="ti ${m.icon}"></i>${esc(m.label)}</span>`;
+  }
+
+  function designImgTag(d, cls = '') {
+    const src = esc(d.url || d.dataUrl || '');
+    const fb = d.thumbUrl ? ` onerror="this.onerror=null;this.src='${esc(d.thumbUrl)}'"` : '';
+    return `<img src="${src}" alt="${esc(d.name || 'Desain')}" class="${cls}"${fb}>`;
+  }
+
+  function openLightbox(designs, index = 0) {
+    if (!designs || !designs.length) return;
+    lbItems = designs;
+    lbIndex = Math.max(0, Math.min(index, designs.length - 1));
+    renderLightbox();
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function renderLightbox() {
+    const d = lbItems[lbIndex];
+    if (!d) return;
+    const img = document.getElementById('lbImg');
+    img.onerror = d.thumbUrl ? () => { img.onerror = null; img.src = d.thumbUrl; } : null;
+    img.src = d.url || d.dataUrl || '';
+    document.getElementById('lbTitle').textContent = `${d.name || 'Desain'} (${lbIndex + 1}/${lbItems.length})`;
+    document.getElementById('lbMeta').textContent = `Diupload oleh ${d.uploadedBy || 'Tim'}${d.uploadedAt ? ' • ' + new Date(d.uploadedAt).toLocaleString('id-ID') : ''}`;
+    const drv = document.getElementById('lbDriveLink');
+    if (d.driveUrl) { drv.href = d.driveUrl; drv.style.display = 'inline-flex'; }
+    else drv.style.display = 'none';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  function compressImageFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Gagal membaca file'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Format gambar tidak didukung'));
+        img.onload = () => {
+          const maxDim = 1600;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const scale = maxDim / Math.max(w, h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const keepPng = file.type === 'image/png' && file.size <= 900 * 1024;
+          const outMime = keepPng ? 'image/png' : 'image/jpeg';
+          const dataUrl = keepPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.86);
+          const base64Data = dataUrl.split(',')[1];
+          resolve({
+            fileName: file.name,
+            mimeType: outMime,
+            base64Data,
+            dataUrl
+          });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleUploadDesigns(itemId, fileList, progressEl) {
+    if (!requireAuth('Login sebagai Anggota Tim atau Approver untuk upload desain.')) return;
+    const it = state.items.find(x => x.id === itemId);
+    if (!it || !fileList || !fileList.length) return;
+    const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+    if (!files.length) { showToast('Pilih file gambar (PNG, JPG, WebP)'); return; }
+
+    const gasUrl = getGasUrl();
+    const auth = getAuth();
+    const uploader = (auth && auth.name) || (getMember(it.pic) || {}).name || 'Tim Desain';
+
+    for (let idx = 0; idx < files.length; idx++) {
+      if (progressEl) progressEl.textContent = `Memproses & upload ${idx + 1}/${files.length}...`;
+      const comp = await compressImageFile(files[idx]);
+
+      if (gasUrl) {
+        const res = await gasPost({
+          action: 'uploadDesign',
+          itemId: it.id,
+          hLabel: hLabel(it.h),
+          itemTitle: it.title,
+          fileName: comp.fileName,
+          mimeType: comp.mimeType,
+          base64Data: comp.base64Data
+        });
+        if (!res.ok) {
+          if (progressEl) progressEl.textContent = '';
+          showToast(res.error || 'Upload ke Google Drive gagal');
+          return;
+        }
+        if (res.data && Array.isArray(res.data.items)) {
+          state.items = res.data.items.map(normalizeItem);
+        } else if (res.design) {
+          it.designs.push(res.design);
+        }
+      } else {
+        it.designs.push({
+          id: 'loc_' + Date.now() + '_' + idx,
+          name: comp.fileName,
+          url: comp.dataUrl,
+          uploadedBy: uploader + ' (Lokal)',
+          uploadedAt: new Date().toISOString()
+        });
+        if (it.approvalStatus !== 'approved') {
+          it.approvalStatus = 'pending';
+          if (it.status !== 'published') it.status = 'review';
+        }
+      }
+    }
+
+    if (progressEl) progressEl.textContent = '';
+    saveState(!gasUrl);
+    render();
+    if (currentDrawerId === itemId) openDrawer(itemId);
+    showToast(gasUrl ? 'Desain berhasil diupload ke Google Drive!' : 'Preview desain disimpan lokal (hubungkan Apps Script agar tersimpan ke Drive)');
+  }
+
+  async function handleDeleteDesign(itemId, designId) {
+    if (!requireAuth()) return;
+    const it = state.items.find(x => x.id === itemId);
+    if (!it) return;
+    if (getGasUrl()) {
+      const res = await gasPost({ action: 'deleteDesign', itemId, designId });
+      if (!res.ok) { showToast(res.error || 'Gagal menghapus desain'); return; }
+      if (res.data && Array.isArray(res.data.items)) state.items = res.data.items.map(normalizeItem);
+      saveState(false);
+    } else {
+      it.designs = it.designs.filter(d => d.id !== designId && d.fileId !== designId);
+      if (it.designs.length === 0 && it.approvalStatus === 'pending') it.approvalStatus = 'none';
+      saveState();
+    }
+    render();
+    if (currentDrawerId === itemId) openDrawer(itemId);
+    showToast('Desain dihapus');
+  }
+
+  async function submitForApproval(itemId, note = '') {
+    if (!requireAuth()) return;
+    const it = state.items.find(x => x.id === itemId);
+    if (!it) return;
+    if (!it.designs.length && !it.assetLink) {
+      showToast('Upload desain gambar atau isi link video/Drive terlebih dahulu.');
+      return;
+    }
+    if (getGasUrl()) {
+      const res = await gasPost({ action: 'submitApproval', itemId, note });
+      if (!res.ok) { showToast(res.error || 'Gagal mengajukan approval'); return; }
+      if (res.data && Array.isArray(res.data.items)) state.items = res.data.items.map(normalizeItem);
+      saveState(false);
+    } else {
+      it.approvalStatus = 'pending';
+      it.approvalNote = note;
+      if (it.status !== 'published') it.status = 'review';
+      saveState();
+    }
+    render();
+    if (currentDrawerId === itemId) openDrawer(itemId);
+    showToast('Diajukan untuk approval Eric Sanjaya!');
+  }
+
+  async function decideApproval(itemId, decision, note = '') {
+    if (!isApprover()) {
+      showToast('Hanya Eric Sanjaya yang berhak melakukan approval!');
+      openLoginModal('approver');
+      return;
+    }
+    if (decision === 'revision' && !note.trim()) {
+      showToast('Tuliskan catatan revisi agar desainer tahu bagian yang perlu diperbaiki.');
+      return;
+    }
+    const it = state.items.find(x => x.id === itemId);
+    if (!it) return;
+
+    if (getGasUrl()) {
+      const res = await gasPost({ action: 'approveDesign', itemId, decision, note });
+      if (!res.ok) { showToast(res.error || 'Gagal menyimpan approval'); return; }
+      if (res.data && Array.isArray(res.data.items)) state.items = res.data.items.map(normalizeItem);
+      saveState(false);
+    } else {
+      it.approvalStatus = decision;
+      it.approvalBy = APPROVER_NAME;
+      it.approvalAt = new Date().toISOString();
+      it.approvalNote = note.trim();
+      if (it.status !== 'published') it.status = decision === 'approved' ? 'ready' : 'design';
+      saveState();
+    }
+    render();
+    if (currentDrawerId === itemId) openDrawer(itemId);
+    showToast(decision === 'approved' ? 'Desain disetujui oleh Eric Sanjaya!' : 'Status diubah ke Perlu Revisi');
   }
 
   function subtaskProgress(item) {
@@ -1453,6 +1968,8 @@ a { color: var(--brand-blue); text-decoration: none; }
     const pub = items.filter(i => i.status === 'published').length;
     const wip = items.filter(i => ['design', 'review', 'ready'].includes(i.status)).length;
     const readyCnt = items.filter(i => i.status === 'ready' || i.status === 'review').length;
+    const pendingApList = items.filter(i => i.approvalStatus === 'pending').sort((a, b) => b.h - a.h);
+    const approvedCnt = items.filter(i => i.approvalStatus === 'approved').length;
     const overdueList = items.filter(isOverdue).sort((a, b) => b.h - a.h);
     const todayMs = todayMidnight().getTime();
     const upcoming = items
@@ -1466,17 +1983,17 @@ a { color: var(--brand-blue); text-decoration: none; }
         <div class="kpi-card">
           <div class="kpi-label"><span>Konten Terbit</span><i class="ti ti-circle-check" style="color:#059669;font-size:18px"></i></div>
           <div class="kpi-val">${pub} <span style="font-size:15px;font-weight:500;color:var(--text-muted)">/ ${total}</span></div>
-          <div class="kpi-sub">${total ? Math.round(pub / total * 100) : 0}% dari target kampanye Expo 2027</div>
+          <div class="kpi-sub">${total ? Math.round(pub / total * 100) : 0}% terbit &bull; ${approvedCnt} disetujui Eric</div>
         </div>
-        <div class="kpi-card clickable" id="kpiWip">
-          <div class="kpi-label"><span>Sedang Berjalan (WIP)</span><i class="ti ti-loader-2" style="color:#2563EB;font-size:18px"></i></div>
-          <div class="kpi-val">${wip}</div>
-          <div class="kpi-sub">${readyCnt} menunggu review / siap posting</div>
+        <div class="kpi-card clickable" id="kpiApproval">
+          <div class="kpi-label"><span>Menunggu Approval Eric</span><i class="ti ti-rosette-discount-check" style="color:#D97706;font-size:18px"></i></div>
+          <div class="kpi-val" style="color:${pendingApList.length ? '#D97706' : 'inherit'}">${pendingApList.length}</div>
+          <div class="kpi-sub">${pendingApList.length ? 'Klik untuk buka antrean Desain & Approval' : 'Tidak ada antrean approval'}</div>
         </div>
         <div class="kpi-card clickable" id="kpiOverdue">
           <div class="kpi-label"><span>Terlambat / Lewat Jadwal</span><i class="ti ti-alert-triangle" style="color:${overdueList.length ? '#DC2626' : '#64748B'};font-size:18px"></i></div>
           <div class="kpi-val" style="color:${overdueList.length ? '#DC2626' : 'inherit'}">${overdueList.length}</div>
-          <div class="kpi-sub">${overdueList.length ? 'Klik untuk filter konten terlambat' : 'Semua jadwal masih aman'}</div>
+          <div class="kpi-sub">${overdueList.length ? 'Klik untuk filter konten terlambat' : `${wip} dalam proses (${readyCnt} review/siap)`}</div>
         </div>
         <div class="kpi-card clickable" id="kpiNext" data-id="${nextUp ? nextUp.id : ''}">
           <div class="kpi-label"><span>Prioritas Terdekat</span><i class="ti ti-arrow-right-circle" style="color:#EFA300;font-size:18px"></i></div>
@@ -1564,29 +2081,38 @@ a { color: var(--brand-blue); text-decoration: none; }
 
         <div class="panel">
           <div class="panel-title">
-            <span><i class="ti ti-eye-check" style="color:#D97706;margin-right:6px"></i>Perlu Review / Tindakan Segera</span>
-            <button class="btn btn-sm" id="dashGoKanban">Buka Kanban</button>
+            <span><i class="ti ti-rosette-discount-check" style="color:#D97706;margin-right:6px"></i>Antrean Approval Eric Sanjaya</span>
+            <button class="btn btn-sm" id="dashGoApproval">Buka Approval</button>
           </div>
           ${(() => {
-            const actionItems = items
-              .filter(i => i.status === 'review' || i.status === 'ready' || isOverdue(i))
-              .sort((a, b) => b.h - a.h)
-              .slice(0, 6);
-            if (!actionItems.length) return '<div style="font-size:13px;color:var(--text-muted)">Semua aman, tidak ada item tertunda atau menunggu review.</div>';
-            return actionItems.map(it => {
-              const st = getStatus(it.status);
-              return `
-                <div class="mini-item" data-open="${it.id}">
-                  <span class="pill pill-mono pill-neutral">${hLabel(it.h)}</span>
-                  <div style="flex:1;min-width:0">
-                    <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.title)}</div>
-                    <div style="font-size:11px;color:var(--text-muted)">${fmtDateShort(itemDate(it.h))} &bull; ${it.format}</div>
+            if (!pendingApList.length) {
+              const fallback = items.filter(i => i.status === 'review' || i.status === 'ready' || isOverdue(i)).sort((a, b) => b.h - a.h).slice(0, 5);
+              if (!fallback.length) return '<div style="font-size:13px;color:var(--text-muted)">Belum ada desain yang menunggu approval Eric Sanjaya.</div>';
+              return fallback.map(it => {
+                const st = getStatus(it.status);
+                return `
+                  <div class="mini-item" data-open="${it.id}">
+                    <span class="pill pill-mono pill-neutral">${hLabel(it.h)}</span>
+                    <div style="flex:1;min-width:0">
+                      <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.title)}</div>
+                      <div style="font-size:11px;color:var(--text-muted)">${fmtDateShort(itemDate(it.h))} &bull; ${it.format}</div>
+                    </div>
+                    ${deadlineBadge(it)}
+                    <span class="pill ${st.cls}">${esc(st.label)}</span>
                   </div>
-                  ${deadlineBadge(it)}
-                  <span class="pill ${st.cls}">${esc(st.label)}</span>
+                `;
+              }).join('');
+            }
+            return pendingApList.slice(0, 6).map(it => `
+              <div class="mini-item" data-open="${it.id}">
+                <span class="pill pill-mono pill-neutral">${hLabel(it.h)}</span>
+                <div style="flex:1;min-width:0">
+                  <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.title)}</div>
+                  <div style="font-size:11px;color:var(--text-muted)">${it.designs.length} file desain &bull; ${fmtDateShort(itemDate(it.h))}</div>
                 </div>
-              `;
-            }).join('');
+                ${approvalBadge(it)}
+              </div>
+            `).join('');
           })()}
         </div>
       </div>
@@ -1602,12 +2128,12 @@ a { color: var(--brand-blue); text-decoration: none; }
       filters.overdue = true;
       switchTab('timeline');
     };
-    document.getElementById('kpiWip').onclick = () => switchTab('kanban');
+    document.getElementById('kpiApproval').onclick = () => switchTab('approval');
     const kpiNext = document.getElementById('kpiNext');
     if (kpiNext.dataset.id) kpiNext.onclick = () => openDrawer(Number(kpiNext.dataset.id));
     document.getElementById('dashManageTeam').onclick = openTeamModal;
     document.getElementById('dashGoTimeline').onclick = () => switchTab('timeline');
-    document.getElementById('dashGoKanban').onclick = () => switchTab('kanban');
+    document.getElementById('dashGoApproval').onclick = () => switchTab('approval');
   }
 
   // ==================== VIEW 2: KANBAN BOARD ====================
@@ -1645,13 +2171,15 @@ a { color: var(--brand-blue); text-decoration: none; }
                       ${deadlineBadge(it)}
                     </div>
                     <div class="kb-card-title">${esc(it.title)}</div>
-                    <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:11px;color:var(--text-muted)">
+                    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:11px;color:var(--text-muted);flex-wrap:wrap">
                       <span class="kb-dot" style="background:${ph.color};width:7px;height:7px"></span>
                       <span>${fmtDateShort(itemDate(it.h))}</span>
                       <span>&bull;</span>
                       <span><i class="ti ti-checkbox"></i> ${sub.dn}/${sub.tot}</span>
+                      ${it.designs && it.designs.length ? `<span>&bull; <i class="ti ti-photo-check"></i> ${it.designs.length}</span>` : ''}
                       ${it.priority === 'high' ? '<span style="color:#DC2626;font-weight:700">&bull; Penting</span>' : ''}
                     </div>
+                    ${it.approvalStatus && it.approvalStatus !== 'none' ? `<div style="margin-bottom:8px">${approvalBadge(it)}</div>` : ''}
                     <div class="kb-card-foot">
                       ${avatarBadge(it.pic, true)}
                       <div class="kb-move-btns">
@@ -1780,8 +2308,10 @@ a { color: var(--brand-blue); text-decoration: none; }
                         <div style="font-weight:600;font-size:13px;cursor:pointer;${it.status==='published'?'text-decoration:line-through;color:var(--text-muted)':''}" data-open="${it.id}">
                           ${esc(it.title)}
                         </div>
-                        <div style="font-size:11px;color:var(--text-muted);margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden">
-                          ${esc(it.notes)}
+                        <div style="display:flex;gap:6px;align-items:center;margin-top:3px;flex-wrap:wrap">
+                          ${approvalBadge(it)}
+                          ${it.designs && it.designs.length ? `<span class="pill pill-neutral"><i class="ti ti-photo-check"></i>${it.designs.length} desain</span>` : ''}
+                          <span style="font-size:11px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px">${esc(it.notes)}</span>
                         </div>
                       </td>
                       <td>
@@ -2013,7 +2543,165 @@ a { color: var(--brand-blue); text-decoration: none; }
     });
   }
 
-  // ==================== VIEW 6: BRAND & GRID IG ====================
+  // ==================== VIEW 6: DESAIN FINAL & APPROVAL ====================
+  function renderApproval(root) {
+    const items = getFilteredItems();
+    const pendingCnt = state.items.filter(i => i.approvalStatus === 'pending').length;
+    const approvedCnt = state.items.filter(i => i.approvalStatus === 'approved').length;
+    const revCnt = state.items.filter(i => i.approvalStatus === 'revision').length;
+    const approverMode = isApprover();
+
+    const bannerHtml = `
+      <div class="panel" style="margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <div style="font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px">
+            <i class="ti ti-rosette-discount-check" style="color:${approverMode ? '#059669' : '#D97706'};font-size:19px"></i>
+            <span>Panel Upload Desain Final &amp; Approval (${esc(APPROVER_NAME)})</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">
+            ${approverMode
+              ? 'Anda login sebagai <b>Eric Sanjaya (Approver)</b>. Anda dapat menyetujui atau meminta revisi pada setiap desain final.'
+              : `Upload desain final untuk direview. Persetujuan resmi hanya dapat dilakukan oleh <b>${esc(APPROVER_NAME)}</b>.`}
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span class="pill ap-pending">Menunggu: ${pendingCnt}</span>
+          <span class="pill ap-revision">Revisi: ${revCnt}</span>
+          <span class="pill ap-approved">Disetujui: ${approvedCnt}</span>
+          ${!approverMode ? `<button class="btn btn-primary btn-sm" id="apLoginEric"><i class="ti ti-lock-open"></i>Login Eric Sanjaya</button>` : ''}
+        </div>
+      </div>
+    `;
+
+    if (!items.length) {
+      root.innerHTML = bannerHtml + `<div class="empty-state"><i class="ti ti-photo-off" style="font-size:32px"></i><div style="margin-top:8px;font-weight:600">Tidak ada konten yang cocok dengan filter</div></div>`;
+      const lg = document.getElementById('apLoginEric');
+      if (lg) lg.onclick = () => openLoginModal('approver');
+      return;
+    }
+
+    // Prioritize pending first, then revision, then others by H-minus
+    const sorted = items.slice().sort((a, b) => {
+      const rank = s => s === 'pending' ? 0 : (s === 'revision' ? 1 : (s === 'approved' ? 3 : 2));
+      const ra = rank(a.approvalStatus), rb = rank(b.approvalStatus);
+      return ra !== rb ? ra - rb : b.h - a.h;
+    });
+
+    root.innerHTML = bannerHtml + sorted.map(it => {
+      const st = getStatus(it.status);
+      const ap = it.approvalStatus || 'none';
+      const designs = it.designs || [];
+      return `
+        <div class="approval-card" data-ap-card="${it.id}">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span class="pill pill-mono pill-neutral">${hLabel(it.h)} &bull; ${fmtDateShort(itemDate(it.h))}</span>
+              <span class="pill ${st.cls}">${esc(st.label)}</span>
+            </div>
+            ${designs.length ? `
+              <div class="design-thumbs" style="grid-template-columns:repeat(auto-fill,minmax(88px,1fr));margin-top:0">
+                ${designs.map((d, idx) => `
+                  <div class="design-thumb" data-zoom="${it.id}:${idx}" title="Klik untuk perbesar ${esc(d.name)}">
+                    ${designImgTag(d)}
+                    <span class="design-thumb-num">${idx + 1}</span>
+                    <button type="button" class="design-thumb-del" data-del-dsn="${it.id}:${esc(d.id || d.fileId)}" title="Hapus gambar"><i class="ti ti-x"></i></button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div style="border:1px dashed var(--border-strong);border-radius:10px;padding:18px;text-align:center;color:var(--text-muted);font-size:12px">
+                <i class="ti ti-photo-plus" style="font-size:24px;display:block;margin-bottom:4px"></i>
+                Belum ada gambar desain final
+              </div>
+            `}
+            <label class="upload-zone" style="display:block;margin-top:8px;padding:9px;font-size:12px">
+              <i class="ti ti-upload"></i> Upload Gambar Finish (PNG/JPG)
+              <input type="file" accept="image/png,image/jpeg,image/webp" multiple data-up-card="${it.id}" style="display:none">
+            </label>
+            <div data-up-prog="${it.id}" style="font-size:11px;color:var(--brand-blue);margin-top:4px"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px">
+                <span class="pill pill-neutral"><i class="ti ${FORMAT_ICONS[it.format] || 'ti-file'}"></i>${it.format}</span>
+                ${approvalBadge(it, true)}
+                ${avatarBadge(it.pic, true)}
+              </div>
+              <h3 style="font-size:16px;font-weight:700;cursor:pointer" data-open="${it.id}">${esc(it.title)}</h3>
+              <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">${esc(it.notes)}</div>
+              ${it.assetLink ? `<div style="margin-top:8px"><a class="btn btn-sm" href="${esc(safeUrl(it.assetLink))}" target="_blank" rel="noopener"><i class="ti ti-video"></i>Buka Link Video / Drive / Canva</a></div>` : ''}
+
+              <div class="approval-box is-${ap}" style="margin-top:10px">
+                <div style="font-size:12px;font-weight:700;margin-bottom:4px">
+                  ${ap === 'approved' ? `Disetujui oleh ${esc(it.approvalBy || APPROVER_NAME)}` :
+                    ap === 'revision' ? `Perlu Revisi (${esc(it.approvalBy || APPROVER_NAME)})` :
+                    ap === 'pending' ? 'Menunggu keputusan Eric Sanjaya' : 'Belum diajukan untuk approval'}
+                  ${it.approvalAt ? `<span style="font-weight:400;color:var(--text-muted)"> &bull; ${new Date(it.approvalAt).toLocaleString('id-ID')}</span>` : ''}
+                </div>
+                ${it.approvalNote ? `<div style="font-size:12px;color:var(--text-primary);margin-bottom:6px">Catatan: "${esc(it.approvalNote)}"</div>` : ''}
+
+                ${approverMode ? `
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+                    <input class="input-ctrl" style="flex:1;min-width:180px" data-ap-note="${it.id}" placeholder="Catatan approval / revisi dari Eric Sanjaya..." value="${esc(it.approvalNote || '')}">
+                    <button class="btn btn-sm" style="background:#059669;border-color:#059669;color:#fff" data-decide="${it.id}:approved"><i class="ti ti-check"></i>Approve</button>
+                    <button class="btn btn-danger btn-sm" data-decide="${it.id}:revision"><i class="ti ti-rotate-clockwise"></i>Revisi</button>
+                  </div>
+                ` : `
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">
+                    ${ap !== 'pending' && ap !== 'approved' ? `<button class="btn btn-primary btn-sm" data-submit-ap="${it.id}"><i class="ti ti-send"></i>Ajukan ke Eric Sanjaya</button>` : ''}
+                    <span style="font-size:11px;color:var(--text-muted)"><i class="ti ti-lock"></i> Tombol Approve khusus akun Eric Sanjaya</span>
+                  </div>
+                `}
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+              <button class="btn btn-sm" data-open="${it.id}"><i class="ti ti-edit"></i>Buka Brief Lengkap</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const lg = document.getElementById('apLoginEric');
+    if (lg) lg.onclick = () => openLoginModal('approver');
+    root.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openDrawer(Number(el.dataset.open)));
+    root.querySelectorAll('[data-zoom]').forEach(el => {
+      el.onclick = e => {
+        if (e.target.closest('[data-del-dsn]')) return;
+        const [id, idx] = el.dataset.zoom.split(':').map(Number);
+        const it = state.items.find(x => x.id === id);
+        if (it) openLightbox(it.designs, idx);
+      };
+    });
+    root.querySelectorAll('[data-del-dsn]').forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        const [id, did] = btn.dataset.delDsn.split(':');
+        if (confirm('Hapus desain ini?')) handleDeleteDesign(Number(id), did);
+      };
+    });
+    root.querySelectorAll('[data-up-card]').forEach(inp => {
+      inp.onchange = () => {
+        const id = Number(inp.dataset.upCard);
+        const prog = root.querySelector(`[data-up-prog="${id}"]`);
+        handleUploadDesigns(id, inp.files, prog);
+      };
+    });
+    root.querySelectorAll('[data-submit-ap]').forEach(btn => {
+      btn.onclick = () => submitForApproval(Number(btn.dataset.submitAp));
+    });
+    root.querySelectorAll('[data-decide]').forEach(btn => {
+      btn.onclick = () => {
+        const [id, dec] = btn.dataset.decide.split(':');
+        const noteEl = root.querySelector(`[data-ap-note="${id}"]`);
+        decideApproval(Number(id), dec, noteEl ? noteEl.value : '');
+      };
+    });
+  }
+
+  // ==================== VIEW 7: BRAND & GRID IG ====================
   function renderBrand(root) {
     const swatches = [
       ['#1B2F6E', 'Navy', 'Headline utama'],
@@ -2213,9 +2901,58 @@ a { color: var(--brand-blue); text-decoration: none; }
       </div>
 
       <div class="field">
-        <label>Link Aset Desain (Canva / Google Drive / Figma)</label>
+        <label>Link Video / Reels / File Mentah (Canva / Google Drive / CapCut)</label>
         <input class="input-ctrl" id="edAsset" placeholder="https://..." value="${esc(it.assetLink || '')}">
       </div>
+
+      <div class="sec-lbl">Desain Final yang Sudah Finish (${(it.designs || []).length})</div>
+      <div class="upload-zone" id="drUploadZone">
+        <i class="ti ti-photo-up" style="font-size:22px;color:var(--brand-blue)"></i>
+        <div style="font-size:12px;font-weight:600;margin-top:4px">Klik atau seret file desain ke sini (PNG, JPG, WebP)</div>
+        <div style="font-size:11px;color:var(--text-muted)">Bisa pilih beberapa gambar sekaligus untuk Carousel</div>
+        <input type="file" id="drUploadInp" accept="image/png,image/jpeg,image/webp" multiple style="display:none">
+      </div>
+      <div id="drUploadProg" style="font-size:12px;color:var(--brand-blue);margin-top:4px"></div>
+      ${(it.designs && it.designs.length) ? `
+        <div class="design-thumbs">
+          ${it.designs.map((d, idx) => `
+            <div class="design-thumb" data-dr-zoom="${idx}" title="Klik untuk perbesar ${esc(d.name)}">
+              ${designImgTag(d)}
+              <span class="design-thumb-num">${idx + 1}</span>
+              <button type="button" class="design-thumb-del" data-dr-del="${esc(d.id || d.fileId)}" title="Hapus"><i class="ti ti-x"></i></button>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      <div class="sec-lbl">Approval Desain (Khusus ${esc(APPROVER_NAME)})</div>
+      ${(() => {
+        const ap = it.approvalStatus || 'none';
+        const approverMode = isApprover();
+        return `
+          <div class="approval-box is-${ap}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              ${approvalBadge(it, true)}
+              ${it.approvalAt ? `<span style="font-size:11px;color:var(--text-muted)">${new Date(it.approvalAt).toLocaleString('id-ID')}</span>` : ''}
+            </div>
+            ${it.approvalNote ? `<div style="font-size:12px;margin-top:6px"><b>Catatan Eric Sanjaya:</b> ${esc(it.approvalNote)}</div>` : ''}
+            ${approverMode ? `
+              <div style="margin-top:10px">
+                <textarea class="textarea-ctrl" rows="2" id="drApNote" placeholder="Catatan approval / poin revisi (wajib diisi jika minta revisi)...">${esc(it.approvalNote || '')}</textarea>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <button type="button" class="btn btn-sm" id="drBtnApprove" style="background:#059669;border-color:#059669;color:#fff"><i class="ti ti-check"></i>Setujui (Approve)</button>
+                  <button type="button" class="btn btn-danger btn-sm" id="drBtnRevise"><i class="ti ti-rotate-clockwise"></i>Minta Revisi</button>
+                </div>
+              </div>
+            ` : `
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
+                ${ap !== 'pending' && ap !== 'approved' ? `<button type="button" class="btn btn-primary btn-sm" id="drBtnSubmitAp"><i class="ti ti-send"></i>Ajukan ke Eric Sanjaya</button>` : ''}
+                <button type="button" class="btn btn-sm" id="drBtnLoginEric"><i class="ti ti-lock"></i>Login Eric Sanjaya untuk Approve</button>
+              </div>
+            `}
+          </div>
+        `;
+      })()}
 
       <div class="sec-lbl">Checklist Produksi</div>
       <div id="drSubtasks">
@@ -2250,23 +2987,63 @@ a { color: var(--brand-blue); text-decoration: none; }
 
     body.querySelectorAll('[data-sub]').forEach(cb => {
       cb.onchange = () => {
+        if (!requireAuth()) { cb.checked = !cb.checked; return; }
         const idx = Number(cb.dataset.sub);
         it.subtasks[idx].done = cb.checked;
         cb.closest('.subtask-row').classList.toggle('done', cb.checked);
         saveState();
+        pushGasItem(it);
         render();
       };
     });
 
+    const upZone = document.getElementById('drUploadZone');
+    const upInp = document.getElementById('drUploadInp');
+    const upProg = document.getElementById('drUploadProg');
+    upZone.onclick = () => upInp.click();
+    upZone.ondragover = e => { e.preventDefault(); upZone.classList.add('drag-over'); };
+    upZone.ondragleave = () => upZone.classList.remove('drag-over');
+    upZone.ondrop = e => {
+      e.preventDefault();
+      upZone.classList.remove('drag-over');
+      handleUploadDesigns(it.id, e.dataTransfer.files, upProg);
+    };
+    upInp.onchange = () => handleUploadDesigns(it.id, upInp.files, upProg);
+
+    body.querySelectorAll('[data-dr-zoom]').forEach(el => {
+      el.onclick = e => {
+        if (e.target.closest('[data-dr-del]')) return;
+        openLightbox(it.designs, Number(el.dataset.drZoom));
+      };
+    });
+    body.querySelectorAll('[data-dr-del]').forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        if (confirm('Hapus gambar desain ini?')) handleDeleteDesign(it.id, btn.dataset.drDel);
+      };
+    });
+
+    const btnSubAp = document.getElementById('drBtnSubmitAp');
+    if (btnSubAp) btnSubAp.onclick = () => submitForApproval(it.id);
+    const btnLgEric = document.getElementById('drBtnLoginEric');
+    if (btnLgEric) btnLgEric.onclick = () => openLoginModal('approver');
+    const btnApprove = document.getElementById('drBtnApprove');
+    if (btnApprove) btnApprove.onclick = () => decideApproval(it.id, 'approved', document.getElementById('drApNote').value);
+    const btnRevise = document.getElementById('drBtnRevise');
+    if (btnRevise) btnRevise.onclick = () => decideApproval(it.id, 'revision', document.getElementById('drApNote').value);
+
     document.getElementById('btnCopyDrawerCap').onclick = () => copyText(document.getElementById('edCaption').value, 'Caption disalin!');
     document.getElementById('btnAddComment').onclick = () => {
+      if (!requireAuth()) return;
       const txt = document.getElementById('cmtText').value.trim();
       if (!txt) return;
-      const author = document.getElementById('cmtAuthor').value || 'Tim';
+      const auth = getAuth();
+      const author = (auth && auth.name) || document.getElementById('cmtAuthor').value || 'Tim';
       const now = new Date();
       const time = `${now.getDate()} ${MONTHS_ID[now.getMonth()]} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
       it.comments.push({ author, text: txt, time });
       saveState();
+      pushGasItem(it);
       openDrawer(id);
       showToast('Catatan tim ditambahkan');
     };
@@ -2283,7 +3060,8 @@ a { color: var(--brand-blue); text-decoration: none; }
     currentDrawerId = null;
   }
 
-  function saveDrawerChanges() {
+  async function saveDrawerChanges() {
+    if (!requireAuth()) return;
     const it = state.items.find(x => x.id === currentDrawerId);
     if (!it) return;
     it.title = document.getElementById('edTitle').value.trim() || it.title;
@@ -2302,6 +3080,7 @@ a { color: var(--brand-blue); text-decoration: none; }
     if (it.status === 'published') it.subtasks.forEach(s => s.done = true);
 
     saveState();
+    await pushGasItem(it);
     closeDrawer();
     render();
     showToast('Perubahan konten disimpan!');
@@ -2396,12 +3175,13 @@ a { color: var(--brand-blue); text-decoration: none; }
       `
     );
     document.getElementById('mdlCancel').onclick = closeModal;
-    document.getElementById('mdlCreate').onclick = () => {
+    document.getElementById('mdlCreate').onclick = async () => {
+      if (!requireAuth()) return;
       const title = document.getElementById('newTitle').value.trim();
       if (!title) { showToast('Judul konten wajib diisi'); return; }
       const nextId = state.items.reduce((m, x) => Math.max(m, x.id), 0) + 1;
       const newSt = document.getElementById('newStatus').value;
-      state.items.push({
+      const newItem = {
         id: nextId,
         phase: Number(document.getElementById('newPhase').value),
         h: Number(document.getElementById('newH').value),
@@ -2417,9 +3197,16 @@ a { color: var(--brand-blue); text-decoration: none; }
         caption: document.getElementById('newCaption').value.trim() || title,
         assetLink: '',
         subtasks: DEFAULT_SUBTASKS.map(t => ({ text: t, done: newSt === 'published' })),
-        comments: []
-      });
+        comments: [],
+        designs: [],
+        approvalStatus: newSt === 'published' ? 'approved' : 'none',
+        approvalBy: newSt === 'published' ? APPROVER_NAME : '',
+        approvalAt: '',
+        approvalNote: ''
+      };
+      state.items.push(newItem);
       saveState();
+      await pushGasItem(newItem);
       closeModal();
       render();
       showToast('Konten baru ditambahkan!');
@@ -2497,14 +3284,31 @@ a { color: var(--brand-blue); text-decoration: none; }
     };
 
     document.getElementById('mdlCloseTm').onclick = () => { closeModal(); render(); };
-    document.getElementById('mdlSaveTm').onclick = () => {
+    document.getElementById('mdlSaveTm').onclick = async () => {
+      if (!requireAuth()) return;
       applyTeamEdits();
+      if (getGasUrl()) {
+        const res = await gasPost({ action: 'saveTeam', team: state.team });
+        if (res.ok) { saveState(false); showToast('Daftar tim disimpan ke Google Sheets!'); }
+        else showToast(res.error || 'Gagal simpan ke server');
+      } else {
+        showToast('Daftar tim disimpan di perangkat ini');
+      }
       closeModal();
       render();
-      showToast('Daftar tim disimpan di perangkat ini');
     };
     document.getElementById('mdlPublishTm').onclick = async () => {
       applyTeamEdits();
+      if (getGasUrl() && isLoggedIn()) {
+        const res = await gasPost({ action: 'saveTeam', team: state.team });
+        if (res.ok) {
+          saveState(false);
+          closeModal();
+          render();
+          showToast('Daftar tim dipublish ke Google Sheets untuk semua orang!');
+          return;
+        }
+      }
       const savedToken = localStorage.getItem(GH_TOKEN_KEY) || '';
       if (savedToken) {
         const btn = document.getElementById('mdlPublishTm');
@@ -2519,37 +3323,159 @@ a { color: var(--brand-blue); text-decoration: none; }
     };
   }
 
+  function openLoginModal(defaultMode = 'team') {
+    const auth = getAuth();
+    const gasUrl = getGasUrl();
+    let mode = defaultMode === 'approver' ? 'approver' : 'team';
+
+    const renderBody = () => {
+      if (!gasUrl) {
+        return `
+          <div style="background:var(--warning-bg);color:var(--warning-fg);padding:12px;border-radius:10px;font-size:13px;margin-bottom:12px">
+            <b>Server Google Apps Script belum terhubung.</b><br>
+            Agar autentikasi <b>Eric Sanjaya</b>, upload Google Drive, dan status approval aktif secara aman untuk semua perangkat tim, hubungkan URL Web App Google Apps Script terlebih dahulu di menu <b>Server / Sync</b>.
+          </div>
+          <button class="btn btn-primary btn-sm" id="lgGoSetup"><i class="ti ti-plug-connected"></i>Buka Pengaturan Server / Sync</button>
+        `;
+      }
+      if (auth) {
+        return `
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-subtle);border-radius:10px;margin-bottom:14px">
+            <span class="avatar avatar-lg" style="background:${auth.role === 'approver' ? '#D97706' : '#059669'}">${esc(initials(auth.name))}</span>
+            <div style="flex:1">
+              <div style="font-weight:700">${esc(auth.name)}</div>
+              <div style="font-size:12px;color:var(--text-secondary)">${auth.role === 'approver' ? 'Approver Resmi (Dapat menyetujui & revisi desain)' : 'Anggota Tim (Upload desain & update status)'}</div>
+            </div>
+          </div>
+          <button class="btn btn-danger btn-sm" id="lgLogout"><i class="ti ti-logout"></i>Keluar (Logout)</button>
+        `;
+      }
+      return `
+        <div style="display:flex;gap:6px;margin-bottom:14px">
+          <button type="button" class="btn btn-sm ${mode === 'team' ? 'btn-primary' : ''}" id="lgTabTeam" style="flex:1"><i class="ti ti-users"></i>Anggota Tim</button>
+          <button type="button" class="btn btn-sm ${mode === 'approver' ? 'btn-primary' : ''}" id="lgTabEric" style="flex:1"><i class="ti ti-rosette-discount-check"></i>Approver (Eric Sanjaya)</button>
+        </div>
+        ${mode === 'approver' ? `
+          <div class="field">
+            <label>Akun Approver</label>
+            <input class="input-ctrl" value="${esc(APPROVER_NAME)}" disabled>
+          </div>
+          <div class="field">
+            <label>Password Eric Sanjaya</label>
+            <input type="password" class="input-ctrl" id="lgPass" placeholder="Masukkan password approver...">
+          </div>
+        ` : `
+          <div class="field">
+            <label>Nama Anggota Tim</label>
+            <select class="select-ctrl" style="width:100%" id="lgMember">
+              ${state.team.filter(m => m.name.toLowerCase() !== APPROVER_NAME.toLowerCase()).map(m => `<option value="${esc(m.name)}">${esc(m.name)} (${esc(m.role)})</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label>PIN Tim</label>
+            <input type="password" class="input-ctrl" id="lgPass" placeholder="Masukkan PIN tim...">
+          </div>
+        `}
+        <div id="lgStatus" style="font-size:12px;margin-top:6px"></div>
+      `;
+    };
+
+    const refresh = () => {
+      openModal(
+        auth ? 'Status Akun' : 'Autentikasi SEE-Board',
+        renderBody(),
+        auth || !gasUrl
+          ? `<button class="btn btn-sm" id="lgClose">Tutup</button>`
+          : `<button class="btn btn-sm" id="lgClose">Batal</button><button class="btn btn-primary btn-sm" id="lgSubmit"><i class="ti ti-login"></i>Masuk</button>`
+      );
+
+      document.getElementById('lgClose').onclick = closeModal;
+      const goSetup = document.getElementById('lgGoSetup');
+      if (goSetup) goSetup.onclick = () => { closeModal(); openDataModal(); };
+      const btnOut = document.getElementById('lgLogout');
+      if (btnOut) btnOut.onclick = async () => {
+        try { await gasPost({ action: 'logout' }); } catch {}
+        setAuth(null, null);
+        closeModal();
+        render();
+        showToast('Anda telah logout');
+      };
+      const tTeam = document.getElementById('lgTabTeam');
+      const tEric = document.getElementById('lgTabEric');
+      if (tTeam) tTeam.onclick = () => { mode = 'team'; refresh(); };
+      if (tEric) tEric.onclick = () => { mode = 'approver'; refresh(); };
+
+      const btnSub = document.getElementById('lgSubmit');
+      if (btnSub) {
+        const doLogin = async () => {
+          const pass = document.getElementById('lgPass').value;
+          const stEl = document.getElementById('lgStatus');
+          const memberName = mode === 'team' ? (document.getElementById('lgMember').value || 'Tim') : APPROVER_NAME;
+          btnSub.disabled = true;
+          stEl.innerHTML = '<span style="color:var(--text-secondary)">Memverifikasi ke server...</span>';
+          try {
+            const res = await gasPost({ action: 'login', mode, memberName, password: pass, token: '' });
+            if (!res.ok) {
+              stEl.innerHTML = `<span style="color:var(--danger-fg)">${esc(res.error || 'Login gagal')}</span>`;
+              btnSub.disabled = false;
+              return;
+            }
+            setAuth(res.token, res.session);
+            closeModal();
+            render();
+            if (currentDrawerId) openDrawer(currentDrawerId);
+            showToast(`Selamat datang, ${res.session.name}!`);
+          } catch (e) {
+            stEl.innerHTML = `<span style="color:var(--danger-fg)">Gagal menghubungi server: ${esc(e.message)}</span>`;
+            btnSub.disabled = false;
+          }
+        };
+        btnSub.onclick = doLogin;
+        const passEl = document.getElementById('lgPass');
+        if (passEl) passEl.onkeydown = e => { if (e.key === 'Enter') doLogin(); };
+      }
+    };
+
+    refresh();
+  }
+
   function openDataModal(focusToken = false) {
     const savedToken = localStorage.getItem(GH_TOKEN_KEY) || '';
+    const savedGasUrl = getGasUrl();
     const lastRev = state.updatedAt ? new Date(state.updatedAt).toLocaleString('id-ID') : 'Belum tersinkron';
     openModal(
-      'Sync, Publish ke Web & Backup',
+      'Server Google Drive / Sheets, Publish & Backup',
       `
         <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
-            <span style="font-weight:700;font-size:13px"><i class="ti ti-cloud-upload" style="color:var(--brand-blue);margin-right:5px"></i>Publish Perubahan ke Web (Semua Orang)</span>
-            ${state.dirty ? '<span class="pill pill-warning">Belum di-publish</span>' : '<span class="pill st-published">Sinkron</span>'}
+            <span style="font-weight:700;font-size:13px"><i class="ti ti-brand-google-drive" style="color:#059669;margin-right:5px"></i>Backend Google Apps Script (Drive + Sheets + Auth)</span>
+            ${savedGasUrl ? '<span class="pill st-published">Terhubung</span>' : '<span class="pill pill-warning">Belum diatur</span>'}
           </div>
-          <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;line-height:1.5">
-            Koordinator dapat menyimpan perubahan nama tim &amp; papan konten langsung ke <code>data.json</code> di GitHub agar otomatis terbaca oleh seluruh tim di <b>seeboard.my.id</b>.
-            <details style="margin-top:4px">
-              <summary style="cursor:pointer;color:var(--brand-blue);font-weight:600">Cara buat GitHub Token (1 kali saja)</summary>
-              <ol style="padding-left:18px;margin-top:4px">
-                <li>Buka GitHub → <b>Settings → Developer settings → Fine-grained tokens → Generate new token</b>.</li>
-                <li>Pilih <b>Only select repositories</b> → <code>Azkraa/SEE-Board</code>.</li>
-                <li>Di <b>Repository permissions → Contents</b>, ubah ke <b>Read and write</b>, lalu Generate dan tempel di bawah (tersimpan aman hanya di browser ini).</li>
-              </ol>
-            </details>
+          <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;line-height:1.5">
+            Tempel Web App URL dari <code>google-apps-script/Code.gs</code> agar upload desain tersimpan ke <b>Google Drive</b> dan approval <b>Eric Sanjaya</b> tercatat di <b>Google Sheets</b>.
           </div>
           <div style="display:flex;gap:6px;margin-bottom:8px">
+            <input class="input-ctrl" id="gasUrlInp" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(savedGasUrl)}">
+            <button class="btn btn-primary btn-sm" id="btnSaveGas">Hubungkan</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-sm" id="btnBootstrapGas"><i class="ti ti-database-import"></i>Kirim Data Awal ke Google Sheets</button>
+            <button class="btn btn-sm" id="btnPullServer"><i class="ti ti-refresh"></i>Muat Ulang dari Server</button>
+          </div>
+          <div id="gasConnStatus" style="font-size:12px;margin-top:6px"></div>
+        </div>
+
+        <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+            <span style="font-weight:700;font-size:13px"><i class="ti ti-cloud-upload" style="color:var(--brand-blue);margin-right:5px"></i>Publish <code>data.json</code> ke GitHub</span>
+            ${state.dirty ? '<span class="pill pill-warning">Belum di-publish</span>' : '<span class="pill st-published">Sinkron</span>'}
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:6px">
             <input type="password" class="input-ctrl" id="ghTokenInp" placeholder="Tempel GitHub Fine-grained Token..." value="${esc(savedToken)}">
             <button class="btn btn-primary btn-sm" id="btnPublishGh"><i class="ti ti-cloud-upload"></i>Publish</button>
           </div>
-          <div id="ghPublishStatus" style="font-size:12px;margin-bottom:6px"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--text-muted);padding-top:6px;border-top:1px solid var(--border)">
-            <span>Update server terakhir: ${esc(lastRev)}</span>
-            <button class="btn btn-sm" id="btnPullServer"><i class="ti ti-refresh"></i>Muat Ulang dari Server</button>
-          </div>
+          <div id="ghPublishStatus" style="font-size:12px"></div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Update server terakhir: ${esc(lastRev)}</div>
         </div>
 
         <div class="sec-lbl" style="margin-top:0">Backup &amp; Export Manual</div>
@@ -2573,6 +3499,43 @@ a { color: var(--brand-blue); text-decoration: none; }
       }, 50);
     }
 
+    document.getElementById('btnSaveGas').onclick = async () => {
+      const url = document.getElementById('gasUrlInp').value.trim();
+      const stEl = document.getElementById('gasConnStatus');
+      if (!url) {
+        localStorage.removeItem(GAS_URL_KEY);
+        setAuth(null, null);
+        stEl.innerHTML = '<span style="color:var(--text-secondary)">Koneksi Apps Script dihapus (mode lokal / data.json).</span>';
+        render();
+        return;
+      }
+      localStorage.setItem(GAS_URL_KEY, url);
+      stEl.innerHTML = '<span style="color:var(--text-secondary)">Menguji koneksi ke Apps Script...</span>';
+      try {
+        const ping = await gasGet('ping');
+        if (!ping.ok) throw new Error(ping.error || 'Ping gagal');
+        stEl.innerHTML = '<span style="color:var(--status-published-fg);font-weight:600">Terhubung ke Google Apps Script! Silakan Login untuk mulai upload & approval.</span>';
+        await syncFromServer(true);
+        updateAuthUI();
+      } catch (e) {
+        stEl.innerHTML = `<span style="color:var(--danger-fg)">Gagal terhubung: ${esc(e.message)}</span>`;
+      }
+    };
+
+    document.getElementById('btnBootstrapGas').onclick = async () => {
+      if (!getGasUrl()) { showToast('Masukkan dan hubungkan URL Apps Script dulu'); return; }
+      if (!requireAuth('Login terlebih dahulu sebelum mengirim data awal ke Google Sheets.')) return;
+      const stEl = document.getElementById('gasConnStatus');
+      stEl.innerHTML = '<span style="color:var(--text-secondary)">Mengirim 30 konten & daftar tim ke Google Sheets...</span>';
+      const res = await gasPost({ action: 'bootstrapSeed', data: { eventDate: state.eventDate, team: state.team, items: state.items } });
+      if (res.ok) {
+        stEl.innerHTML = '<span style="color:var(--status-published-fg);font-weight:600">Berhasil! Data sudah masuk ke Google Sheets.</span>';
+        showToast('Data berhasil dikirim ke Google Sheets!');
+      } else {
+        stEl.innerHTML = `<span style="color:var(--danger-fg)">${esc(res.error || 'Gagal bootstrap')}</span>`;
+      }
+    };
+
     document.getElementById('btnPublishGh').onclick = async () => {
       const btn = document.getElementById('btnPublishGh');
       btn.disabled = true;
@@ -2584,7 +3547,7 @@ a { color: var(--brand-blue); text-decoration: none; }
       if (state.dirty && !confirm('Perubahan lokal yang belum di-publish akan diganti dengan data terbaru dari server. Lanjutkan?')) return;
       const ok = await syncFromServer(true);
       if (ok) closeModal();
-      else showToast('Gagal mengambil data.json dari server');
+      else showToast('Gagal mengambil data dari server');
     };
 
     document.getElementById('mdlCloseData').onclick = closeModal;
@@ -2658,6 +3621,7 @@ a { color: var(--brand-blue); text-decoration: none; }
   function copyWhatsAppReport() {
     const total = state.items.length;
     const pub = state.items.filter(i => i.status === 'published').length;
+    const pendAp = state.items.filter(i => i.approvalStatus === 'pending');
     const review = state.items.filter(i => i.status === 'review');
     const ready = state.items.filter(i => i.status === 'ready');
     const late = state.items.filter(isOverdue);
@@ -2669,6 +3633,11 @@ a { color: var(--brand-blue); text-decoration: none; }
       `Progres Terbit: *${pub}/${total}* (${total ? Math.round(pub/total*100) : 0}%)`,
       ``
     ];
+    if (pendAp.length) {
+      lines.push(`*Menunggu Approval Eric Sanjaya (${pendAp.length}):*`);
+      pendAp.forEach(i => lines.push(`- [${hLabel(i.h)}] ${i.title}`));
+      lines.push('');
+    }
     if (ready.length) {
       lines.push(`*Siap Posting (${ready.length}):*`);
       ready.forEach(i => lines.push(`- [${hLabel(i.h)}] ${i.title} (PIC: ${(getMember(i.pic)||{}).name || '-'})`));
@@ -2703,16 +3672,19 @@ a { color: var(--brand-blue); text-decoration: none; }
     else if (activeTab === 'timeline') renderTimeline(root);
     else if (activeTab === 'calendar') renderCalendar(root);
     else if (activeTab === 'sketches') renderSketches(root);
+    else if (activeTab === 'approval') renderApproval(root);
     else if (activeTab === 'brand') renderBrand(root);
   }
 
   // Wire global events
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
-  document.getElementById('evDate').onchange = e => {
+  document.getElementById('evDate').onchange = async e => {
     if (!e.target.value) return;
+    if (!requireAuth()) { e.target.value = state.eventDate; return; }
     state.eventDate = e.target.value;
     saveState();
+    if (getGasUrl()) await gasPost({ action: 'saveEventDate', eventDate: state.eventDate });
     render();
     showToast('Tanggal Hari H diperbarui');
   };
@@ -2727,14 +3699,16 @@ a { color: var(--brand-blue); text-decoration: none; }
   document.getElementById('fPhase').onchange = e => { filters.phase = e.target.value; render(); };
   document.getElementById('fFormat').onchange = e => { filters.format = e.target.value; render(); };
   document.getElementById('fStatus').onchange = e => { filters.status = e.target.value; render(); };
+  document.getElementById('fApproval').onchange = e => { filters.approval = e.target.value; render(); };
   document.getElementById('fPic').onchange = e => { filters.pic = e.target.value; render(); };
   document.getElementById('fOverdue').onclick = () => { filters.overdue = !filters.overdue; render(); };
   document.getElementById('btnResetFilter').onclick = () => {
-    filters = { q: '', phase: 'all', format: 'all', status: 'all', pic: 'all', overdue: false };
+    filters = { q: '', phase: 'all', format: 'all', status: 'all', approval: 'all', pic: 'all', overdue: false };
     document.getElementById('fSearch').value = '';
     document.getElementById('fPhase').value = 'all';
     document.getElementById('fFormat').value = 'all';
     document.getElementById('fStatus').value = 'all';
+    document.getElementById('fApproval').value = 'all';
     document.getElementById('fPic').value = 'all';
     render();
   };
@@ -2742,30 +3716,46 @@ a { color: var(--brand-blue); text-decoration: none; }
   document.getElementById('btnNewContent').onclick = () => openNewContentModal();
   document.getElementById('btnTeamModal').onclick = openTeamModal;
   document.getElementById('btnDataModal').onclick = openDataModal;
+  document.getElementById('btnAuth').onclick = () => openLoginModal('team');
   document.getElementById('btnWaReport').onclick = copyWhatsAppReport;
+
+  document.getElementById('lbClose').onclick = closeLightbox;
+  document.getElementById('lbPrev').onclick = () => { lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length; renderLightbox(); };
+  document.getElementById('lbNext').onclick = () => { lbIndex = (lbIndex + 1) % lbItems.length; renderLightbox(); };
+  document.getElementById('lightbox').onclick = e => { if (e.target.id === 'lightbox') closeLightbox(); };
 
   document.getElementById('btnCloseDrawer').onclick = closeDrawer;
   document.getElementById('btnCancelDrawer').onclick = closeDrawer;
   document.getElementById('btnSaveDrawer').onclick = saveDrawerChanges;
-  document.getElementById('btnDeleteItem').onclick = () => {
+  document.getElementById('btnDeleteItem').onclick = async () => {
+    if (!requireAuth()) return;
     if (!confirm('Hapus konten ini dari daftar?')) return;
-    state.items = state.items.filter(x => x.id !== currentDrawerId);
+    const delId = currentDrawerId;
+    state.items = state.items.filter(x => x.id !== delId);
     saveState();
+    if (getGasUrl()) await gasPost({ action: 'deleteItem', id: delId });
     closeDrawer();
     render();
     showToast('Konten dihapus');
   };
-  document.getElementById('btnDupItem').onclick = () => {
+  document.getElementById('btnDupItem').onclick = async () => {
+    if (!requireAuth()) return;
     const it = state.items.find(x => x.id === currentDrawerId);
     if (!it) return;
-    const copy = JSON.parse(JSON.stringify(it));
+    const copy = normalizeItem(JSON.parse(JSON.stringify(it)));
     copy.id = state.items.reduce((m, x) => Math.max(m, x.id), 0) + 1;
     copy.title = it.title + ' (Salinan)';
     copy.status = 'idea';
     copy.subtasks.forEach(s => s.done = false);
     copy.comments = [];
+    copy.designs = [];
+    copy.approvalStatus = 'none';
+    copy.approvalBy = '';
+    copy.approvalAt = '';
+    copy.approvalNote = '';
     state.items.push(copy);
     saveState();
+    await pushGasItem(copy);
     openDrawer(copy.id);
     render();
     showToast('Konten diduplikasi!');
@@ -2775,7 +3765,7 @@ a { color: var(--brand-blue); text-decoration: none; }
   document.getElementById('backdrop').onclick = () => { closeDrawer(); closeModal(); };
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeDrawer(); closeModal(); }
+    if (e.key === 'Escape') { closeLightbox(); closeDrawer(); closeModal(); }
     if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) {
       e.preventDefault();
       if (activeTab === 'dashboard' || activeTab === 'brand') switchTab('timeline');
@@ -2785,6 +3775,7 @@ a { color: var(--brand-blue); text-decoration: none; }
 
   applyTheme();
   render();
+  verifyStoredSession();
   syncFromServer(false);
 })();
 </script>

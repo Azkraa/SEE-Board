@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-02T04:37:13.533Z",
+  "version": 3,
+  "updatedAt": "2026-12-02T08:15:38.208379Z",
   "eventDate": "2027-01-14",
   "team": [
     {
@@ -54,7 +54,12 @@
           "done": true
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "approved",
+      "approvalBy": "Eric Sanjaya",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 2,
@@ -89,7 +94,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 3,
@@ -131,7 +141,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 4,
@@ -171,7 +186,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 5,
@@ -209,7 +229,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 6,
@@ -251,7 +276,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 7,
@@ -286,7 +316,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 8,
@@ -321,7 +356,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 9,
@@ -362,7 +402,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 10,
@@ -402,7 +447,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 11,
@@ -442,7 +492,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 12,
@@ -483,7 +538,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 13,
@@ -524,7 +584,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 14,
@@ -565,7 +630,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 15,
@@ -600,7 +670,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 16,
@@ -640,7 +715,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 17,
@@ -681,7 +761,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 18,
@@ -720,7 +805,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 19,
@@ -761,7 +851,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 20,
@@ -796,7 +891,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 21,
@@ -837,7 +937,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 22,
@@ -876,7 +981,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 23,
@@ -911,7 +1021,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 24,
@@ -949,7 +1064,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 25,
@@ -984,7 +1104,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 26,
@@ -1024,7 +1149,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 27,
@@ -1059,7 +1189,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 28,
@@ -1100,7 +1235,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 29,
@@ -1139,7 +1279,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     },
     {
       "id": 30,
@@ -1174,7 +1319,12 @@
           "done": false
         }
       ],
-      "comments": []
+      "comments": [],
+      "designs": [],
+      "approvalStatus": "none",
+      "approvalBy": "",
+      "approvalAt": "",
+      "approvalNote": ""
     }
   ]
 }
