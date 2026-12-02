@@ -813,8 +813,9 @@ a { color: var(--brand-blue); text-decoration: none; }
         <button class="btn btn-glass btn-sm" id="btnTeamModal" title="Kelola anggota tim & PIC">
           <i class="ti ti-users" aria-hidden="true"></i>Tim
         </button>
-        <button class="btn btn-glass btn-sm" id="btnDataModal" title="Export / Import JSON & CSV">
-          <i class="ti ti-database-export" aria-hidden="true"></i>Sync / Backup
+        <button class="btn btn-glass btn-sm" id="btnDataModal" title="Publish perubahan ke web, sync & backup JSON/CSV">
+          <i class="ti ti-cloud-upload" aria-hidden="true"></i>Sync / Publish
+          <span id="dirtyDot" style="display:none;width:7px;height:7px;border-radius:99px;background:#EFA300" title="Ada perubahan lokal yang belum di-publish"></span>
         </button>
         <button class="btn btn-glass btn-icon btn-sm" id="btnTheme" title="Ganti tema Terang/Gelap" aria-label="Ganti tema">
           <i class="ti ti-moon" id="themeIcon" aria-hidden="true"></i>
@@ -922,6 +923,11 @@ a { color: var(--brand-blue); text-decoration: none; }
 
   const STORAGE_KEY = 'see27_pm_v2';
   const LEGACY_KEY = 'see27';
+  const GH_REPO = 'Azkraa/SEE-Board';
+  const GH_BRANCH = 'main';
+  const GH_DATA_PATH = 'data.json';
+  const GH_TOKEN_KEY = 'see27_gh_token';
+  const SERVER_SYNC_KEY = 'see27_server_rev';
 
   const PHASES = [
     { id: 0, name: 'Teaser', range: 'H-45 sampai H-36', color: '#7C3AED' },
@@ -1083,10 +1089,119 @@ a { color: var(--brand-blue); text-decoration: none; }
     return buildSeedState();
   }
 
-  function saveState() {
+  function saveState(markDirty = true) {
+    if (markDirty) state.dirty = true;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {}
+  }
+
+  function toBase64Utf8(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+
+  async function syncFromServer(manual = false) {
+    try {
+      const res = await fetch('./' + GH_DATA_PATH + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return false;
+      const remote = await res.json();
+      if (!remote || !Array.isArray(remote.items) || !Array.isArray(remote.team)) return false;
+
+      const lastRev = localStorage.getItem(SERVER_SYNC_KEY) || '';
+      const remoteRev = remote.updatedAt || '';
+
+      if (manual || !state.dirty) {
+        state = {
+          version: 2,
+          updatedAt: remoteRev,
+          eventDate: remote.eventDate || state.eventDate || '2027-01-14',
+          theme: state.theme || 'light',
+          dirty: false,
+          team: remote.team,
+          items: remote.items
+        };
+        saveState(false);
+        if (remoteRev) localStorage.setItem(SERVER_SYNC_KEY, remoteRev);
+        render();
+        if (manual) showToast('Data terbaru berhasil dimuat dari server!');
+        else if (remoteRev && lastRev && remoteRev !== lastRev) showToast('Data tim terbaru disinkronkan dari web!');
+        return true;
+      } else if (remoteRev && remoteRev !== lastRev) {
+        showToast('Ada update baru di web. Buka Sync / Publish untuk muat ulang.');
+      }
+    } catch {}
+    return false;
+  }
+
+  async function publishToGitHub(token, statusEl) {
+    const cleanToken = String(token || '').trim();
+    if (!cleanToken) {
+      if (statusEl) statusEl.innerHTML = '<span style="color:var(--danger-fg)">Masukkan GitHub Token terlebih dahulu.</span>';
+      return false;
+    }
+    try { localStorage.setItem(GH_TOKEN_KEY, cleanToken); } catch {}
+    if (statusEl) statusEl.innerHTML = '<span style="color:var(--text-secondary)">Mengirim data ke GitHub...</span>';
+
+    const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_DATA_PATH}`;
+    const headers = {
+      'Authorization': 'Bearer ' + cleanToken,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+
+    try {
+      let sha = undefined;
+      const getRes = await fetch(apiUrl + '?ref=' + GH_BRANCH + '&t=' + Date.now(), { headers });
+      if (getRes.ok) {
+        const meta = await getRes.json();
+        sha = meta.sha;
+      } else if (getRes.status !== 404) {
+        const err = await getRes.json().catch(() => ({}));
+        throw new Error(err.message || ('HTTP ' + getRes.status));
+      }
+
+      const nowIso = new Date().toISOString();
+      const payload = {
+        version: 2,
+        updatedAt: nowIso,
+        eventDate: state.eventDate,
+        team: state.team,
+        items: state.items
+      };
+
+      const body = {
+        message: 'Update team & board data via SEE-Board web',
+        content: toBase64Utf8(JSON.stringify(payload, null, 2)),
+        branch: GH_BRANCH
+      };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || ('HTTP ' + putRes.status));
+      }
+
+      state.updatedAt = nowIso;
+      state.dirty = false;
+      saveState(false);
+      try { localStorage.setItem(SERVER_SYNC_KEY, nowIso); } catch {}
+      render();
+      if (statusEl) {
+        statusEl.innerHTML = '<span style="color:var(--status-published-fg);font-weight:600">Berhasil dipublish! Perubahan akan tampil untuk semua orang dalam ~30–60 detik.</span>';
+      }
+      showToast('Berhasil dipublish ke web untuk semua tim!');
+      return true;
+    } catch (e) {
+      if (statusEl) {
+        statusEl.innerHTML = `<span style="color:var(--danger-fg)">Gagal publish: ${esc(e.message)}. Pastikan token valid &amp; punya izin Contents: Read and write.</span>`;
+      }
+      showToast('Gagal publish ke GitHub');
+      return false;
+    }
   }
 
   // Utilities
@@ -1283,6 +1398,8 @@ a { color: var(--brand-blue); text-decoration: none; }
     const overCnt = state.items.filter(isOverdue).length;
     document.getElementById('overdueCount').textContent = overCnt;
     document.getElementById('cntKanban').textContent = total;
+    const dot = document.getElementById('dirtyDot');
+    if (dot) dot.style.display = state.dirty ? 'inline-block' : 'none';
     document.getElementById('fOverdue').classList.toggle('active', filters.overdue);
     document.getElementById('btnResetFilter').style.display = hasActiveFilter() ? 'inline-flex' : 'none';
     document.getElementById('filterBar').style.display = (activeTab === 'dashboard' || activeTab === 'brand') ? 'none' : 'flex';
@@ -2337,13 +2454,26 @@ a { color: var(--brand-blue); text-decoration: none; }
         </div>
       `,
       `
-        <span></span>
+        <span style="font-size:11px;color:var(--text-muted)">Simpan untuk lokal, atau Publish agar tampil di semua perangkat tim</span>
         <div style="display:flex;gap:8px">
           <button class="btn btn-sm" id="mdlCloseTm">Tutup</button>
-          <button class="btn btn-primary btn-sm" id="mdlSaveTm">Simpan Tim</button>
+          <button class="btn btn-sm" id="mdlSaveTm">Simpan Lokal</button>
+          <button class="btn btn-primary btn-sm" id="mdlPublishTm"><i class="ti ti-cloud-upload"></i>Simpan &amp; Publish ke Web</button>
         </div>
       `
     );
+
+    const applyTeamEdits = () => {
+      document.querySelectorAll('[data-tm-name]').forEach(inp => {
+        const idx = Number(inp.dataset.tmName);
+        if (state.team[idx]) state.team[idx].name = inp.value.trim() || state.team[idx].name;
+      });
+      document.querySelectorAll('[data-tm-role]').forEach(inp => {
+        const idx = Number(inp.dataset.tmRole);
+        if (state.team[idx]) state.team[idx].role = inp.value.trim() || state.team[idx].role;
+      });
+      saveState(true);
+    };
 
     document.querySelectorAll('[data-tm-del]').forEach(btn => {
       btn.onclick = () => {
@@ -2368,40 +2498,94 @@ a { color: var(--brand-blue); text-decoration: none; }
 
     document.getElementById('mdlCloseTm').onclick = () => { closeModal(); render(); };
     document.getElementById('mdlSaveTm').onclick = () => {
-      document.querySelectorAll('[data-tm-name]').forEach(inp => {
-        const idx = Number(inp.dataset.tmName);
-        if (state.team[idx]) state.team[idx].name = inp.value.trim() || state.team[idx].name;
-      });
-      document.querySelectorAll('[data-tm-role]').forEach(inp => {
-        const idx = Number(inp.dataset.tmRole);
-        if (state.team[idx]) state.team[idx].role = inp.value.trim() || state.team[idx].role;
-      });
-      saveState();
+      applyTeamEdits();
       closeModal();
       render();
-      showToast('Daftar tim diperbarui!');
+      showToast('Daftar tim disimpan di perangkat ini');
+    };
+    document.getElementById('mdlPublishTm').onclick = async () => {
+      applyTeamEdits();
+      const savedToken = localStorage.getItem(GH_TOKEN_KEY) || '';
+      if (savedToken) {
+        const btn = document.getElementById('mdlPublishTm');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ti ti-loader-2"></i>Mempublish...';
+        const ok = await publishToGitHub(savedToken);
+        if (ok) { closeModal(); render(); return; }
+      }
+      closeModal();
+      render();
+      openDataModal(true);
     };
   }
 
-  function openDataModal() {
+  function openDataModal(focusToken = false) {
+    const savedToken = localStorage.getItem(GH_TOKEN_KEY) || '';
+    const lastRev = state.updatedAt ? new Date(state.updatedAt).toLocaleString('id-ID') : 'Belum tersinkron';
     openModal(
-      'Sinkronisasi, Backup & Export Tim',
+      'Sync, Publish ke Web & Backup',
       `
-        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">
-          Karena aplikasi ini berjalan langsung di browser tanpa server, gunakan <b>Export JSON</b> untuk membagikan progres terbaru ke tim lewat WhatsApp / Google Drive, lalu anggota lain tinggal klik <b>Import JSON</b>.
+        <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+            <span style="font-weight:700;font-size:13px"><i class="ti ti-cloud-upload" style="color:var(--brand-blue);margin-right:5px"></i>Publish Perubahan ke Web (Semua Orang)</span>
+            ${state.dirty ? '<span class="pill pill-warning">Belum di-publish</span>' : '<span class="pill st-published">Sinkron</span>'}
+          </div>
+          <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;line-height:1.5">
+            Koordinator dapat menyimpan perubahan nama tim &amp; papan konten langsung ke <code>data.json</code> di GitHub agar otomatis terbaca oleh seluruh tim di <b>seeboard.my.id</b>.
+            <details style="margin-top:4px">
+              <summary style="cursor:pointer;color:var(--brand-blue);font-weight:600">Cara buat GitHub Token (1 kali saja)</summary>
+              <ol style="padding-left:18px;margin-top:4px">
+                <li>Buka GitHub → <b>Settings → Developer settings → Fine-grained tokens → Generate new token</b>.</li>
+                <li>Pilih <b>Only select repositories</b> → <code>Azkraa/SEE-Board</code>.</li>
+                <li>Di <b>Repository permissions → Contents</b>, ubah ke <b>Read and write</b>, lalu Generate dan tempel di bawah (tersimpan aman hanya di browser ini).</li>
+              </ol>
+            </details>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:8px">
+            <input type="password" class="input-ctrl" id="ghTokenInp" placeholder="Tempel GitHub Fine-grained Token..." value="${esc(savedToken)}">
+            <button class="btn btn-primary btn-sm" id="btnPublishGh"><i class="ti ti-cloud-upload"></i>Publish</button>
+          </div>
+          <div id="ghPublishStatus" style="font-size:12px;margin-bottom:6px"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--text-muted);padding-top:6px;border-top:1px solid var(--border)">
+            <span>Update server terakhir: ${esc(lastRev)}</span>
+            <button class="btn btn-sm" id="btnPullServer"><i class="ti ti-refresh"></i>Muat Ulang dari Server</button>
+          </div>
         </div>
-        <div style="display:grid;gap:10px">
-          <button class="btn" id="expJson" style="justify-content:flex-start"><i class="ti ti-download"></i>Export Progres Lengkap (.JSON) — untuk dibagikan ke tim</button>
-          <button class="btn" id="expCsv" style="justify-content:flex-start"><i class="ti ti-file-spreadsheet"></i>Export Tabel Jadwal (.CSV) — buka di Excel / Google Sheets</button>
+
+        <div class="sec-lbl" style="margin-top:0">Backup &amp; Export Manual</div>
+        <div style="display:grid;gap:8px">
+          <button class="btn" id="expJson" style="justify-content:flex-start"><i class="ti ti-download"></i>Export Progres Lengkap (.JSON)</button>
+          <button class="btn" id="expCsv" style="justify-content:flex-start"><i class="ti ti-file-spreadsheet"></i>Export Tabel Jadwal (.CSV) — Excel / Google Sheets</button>
           <label class="btn" style="justify-content:flex-start;cursor:pointer">
             <i class="ti ti-upload"></i>Import File Progres Tim (.JSON)
             <input type="file" id="impJson" accept=".json" style="display:none">
           </label>
-          <button class="btn btn-danger" id="btnResetDefault" style="justify-content:flex-start;margin-top:8px"><i class="ti ti-refresh"></i>Reset Semua Data ke Template Awal</button>
+          <button class="btn btn-danger" id="btnResetDefault" style="justify-content:flex-start;margin-top:4px"><i class="ti ti-trash-off"></i>Reset Draft Lokal ke Data Server</button>
         </div>
       `,
       `<button class="btn btn-sm" id="mdlCloseData">Tutup</button>`
     );
+
+    if (focusToken === true) {
+      setTimeout(() => {
+        const inp = document.getElementById('ghTokenInp');
+        if (inp) inp.focus();
+      }, 50);
+    }
+
+    document.getElementById('btnPublishGh').onclick = async () => {
+      const btn = document.getElementById('btnPublishGh');
+      btn.disabled = true;
+      await publishToGitHub(document.getElementById('ghTokenInp').value, document.getElementById('ghPublishStatus'));
+      btn.disabled = false;
+    };
+
+    document.getElementById('btnPullServer').onclick = async () => {
+      if (state.dirty && !confirm('Perubahan lokal yang belum di-publish akan diganti dengan data terbaru dari server. Lanjutkan?')) return;
+      const ok = await syncFromServer(true);
+      if (ok) closeModal();
+      else showToast('Gagal mengambil data.json dari server');
+    };
 
     document.getElementById('mdlCloseData').onclick = closeModal;
     document.getElementById('expJson').onclick = () => {
@@ -2447,14 +2631,16 @@ a { color: var(--brand-blue); text-decoration: none; }
       };
       reader.readAsText(file);
     };
-    document.getElementById('btnResetDefault').onclick = () => {
-      if (confirm('Yakin reset semua progres, perubahan jadwal, dan komentar ke template awal?')) {
+    document.getElementById('btnResetDefault').onclick = async () => {
+      if (confirm('Yakin reset semua perubahan lokal dan muat ulang data resmi dari server?')) {
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(SERVER_SYNC_KEY);
         state = buildSeedState();
-        saveState();
+        saveState(false);
+        await syncFromServer(true);
         closeModal();
         render();
-        showToast('Data dikembalikan ke template awal');
+        showToast('Data dikembalikan ke versi server');
       }
     };
   }
@@ -2533,7 +2719,7 @@ a { color: var(--brand-blue); text-decoration: none; }
 
   document.getElementById('btnTheme').onclick = () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    saveState();
+    saveState(false);
     applyTheme();
   };
 
@@ -2599,6 +2785,7 @@ a { color: var(--brand-blue); text-decoration: none; }
 
   applyTheme();
   render();
+  syncFromServer(false);
 })();
 </script>
 </body>

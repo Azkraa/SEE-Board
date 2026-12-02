@@ -1,0 +1,1198 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-02T04:15:44.478Z",
+  "eventDate": "2027-01-14",
+  "team": [
+    {
+      "id": "rina",
+      "name": "Rina",
+      "role": "Koordinator",
+      "color": "#7C3AED"
+    },
+    {
+      "id": "bima",
+      "name": "Bima",
+      "role": "Desainer Grafis",
+      "color": "#2563EB"
+    },
+    {
+      "id": "dimas",
+      "name": "Dimas",
+      "role": "Video & Reels",
+      "color": "#D97706"
+    },
+    {
+      "id": "sari",
+      "name": "Sari",
+      "role": "Copywriter",
+      "color": "#059669"
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia",
+      "role": "Admin IG",
+      "color": "#DB2777"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "phase": 0,
+      "h": 45,
+      "format": "Carousel",
+      "title": "Teaser: Something big, 45 days to go, Ready for the next big thing",
+      "notes": "Sudah diposting sebagai line feeds pertama.",
+      "status": "published",
+      "pic": "bima",
+      "priority": "high",
+      "headline": "*45 days* to go!",
+      "bg": "b",
+      "slides": [
+        "Something big is coming",
+        "45 days to go!",
+        "Ready for the next big thing?"
+      ],
+      "caption": "Sesuatu yang besar sedang menuju Sintang.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": true
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": true
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": true
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": true
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 2,
+      "phase": 0,
+      "h": 43,
+      "format": "Feed",
+      "title": "Reveal: tanggal, lokasi, dan tema Expo",
+      "notes": "Poster info inti. Tanggal jadi elemen terbesar, lokasi di bawahnya. CTA: simpan tanggalnya.",
+      "status": "ready",
+      "pic": "bima",
+      "priority": "high",
+      "headline": "Save the date *{date}*",
+      "bg": "l",
+      "slides": [],
+      "caption": "Tandai kalendermu, ini tanggalnya.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": true
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": true
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": true
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 3,
+      "phase": 0,
+      "h": 41,
+      "format": "Carousel",
+      "title": "Apa itu Sintang Education Expo?",
+      "notes": "Gaya catatan berlanjut, tiap slide satu catatan dengan satu poin.",
+      "status": "review",
+      "pic": "bima",
+      "priority": "high",
+      "headline": "Apa itu *Sintang Education Expo?*",
+      "bg": "b",
+      "slides": [
+        "Cover pertanyaan",
+        "Latar belakang",
+        "Tujuan acara",
+        "Untuk siapa?",
+        "Yang akan kamu dapat",
+        "Ajak temanmu"
+      ],
+      "caption": "Belum tahu Sintang Education Expo? Geser sampai akhir.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": true
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": true
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 4,
+      "phase": 0,
+      "h": 39,
+      "format": "Reels",
+      "title": "Video teaser 15 detik",
+      "notes": "Animasi kertas catatan dan paper clip, musik upbeat, transisi cepat.",
+      "status": "design",
+      "pic": "dimas",
+      "priority": "high",
+      "headline": "Something *big* is coming",
+      "bg": "l",
+      "slides": [
+        "0-3 dtk: catatan jatuh ke meja",
+        "3-8 dtk: judul Expo tertulis",
+        "8-12 dtk: cuplikan suasana expo",
+        "12-15 dtk: tanggal dan lokasi"
+      ],
+      "caption": "15 detik untuk sesuatu yang kamu tunggu.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": true
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 5,
+      "phase": 0,
+      "h": 37,
+      "format": "Story",
+      "title": "Polling: apa yang paling kamu tunggu?",
+      "notes": "Background terang, stiker polling di bawah catatan.",
+      "status": "design",
+      "pic": "nadia",
+      "priority": "high",
+      "headline": "Kamu paling *nunggu* apa?",
+      "bg": "l",
+      "slides": [
+        "Pertanyaan dan stiker polling",
+        "Repost hasil polling"
+      ],
+      "caption": "Pilih satu, kami siapkan.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": true
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 6,
+      "phase": 1,
+      "h": 35,
+      "format": "Carousel",
+      "title": "Rangkaian acara yang akan hadir",
+      "notes": "Satu slide per kegiatan, ikon besar untuk tiap kegiatan.",
+      "status": "design",
+      "pic": "sari",
+      "priority": "high",
+      "headline": "Ada *apa aja* di Expo?",
+      "bg": "b",
+      "slides": [
+        "Cover",
+        "Expo kampus",
+        "Talkshow",
+        "Konsultasi jurusan",
+        "Lomba",
+        "Simpan postingan ini"
+      ],
+      "caption": "Bukan cuma pameran, ini daftarnya.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": true
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 7,
+      "phase": 1,
+      "h": 33,
+      "format": "Feed",
+      "title": "Pendaftaran peserta dibuka",
+      "notes": "Poster resmi, kontak panitia dan batas daftar di catatan kedua.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "medium",
+      "headline": "Open *booth* registration",
+      "bg": "l",
+      "slides": [],
+      "caption": "Kampus dan instansi, ini kesempatanmu.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 8,
+      "phase": 1,
+      "h": 31,
+      "format": "Feed",
+      "title": "Countdown H-30",
+      "notes": "Template countdown, latar biru agar selaras dengan H-45.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "medium",
+      "headline": "*30 days* to go!",
+      "bg": "b",
+      "slides": [],
+      "caption": "Sebulan lagi.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 9,
+      "phase": 1,
+      "h": 29,
+      "format": "Carousel",
+      "title": "Pengenalan peserta: kampus dan institusi #1",
+      "notes": "Logo kampus di catatan, warna aksen ikut warna kampus.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "medium",
+      "headline": "Kenalan yuk: *kampus #1*",
+      "bg": "l",
+      "slides": [
+        "Cover logo",
+        "Profil singkat",
+        "Prodi unggulan",
+        "Jalur beasiswa",
+        "Temui di booth"
+      ],
+      "caption": "Kenalan dulu sebelum ketemu di Expo.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 10,
+      "phase": 1,
+      "h": 27,
+      "format": "Carousel",
+      "title": "Speaker reveal #1",
+      "notes": "Slide 1 siluet misterius, slide 2 foto asli tertempel di catatan.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "medium",
+      "headline": "Speaker *reveal* #1",
+      "bg": "b",
+      "slides": [
+        "Siluet: tebak siapa?",
+        "Foto dan nama",
+        "Topik sesi",
+        "Jadwal sesi"
+      ],
+      "caption": "Tebak siapa yang akan hadir.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 11,
+      "phase": 1,
+      "h": 25,
+      "format": "Reels",
+      "title": "Behind the scenes persiapan",
+      "notes": "Footage asli panitia, teks tulisan tangan di atas video.",
+      "status": "idea",
+      "pic": "dimas",
+      "priority": "medium",
+      "headline": "Behind the *scenes*",
+      "bg": "l",
+      "slides": [
+        "Rapat panitia",
+        "Proses desain",
+        "Cek venue",
+        "Tim melambaikan tangan"
+      ],
+      "caption": "Ini yang terjadi di balik layar.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 12,
+      "phase": 1,
+      "h": 23,
+      "format": "Carousel",
+      "title": "Pengenalan peserta #2",
+      "notes": "Sama dengan kampus #1 agar seri terlihat konsisten.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "medium",
+      "headline": "Kenalan yuk: *kampus #2*",
+      "bg": "b",
+      "slides": [
+        "Cover logo",
+        "Profil singkat",
+        "Prodi unggulan",
+        "Jalur beasiswa",
+        "Temui di booth"
+      ],
+      "caption": "Peserta kedua sudah siap.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 13,
+      "phase": 1,
+      "h": 21,
+      "format": "Carousel",
+      "title": "Tips memilih jurusan dan kampus",
+      "notes": "Gaya checklist di atas kertas catatan, mudah di-save.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "medium",
+      "headline": "Bingung pilih *jurusan?*",
+      "bg": "l",
+      "slides": [
+        "Cover",
+        "Kenali minatmu",
+        "Cek prospek kerja",
+        "Tanya kakak tingkat",
+        "Konsultasi di Expo"
+      ],
+      "caption": "Simpan ini sebelum kamu menentukan pilihan.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 14,
+      "phase": 2,
+      "h": 19,
+      "format": "Carousel",
+      "title": "Info beasiswa dan jalur masuk kuliah",
+      "notes": "Angka dan nama beasiswa ditulis besar dengan warna emas.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "medium",
+      "headline": "Kuliah *gratis?* Bisa!",
+      "bg": "b",
+      "slides": [
+        "Cover",
+        "KIP-K",
+        "Beasiswa daerah",
+        "Jalur prestasi",
+        "Tanya langsung di Expo"
+      ],
+      "caption": "Kuliah tanpa biaya itu mungkin.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 15,
+      "phase": 2,
+      "h": 17,
+      "format": "Feed",
+      "title": "Countdown H-15 dan speaker reveal #2",
+      "notes": "Catatan countdown, foto pembicara ditempel di pojok.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "medium",
+      "headline": "*15 days* to go!",
+      "bg": "l",
+      "slides": [],
+      "caption": "Dua minggu lagi, dan pembicara kedua sudah siap.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 16,
+      "phase": 2,
+      "h": 15,
+      "format": "Reels",
+      "title": "Daftar lengkap kampus peserta",
+      "notes": "Logo muncul satu per satu mengikuti beat musik.",
+      "status": "idea",
+      "pic": "dimas",
+      "priority": "medium",
+      "headline": "Siapa saja yang *hadir?*",
+      "bg": "b",
+      "slides": [
+        "Pertanyaan pembuka",
+        "Logo bergantian",
+        "Total peserta",
+        "Tanggal hari H"
+      ],
+      "caption": "Semua kampus ini akan ada di Sintang.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 17,
+      "phase": 2,
+      "h": 13,
+      "format": "Carousel",
+      "title": "Rundown acara lengkap",
+      "notes": "Tabel waktu di atas catatan, slide akhir peta ruangan.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "medium",
+      "headline": "*Rundown* acara",
+      "bg": "l",
+      "slides": [
+        "Cover",
+        "Sesi pagi",
+        "Sesi siang",
+        "Sesi sore",
+        "Peta ruangan"
+      ],
+      "caption": "Screenshot jadwal ini.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 18,
+      "phase": 2,
+      "h": 11,
+      "format": "Story",
+      "title": "Giveaway atau kuis berhadiah",
+      "notes": "Hadiah di tengah catatan, stiker countdown untuk deadline.",
+      "status": "idea",
+      "pic": "nadia",
+      "priority": "medium",
+      "headline": "*Giveaway* time!",
+      "bg": "b",
+      "slides": [
+        "Hadiah",
+        "Syarat ikut",
+        "Deadline dan stiker countdown"
+      ],
+      "caption": "Ada hadiah untuk kamu.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 19,
+      "phase": 2,
+      "h": 9,
+      "format": "Carousel",
+      "title": "Panduan datang: lokasi, parkir, dan tips",
+      "notes": "Peta sederhana gaya ilustrasi, pin lokasi warna emas.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "medium",
+      "headline": "Panduan *datang* ke Expo",
+      "bg": "b",
+      "slides": [
+        "Cover",
+        "Peta lokasi",
+        "Area parkir",
+        "Barang yang dibawa",
+        "Tips berkunjung"
+      ],
+      "caption": "Biar kunjunganmu lancar.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 20,
+      "phase": 3,
+      "h": 7,
+      "format": "Feed",
+      "title": "Countdown H-7: seminggu lagi",
+      "notes": "Template countdown yang sama.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "high",
+      "headline": "*7 days* to go!",
+      "bg": "l",
+      "slides": [],
+      "caption": "Seminggu lagi.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 21,
+      "phase": 3,
+      "h": 6,
+      "format": "Carousel",
+      "title": "FAQ: pertanyaan yang sering muncul",
+      "notes": "Format tanya jawab, satu pertanyaan per catatan.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "high",
+      "headline": "Yang sering *ditanya*",
+      "bg": "b",
+      "slides": [
+        "Cover",
+        "Gratis atau berbayar?",
+        "Boleh bawa orang tua?",
+        "Dapat apa saja?",
+        "Jam berapa?"
+      ],
+      "caption": "Pertanyaanmu sudah kami jawab.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 22,
+      "phase": 3,
+      "h": 5,
+      "format": "Reels",
+      "title": "Pesan singkat dari pembicara",
+      "notes": "Video vertikal pembicara, nama di lower third gaya catatan.",
+      "status": "idea",
+      "pic": "dimas",
+      "priority": "high",
+      "headline": "Pesan dari *pembicara*",
+      "bg": "l",
+      "slides": [
+        "Perkenalan",
+        "Pesan utama",
+        "Ajakan datang"
+      ],
+      "caption": "Pesan dari pembicara untuk kamu.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 23,
+      "phase": 3,
+      "h": 3,
+      "format": "Feed",
+      "title": "Countdown H-3 dan daftar doorprize",
+      "notes": "Hadiah ditempel di sekitar catatan countdown.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "high",
+      "headline": "*3 days* to go!",
+      "bg": "b",
+      "slides": [],
+      "caption": "Tiga hari lagi, dan doorprize-nya sudah siap.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 24,
+      "phase": 3,
+      "h": 2,
+      "format": "Story",
+      "title": "Pengumuman pemenang giveaway",
+      "notes": "Nama pemenang di catatan, confetti emas.",
+      "status": "idea",
+      "pic": "nadia",
+      "priority": "high",
+      "headline": "Selamat *pemenang!*",
+      "bg": "l",
+      "slides": [
+        "Nama pemenang",
+        "Cara klaim hadiah"
+      ],
+      "caption": "Cek, siapa tahu namamu di sini.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 25,
+      "phase": 3,
+      "h": 1,
+      "format": "Feed",
+      "title": "Besok! Reminder terakhir",
+      "notes": "Countdown terakhir, tanggal dan jam paling menonjol.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "high",
+      "headline": "Sampai jumpa *besok!*",
+      "bg": "l",
+      "slides": [],
+      "caption": "Besok kita bertemu.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 26,
+      "phase": 4,
+      "h": 0,
+      "format": "Story",
+      "title": "Hari H: live report",
+      "notes": "Foto asli, bingkai catatan kecil di pojok sebagai branding.",
+      "status": "idea",
+      "pic": "nadia",
+      "priority": "high",
+      "headline": "*Live* dari Expo",
+      "bg": "b",
+      "slides": [
+        "Opening",
+        "Suasana booth",
+        "Talkshow",
+        "Penutup"
+      ],
+      "caption": "Kami sudah di lokasi.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 27,
+      "phase": 4,
+      "h": -1,
+      "format": "Feed",
+      "title": "Terima kasih dan recap",
+      "notes": "Kolase foto tertempel di catatan, angka pengunjung warna emas.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "medium",
+      "headline": "Terima *kasih*, Sintang!",
+      "bg": "b",
+      "slides": [],
+      "caption": "Terima kasih sudah datang.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 28,
+      "phase": 4,
+      "h": -3,
+      "format": "Reels",
+      "title": "Aftermovie",
+      "notes": "Rangkuman 30 sampai 60 detik, tutup dengan logo dan teks sampai jumpa.",
+      "status": "idea",
+      "pic": "dimas",
+      "priority": "medium",
+      "headline": "*Aftermovie* 2027",
+      "bg": "l",
+      "slides": [
+        "Pembukaan",
+        "Suasana booth",
+        "Talkshow",
+        "Momen pengunjung",
+        "Logo penutup"
+      ],
+      "caption": "Momen yang patut diulang.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 29,
+      "phase": 4,
+      "h": -5,
+      "format": "Carousel",
+      "title": "Galeri momen terbaik",
+      "notes": "Setiap foto ditempel dengan selotip, gaya scrapbook.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "medium",
+      "headline": "Momen *terbaik*",
+      "bg": "b",
+      "slides": [
+        "Cover",
+        "Foto 1 sampai 8",
+        "Terima kasih"
+      ],
+      "caption": "Kamu ada di salah satu foto ini?",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 30,
+      "phase": 4,
+      "h": -7,
+      "format": "Feed",
+      "title": "Sampai jumpa di edisi berikutnya",
+      "notes": "Penutup seri, kembali ke gaya teaser pertama.",
+      "status": "idea",
+      "pic": "sari",
+      "priority": "medium",
+      "headline": "Sampai jumpa di *edisi berikutnya*",
+      "bg": "l",
+      "slides": [],
+      "caption": "Ini belum selesai.",
+      "assetLink": "",
+      "subtasks": [
+        {
+          "text": "Brief & copy caption siap",
+          "done": false
+        },
+        {
+          "text": "Desain / editing visual selesai",
+          "done": false
+        },
+        {
+          "text": "Review & approval koordinator",
+          "done": false
+        },
+        {
+          "text": "Upload & jadwalkan di Instagram",
+          "done": false
+        }
+      ],
+      "comments": []
+    }
+  ]
+}
