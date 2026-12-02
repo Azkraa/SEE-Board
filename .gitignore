@@ -1,0 +1,6 @@
+# Media / video assets (>100MB, excluded from GitHub)
+VIDEO SEE 2027/
+
+# OS & editor files
+.DS_Store
+Thumbs.db

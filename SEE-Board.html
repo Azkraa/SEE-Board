@@ -1,0 +1,2598 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sintang Education Expo 2027 — Content Project Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.42.0/dist/tabler-icons.min.css">
+<style>
+:root {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-marker: 'Permanent Marker', cursive;
+
+  --brand-navy: #1B2F6E;
+  --brand-blue: #1F4FD1;
+  --brand-gold: #EFA300;
+  --brand-sky: #EEF4FD;
+
+  --bg-page: #F4F6FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-hover: #E2E8F0;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+
+  --status-idea-bg: #F1F5F9;
+  --status-idea-fg: #475569;
+  --status-design-bg: #DBEAFE;
+  --status-design-fg: #1D4ED8;
+  --status-review-bg: #FEF3C7;
+  --status-review-fg: #B45309;
+  --status-ready-bg: #EDE9FE;
+  --status-ready-fg: #6D28D9;
+  --status-published-bg: #D1FAE5;
+  --status-published-fg: #047857;
+
+  --danger-bg: #FEE2E2;
+  --danger-fg: #B91C1C;
+  --warning-bg: #FEF3C7;
+  --warning-fg: #B45309;
+  --accent-bg: #DBEAFE;
+  --accent-fg: #1D4ED8;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0B1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1E293B;
+  --bg-hover: #283548;
+  --border: #1F2937;
+  --border-strong: #334155;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
+
+  --status-idea-bg: #1E293B;
+  --status-idea-fg: #CBD5E1;
+  --status-design-bg: #1E3A8A;
+  --status-design-fg: #93C5FD;
+  --status-review-bg: #451A03;
+  --status-review-fg: #FCD34D;
+  --status-ready-bg: #2E1065;
+  --status-ready-fg: #C4B5FD;
+  --status-published-bg: #064E3B;
+  --status-published-fg: #6EE7B7;
+
+  --danger-bg: #450A0A;
+  --danger-fg: #FCA5A5;
+  --warning-bg: #451A03;
+  --warning-fg: #FCD34D;
+  --accent-bg: #172554;
+  --accent-fg: #93C5FD;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: var(--font-sans);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--brand-blue); text-decoration: none; }
+[data-theme="dark"] a { color: #60A5FA; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* Layout Shell */
+.app-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 20px 48px;
+}
+
+/* Top Hero / Workspace Header */
+.topbar {
+  background: linear-gradient(135deg, #162861 0%, #1F4FD1 65%, #2B62EA 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-xl);
+  padding: 18px 22px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.topbar-deco {
+  position: absolute;
+  right: -14px;
+  bottom: -24px;
+  font-size: 130px;
+  color: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+.topbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+.brand-group { display: flex; align-items: center; gap: 14px; }
+.brand-badge {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: var(--brand-navy);
+  font-weight: 800;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--brand-gold);
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+}
+.brand-kicker {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+  color: #BFDBFE;
+}
+.brand-title {
+  font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25;
+}
+.brand-title span { color: var(--brand-gold); }
+
+.topbar-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.event-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  font-size: 12px; color: #E0F2FE;
+}
+.event-pill input[type="date"] {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  outline: none;
+  color-scheme: dark;
+  cursor: pointer;
+}
+.countdown-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--brand-gold);
+  color: #1B2F6E;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-md);
+  font-size: 13px; font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+.btn:active { transform: scale(0.98); }
+.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+.btn-icon { width: 34px; height: 34px; padding: 0; }
+.btn-primary {
+  background: var(--brand-blue); border-color: var(--brand-blue); color: #FFFFFF;
+}
+.btn-primary:hover { background: #1A42B3; border-color: #1A42B3; }
+.btn-gold {
+  background: var(--brand-gold); border-color: var(--brand-gold); color: #1B2F6E;
+}
+.btn-gold:hover { background: #DDA000; border-color: #DDA000; }
+.btn-glass {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.22);
+  color: #FFFFFF;
+}
+.btn-glass:hover { background: rgba(255,255,255,0.24); border-color: rgba(255,255,255,0.35); }
+.btn-danger {
+  background: var(--danger-bg); border-color: transparent; color: var(--danger-fg);
+}
+.btn-danger:hover { filter: brightness(0.95); }
+
+.topbar-progress {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.14);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  position: relative; z-index: 1;
+}
+.progress-track {
+  flex: 1; min-width: 180px; height: 8px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 99px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: var(--brand-gold); border-radius: 99px;
+  transition: width 0.35s ease;
+}
+.progress-meta {
+  font-size: 12px; color: #DBEAFE; display: flex; align-items: center; gap: 12px;
+}
+
+/* Navigation & Filter Toolbar */
+.nav-bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  margin-bottom: 12px;
+}
+.tabs {
+  display: flex; gap: 4px; overflow-x: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  max-width: 100%;
+}
+.tab {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px; font-weight: 600;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.tab:hover { color: var(--text-primary); background: var(--bg-subtle); }
+.tab.active {
+  background: var(--brand-blue);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-xs);
+}
+.tab-badge {
+  font-size: 11px; padding: 1px 6px; border-radius: 99px;
+  background: rgba(148,163,184,0.2); font-weight: 600;
+}
+.tab.active .tab-badge { background: rgba(255,255,255,0.22); color: #FFFFFF; }
+
+.filter-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-xs);
+}
+.search-wrap {
+  position: relative; flex: 1; min-width: 200px;
+}
+.search-wrap i {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  color: var(--text-muted); font-size: 15px; pointer-events: none;
+}
+.search-input, .select-ctrl, .input-ctrl, .textarea-ctrl {
+  width: 100%;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.search-input { padding-left: 32px; }
+.search-input:focus, .select-ctrl:focus, .input-ctrl:focus, .textarea-ctrl:focus {
+  border-color: var(--brand-blue);
+  background: var(--bg-surface);
+}
+.select-ctrl { width: auto; min-width: 130px; cursor: pointer; }
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-secondary);
+}
+.filter-chip.active {
+  background: var(--danger-bg); color: var(--danger-fg); border-color: transparent;
+}
+
+/* Badges & Pills */
+.pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 99px;
+  font-size: 11px; font-weight: 600; line-height: 1.4;
+  white-space: nowrap;
+}
+.pill-mono { font-family: var(--font-mono); }
+.pill-neutral { background: var(--bg-subtle); color: var(--text-secondary); }
+.pill-danger { background: var(--danger-bg); color: var(--danger-fg); }
+.pill-warning { background: var(--warning-bg); color: var(--warning-fg); }
+.pill-accent { background: var(--accent-bg); color: var(--accent-fg); }
+
+.st-idea { background: var(--status-idea-bg); color: var(--status-idea-fg); }
+.st-design { background: var(--status-design-bg); color: var(--status-design-fg); }
+.st-review { background: var(--status-review-bg); color: var(--status-review-fg); }
+.st-ready { background: var(--status-ready-bg); color: var(--status-ready-fg); }
+.st-published { background: var(--status-published-bg); color: var(--status-published-fg); }
+
+.avatar {
+  width: 22px; height: 22px; border-radius: 99px;
+  color: #FFFFFF; font-size: 10px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.avatar-lg { width: 32px; height: 32px; font-size: 12px; }
+
+/* Cards & Grids */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-xs);
+}
+.panel-title {
+  font-size: 14px; font-weight: 700; color: var(--text-primary);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 12px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-xs);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.kpi-card.clickable { cursor: pointer; transition: border-color 0.15s, transform 0.15s; }
+.kpi-card.clickable:hover { border-color: var(--brand-blue); transform: translateY(-1px); }
+.kpi-label {
+  font-size: 12px; font-weight: 600; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.kpi-val { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.kpi-sub { font-size: 12px; color: var(--text-secondary); }
+
+.dash-2col {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 16px;
+}
+@media (max-width: 960px) { .dash-2col { grid-template-columns: 1fr; } }
+
+/* Phase & Team bars */
+.phase-row { margin-bottom: 12px; }
+.phase-row:last-child { margin-bottom: 0; }
+.phase-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; margin-bottom: 5px;
+}
+.stack-bar {
+  height: 10px; border-radius: 99px; background: var(--bg-subtle);
+  overflow: hidden; display: flex;
+}
+.team-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); margin-bottom: 8px;
+  cursor: pointer; transition: background 0.15s;
+}
+.team-row:hover { background: var(--bg-subtle); }
+.team-row:last-child { margin-bottom: 0; }
+
+/* Mini task list in dashboard */
+.mini-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); margin-bottom: 8px;
+  cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.mini-item:hover { border-color: var(--brand-blue); background: var(--bg-subtle); }
+.mini-item:last-child { margin-bottom: 0; }
+
+/* Kanban Board */
+.kanban-wrap {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(250px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  align-items: start;
+}
+.kb-col {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  min-height: 420px;
+  display: flex; flex-direction: column; gap: 8px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.kb-col.drag-over {
+  background: var(--accent-bg);
+  border-color: var(--brand-blue);
+}
+.kb-col-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 4px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.kb-col-title {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; font-weight: 700;
+}
+.kb-dot { width: 9px; height: 9px; border-radius: 99px; }
+.kb-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px;
+  box-shadow: var(--shadow-xs);
+  cursor: grab;
+  transition: border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+.kb-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+.kb-card.dragging { opacity: 0.45; }
+.kb-card-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px;
+  margin-bottom: 6px;
+}
+.kb-card-title {
+  font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 8px;
+  color: var(--text-primary);
+}
+.kb-card-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding-top: 8px; border-top: 1px solid var(--border);
+}
+.kb-move-btns { display: flex; gap: 3px; }
+.kb-move-btn {
+  width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--bg-subtle); color: var(--text-secondary);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px;
+}
+.kb-move-btn:hover { background: var(--brand-blue); color: #fff; border-color: var(--brand-blue); }
+
+/* Timeline / List View */
+.phase-section { margin-bottom: 18px; }
+.phase-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.phase-banner:hover { background: var(--bg-subtle); }
+.tl-table-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  box-shadow: var(--shadow-xs);
+}
+.tl-table {
+  width: 100%; border-collapse: collapse; min-width: 820px;
+}
+.tl-table th {
+  text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .04em; color: var(--text-muted);
+  padding: 10px 12px; border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.tl-table td {
+  padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle;
+}
+.tl-table tr:last-child td { border-bottom: none; }
+.tl-table tbody tr:hover { background: var(--bg-subtle); }
+.inline-select {
+  border-radius: 99px; border: 1px solid transparent; padding: 3px 8px;
+  font-size: 11px; font-weight: 600; cursor: pointer; outline: none;
+}
+
+/* Calendar View */
+.cal-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  margin-bottom: 12px;
+}
+.cal-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  border-top: 1px solid var(--border); border-left: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  background: var(--bg-surface);
+}
+.cal-dow {
+  padding: 8px; text-align: center; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; color: var(--text-muted);
+  background: var(--bg-subtle);
+  border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.cal-cell {
+  min-height: 110px; padding: 6px;
+  border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 4px;
+  position: relative;
+}
+.cal-cell.other { background: var(--bg-page); opacity: 0.55; }
+.cal-cell.today { background: rgba(31, 79, 209, 0.06); }
+.cal-cell.evday { background: rgba(239, 163, 0, 0.12); }
+.cal-day-num {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; font-weight: 600; margin-bottom: 2px;
+}
+.cal-add-btn {
+  width: 20px; height: 20px; border-radius: 5px; border: none;
+  background: transparent; color: var(--text-muted);
+  display: inline-flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.15s;
+}
+.cal-cell:hover .cal-add-btn { opacity: 1; background: var(--bg-subtle); }
+.cal-chip {
+  font-size: 11px; padding: 3px 6px; border-radius: 5px;
+  border-left: 3px solid var(--brand-blue);
+  background: var(--bg-subtle); color: var(--text-primary);
+  cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-weight: 500;
+}
+.cal-chip:hover { filter: brightness(0.95); }
+@media (max-width: 780px) {
+  .cal-cell { min-height: 76px; padding: 4px; }
+  .cal-chip { font-size: 10px; padding: 2px 4px; }
+}
+
+/* Mockup Sketch Artwork (Preserved & Refined) */
+.mk {
+  width: 100%; aspect-ratio: 4 / 5; container-type: inline-size;
+  position: relative; overflow: hidden; border-radius: 8px;
+  box-shadow: var(--shadow-xs);
+}
+.mk.tall { aspect-ratio: 9 / 16; }
+.mk.sq { border-radius: 0; box-shadow: none; }
+.ml {
+  background-color: #EEF4FD;
+  background-image: linear-gradient(#dbe6f7 1px, transparent 1px), linear-gradient(90deg, #dbe6f7 1px, transparent 1px);
+  background-size: 10% 8%;
+}
+.mb {
+  background-color: #1F4FD1;
+  background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 10% 8%;
+}
+.lg {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  background: #fff; color: #1B2F6E; font-weight: 700; font-size: 6cqw;
+  padding: 1.5cqw 4cqw; border-radius: 0 0 3cqw 3cqw;
+}
+.nw { position: absolute; left: 13%; right: 13%; top: 21%; bottom: 19%; }
+.tall .nw { left: 9%; right: 9%; top: 27%; bottom: 27%; }
+.pb { position: absolute; inset: 0; background: #E4DED0; transform: rotate(4deg); border-radius: 1cqw; }
+.pp {
+  position: absolute; inset: 0; background: #FBFAF6; transform: rotate(-2deg);
+  border-radius: 1cqw; display: flex; align-items: center; justify-content: center;
+  padding: 7cqw 6cqw; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.tp {
+  position: absolute; top: -2cqw; left: -5cqw; width: 22cqw; height: 6cqw;
+  background: rgba(214,196,150,.85); transform: rotate(-28deg);
+}
+.cl {
+  position: absolute; top: -9cqw; left: 9cqw; width: 9cqw; height: 15cqw;
+  border: 1.4cqw solid #C79A3B; border-radius: 2.5cqw 2.5cqw 1cqw 1cqw;
+}
+.hd {
+  font-family: var(--font-marker); color: #1B3A9C; font-size: 8cqw;
+  line-height: 1.1; text-align: center; text-transform: uppercase;
+}
+.tall .hd { font-size: 10.5cqw; }
+.hd .g { color: #EFA300; }
+.s1 { position: absolute; right: 4cqw; top: 4cqw; color: #EFA300; font-size: 6cqw; }
+.s2 { position: absolute; left: 4cqw; bottom: 3cqw; color: #1B3A9C; font-size: 6cqw; }
+.ft {
+  position: absolute; left: 4%; right: 4%; bottom: 2.5%; height: 5cqw;
+  background: #fff; border-radius: 3cqw; display: flex; align-items: center; gap: 4cqw; padding: 0 4cqw;
+}
+.ft span { height: 1.3cqw; background: #c9d3e6; border-radius: 1cqw; flex: 1; }
+.ov { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.ov i {
+  width: 18cqw; height: 18cqw; border-radius: 50%;
+  background: rgba(10,20,50,.55); color: #fff; font-size: 9cqw;
+  display: flex; align-items: center; justify-content: center;
+}
+.cr {
+  position: absolute; top: 3cqw; right: 3cqw;
+  background: rgba(10,20,50,.5); color: #fff; font-size: 5cqw;
+  padding: 1.5cqw; border-radius: 1.5cqw; line-height: 1;
+}
+
+/* Sketches View */
+.sketch-card {
+  display: flex; flex-wrap: wrap; gap: 20px;
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 18px; margin-bottom: 14px;
+  box-shadow: var(--shadow-xs);
+}
+.sec-lbl {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--text-muted); margin: 12px 0 6px;
+}
+.slide-row { display: flex; gap: 8px; align-items: center; font-size: 13px; padding: 3px 0; }
+.slide-num {
+  width: 20px; height: 20px; border-radius: 6px;
+  background: var(--accent-bg); color: var(--accent-fg);
+  font-size: 11px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.caption-box {
+  font-size: 13px; border-left: 3px solid var(--brand-gold);
+  background: var(--bg-subtle); padding: 8px 12px; border-radius: 0 8px 8px 0;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+}
+
+/* Brand & Grid IG */
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
+.swatch {
+  border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
+  background: var(--bg-surface); cursor: pointer; transition: transform 0.12s;
+}
+.swatch:hover { transform: translateY(-2px); }
+.ig-phone {
+  max-width: 440px; margin: 0 auto; background: var(--bg-surface);
+  border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.ig-tile { position: relative; cursor: pointer; overflow: hidden; }
+.ig-tile-badge {
+  position: absolute; bottom: 4px; left: 4px;
+  font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 4px;
+  background: rgba(15,23,42,0.72); color: #fff;
+}
+
+/* Slide-over Drawer & Modal */
+.backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 90; display: none;
+}
+.backdrop.open { display: block; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(580px, 100vw);
+  background: var(--bg-surface); border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-lg); z-index: 100;
+  transform: translateX(100%); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex; flex-direction: column;
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.drawer-body { padding: 18px; overflow-y: auto; flex: 1; }
+.drawer-foot {
+  padding: 12px 18px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  background: var(--bg-subtle);
+}
+
+.modal {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -48%) scale(0.97);
+  width: min(560px, calc(100vw - 24px)); max-height: 90vh;
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); box-shadow: var(--shadow-lg);
+  z-index: 110; display: none; flex-direction: column; overflow: hidden;
+}
+.modal.open { display: flex; transform: translate(-50%, -50%) scale(1); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 540px) { .form-grid { grid-template-columns: 1fr; } }
+.field { margin-bottom: 12px; }
+.field label {
+  display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.subtask-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
+  margin-bottom: 6px; cursor: pointer;
+}
+.subtask-row:hover { background: var(--bg-subtle); }
+.subtask-row.done span { text-decoration: line-through; color: var(--text-muted); }
+
+.comment-item {
+  background: var(--bg-subtle); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px;
+}
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 20px; right: 20px; z-index: 200;
+  background: #0F172A; color: #FFFFFF; padding: 10px 16px;
+  border-radius: 10px; font-size: 13px; font-weight: 500;
+  box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 8px;
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: all 0.2s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+.empty-state {
+  text-align: center; padding: 40px 20px; color: var(--text-muted);
+  background: var(--bg-surface); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg);
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <i class="ti ti-school topbar-deco" aria-hidden="true"></i>
+    <div class="topbar-row">
+      <div class="brand-group">
+        <div class="brand-badge">SE</div>
+        <div>
+          <div class="brand-kicker">
+            <span>Project Management</span>
+            <span>&bull;</span>
+            <span>@sintangeducationexpo</span>
+          </div>
+          <h1 class="brand-title">Sintang <span>Education</span> Expo 2027</h1>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="event-pill" title="Ubah tanggal Hari H acara">
+          <i class="ti ti-calendar-event" aria-hidden="true"></i>
+          <span>Hari H:</span>
+          <input type="date" id="evDate">
+        </label>
+        <div class="countdown-badge" id="countdownBadge">
+          <i class="ti ti-clock" aria-hidden="true"></i>
+          <span id="countdownText">H-43</span>
+        </div>
+        <button class="btn btn-glass btn-sm" id="btnWaReport" title="Salin ringkasan progres untuk WhatsApp tim">
+          <i class="ti ti-brand-whatsapp" aria-hidden="true"></i>Laporan Tim
+        </button>
+        <button class="btn btn-glass btn-sm" id="btnTeamModal" title="Kelola anggota tim & PIC">
+          <i class="ti ti-users" aria-hidden="true"></i>Tim
+        </button>
+        <button class="btn btn-glass btn-sm" id="btnDataModal" title="Export / Import JSON & CSV">
+          <i class="ti ti-database-export" aria-hidden="true"></i>Sync / Backup
+        </button>
+        <button class="btn btn-glass btn-icon btn-sm" id="btnTheme" title="Ganti tema Terang/Gelap" aria-label="Ganti tema">
+          <i class="ti ti-moon" id="themeIcon" aria-hidden="true"></i>
+        </button>
+        <button class="btn btn-gold btn-sm" id="btnNewContent">
+          <i class="ti ti-plus" aria-hidden="true"></i>Konten Baru
+        </button>
+      </div>
+    </div>
+
+    <div class="topbar-progress">
+      <div class="progress-track">
+        <div class="progress-fill" id="topProgressFill" style="width: 0%"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="topProgressText">0 / 30 konten terbit (0%)</span>
+        <span id="topWipText">0 sedang diproses</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <div class="nav-bar">
+    <nav class="tabs" role="tablist" aria-label="Tampilan proyek">
+      <button class="tab active" data-tab="dashboard"><i class="ti ti-layout-dashboard"></i>Dashboard</button>
+      <button class="tab" data-tab="kanban"><i class="ti ti-layout-kanban"></i>Kanban Board <span class="tab-badge" id="cntKanban">0</span></button>
+      <button class="tab" data-tab="timeline"><i class="ti ti-list-details"></i>Jadwal &amp; Fase</button>
+      <button class="tab" data-tab="calendar"><i class="ti ti-calendar-month"></i>Kalender</button>
+      <button class="tab" data-tab="sketches"><i class="ti ti-pencil"></i>Sketsa &amp; Brief</button>
+      <button class="tab" data-tab="brand"><i class="ti ti-palette"></i>Brand &amp; Grid IG</button>
+    </nav>
+  </div>
+
+  <!-- GLOBAL FILTER BAR -->
+  <div class="filter-bar" id="filterBar">
+    <div class="search-wrap">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <input type="text" class="search-input" id="fSearch" placeholder="Cari judul, ide visual, atau caption... (tekan /)">
+    </div>
+    <select class="select-ctrl" id="fPhase" aria-label="Filter fase">
+      <option value="all">Semua Fase</option>
+    </select>
+    <select class="select-ctrl" id="fFormat" aria-label="Filter format">
+      <option value="all">Semua Format</option>
+      <option value="Feed">Feed (4:5)</option>
+      <option value="Carousel">Carousel (4:5)</option>
+      <option value="Reels">Reels (9:16)</option>
+      <option value="Story">Story (9:16)</option>
+    </select>
+    <select class="select-ctrl" id="fStatus" aria-label="Filter status">
+      <option value="all">Semua Status</option>
+    </select>
+    <select class="select-ctrl" id="fPic" aria-label="Filter PIC">
+      <option value="all">Semua PIC</option>
+    </select>
+    <button class="filter-chip" id="fOverdue"><i class="ti ti-alert-triangle"></i>Terlambat (<span id="overdueCount">0</span>)</button>
+    <button class="btn btn-sm" id="btnResetFilter" style="display:none"><i class="ti ti-x"></i>Reset</button>
+  </div>
+
+  <!-- VIEW CONTAINER -->
+  <main id="viewRoot"></main>
+</div>
+
+<!-- BACKDROP -->
+<div class="backdrop" id="backdrop"></div>
+
+<!-- SLIDE-OVER DETAIL DRAWER -->
+<aside class="drawer" id="detailDrawer" aria-label="Detail Konten">
+  <div class="drawer-head">
+    <div style="display:flex;align-items:center;gap:8px;min-width:0">
+      <span class="pill pill-mono pill-neutral" id="drCode">H-45</span>
+      <span style="font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="drHeaderTitle">Detail Konten</span>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="btn btn-sm" id="btnDupItem" title="Duplikat konten ini"><i class="ti ti-copy"></i></button>
+      <button class="btn btn-sm btn-icon" id="btnCloseDrawer" aria-label="Tutup"><i class="ti ti-x"></i></button>
+    </div>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <button class="btn btn-danger btn-sm" id="btnDeleteItem"><i class="ti ti-trash"></i>Hapus</button>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-sm" id="btnCancelDrawer">Tutup</button>
+      <button class="btn btn-primary btn-sm" id="btnSaveDrawer"><i class="ti ti-device-floppy"></i>Simpan Perubahan</button>
+    </div>
+  </div>
+</aside>
+
+<!-- GENERIC MODAL (TEAM / ADD CONTENT / SYNC) -->
+<div class="modal" id="appModal" role="dialog" aria-modal="true">
+  <div class="drawer-head">
+    <h3 style="font-size:16px;font-weight:700" id="modalTitle">Modal</h3>
+    <button class="btn btn-sm btn-icon" id="btnCloseModal" aria-label="Tutup"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="drawer-body" id="modalBody"></div>
+  <div class="drawer-foot" id="modalFoot"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="ti ti-check" style="color:#34D399"></i><span id="toastMsg"></span></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'see27_pm_v2';
+  const LEGACY_KEY = 'see27';
+
+  const PHASES = [
+    { id: 0, name: 'Teaser', range: 'H-45 sampai H-36', color: '#7C3AED' },
+    { id: 1, name: 'Pengenalan Acara', range: 'H-35 sampai H-21', color: '#059669' },
+    { id: 2, name: 'Hype & Edukasi', range: 'H-20 sampai H-8', color: '#EA580C' },
+    { id: 3, name: 'Hitung Mundur Akhir', range: 'H-7 sampai H-1', color: '#DB2777' },
+    { id: 4, name: 'Hari H & Pasca Acara', range: 'H-0 sampai H+7', color: '#2563EB' }
+  ];
+
+  const STATUSES = [
+    { id: 'idea', label: 'Brief / Ide', color: '#64748B', cls: 'st-idea', icon: 'ti-bulb' },
+    { id: 'design', label: 'Desain / Produksi', color: '#2563EB', cls: 'st-design', icon: 'ti-brush' },
+    { id: 'review', label: 'Review Tim', color: '#D97706', cls: 'st-review', icon: 'ti-eye-check' },
+    { id: 'ready', label: 'Siap Posting', color: '#7C3AED', cls: 'st-ready', icon: 'ti-calendar-check' },
+    { id: 'published', label: 'Sudah Terbit', color: '#059669', cls: 'st-published', icon: 'ti-circle-check' }
+  ];
+
+  const PRIORITIES = [
+    { id: 'high', label: 'Tinggi', color: '#DC2626' },
+    { id: 'medium', label: 'Sedang', color: '#D97706' },
+    { id: 'low', label: 'Rendah', color: '#64748B' }
+  ];
+
+  const FORMAT_ICONS = {
+    Feed: 'ti-photo',
+    Carousel: 'ti-layout-columns',
+    Reels: 'ti-movie',
+    Story: 'ti-circle-dashed'
+  };
+
+  const DEFAULT_TEAM = [
+    { id: 'rina', name: 'Rina', role: 'Koordinator', color: '#7C3AED' },
+    { id: 'bima', name: 'Bima', role: 'Desainer Grafis', color: '#2563EB' },
+    { id: 'dimas', name: 'Dimas', role: 'Video & Reels', color: '#D97706' },
+    { id: 'sari', name: 'Sari', role: 'Copywriter', color: '#059669' },
+    { id: 'nadia', name: 'Nadia', role: 'Admin IG', color: '#DB2777' }
+  ];
+
+  const DEFAULT_SUBTASKS = [
+    'Brief & copy caption siap',
+    'Desain / editing visual selesai',
+    'Review & approval koordinator',
+    'Upload & jadwalkan di Instagram'
+  ];
+
+  // [phase, h, format, title, notes, legacyDone, headline, bg, slides, caption]
+  const SEED_ITEMS = [
+    [0,45,"Carousel","Teaser: Something big, 45 days to go, Ready for the next big thing","Sudah diposting sebagai line feeds pertama.",1,"*45 days* to go!","b",["Something big is coming","45 days to go!","Ready for the next big thing?"],"Sesuatu yang besar sedang menuju Sintang."],
+    [0,43,"Feed","Reveal: tanggal, lokasi, dan tema Expo","Poster info inti. Tanggal jadi elemen terbesar, lokasi di bawahnya. CTA: simpan tanggalnya.",0,"Save the date *{date}*","l",[],"Tandai kalendermu, ini tanggalnya."],
+    [0,41,"Carousel","Apa itu Sintang Education Expo?","Gaya catatan berlanjut, tiap slide satu catatan dengan satu poin.",0,"Apa itu *Sintang Education Expo?*","b",["Cover pertanyaan","Latar belakang","Tujuan acara","Untuk siapa?","Yang akan kamu dapat","Ajak temanmu"],"Belum tahu Sintang Education Expo? Geser sampai akhir."],
+    [0,39,"Reels","Video teaser 15 detik","Animasi kertas catatan dan paper clip, musik upbeat, transisi cepat.",0,"Something *big* is coming","l",["0-3 dtk: catatan jatuh ke meja","3-8 dtk: judul Expo tertulis","8-12 dtk: cuplikan suasana expo","12-15 dtk: tanggal dan lokasi"],"15 detik untuk sesuatu yang kamu tunggu."],
+    [0,37,"Story","Polling: apa yang paling kamu tunggu?","Background terang, stiker polling di bawah catatan.",0,"Kamu paling *nunggu* apa?","l",["Pertanyaan dan stiker polling","Repost hasil polling"],"Pilih satu, kami siapkan."],
+    [1,35,"Carousel","Rangkaian acara yang akan hadir","Satu slide per kegiatan, ikon besar untuk tiap kegiatan.",0,"Ada *apa aja* di Expo?","b",["Cover","Expo kampus","Talkshow","Konsultasi jurusan","Lomba","Simpan postingan ini"],"Bukan cuma pameran, ini daftarnya."],
+    [1,33,"Feed","Pendaftaran peserta dibuka","Poster resmi, kontak panitia dan batas daftar di catatan kedua.",0,"Open *booth* registration","l",[],"Kampus dan instansi, ini kesempatanmu."],
+    [1,31,"Feed","Countdown H-30","Template countdown, latar biru agar selaras dengan H-45.",0,"*30 days* to go!","b",[],"Sebulan lagi."],
+    [1,29,"Carousel","Pengenalan peserta: kampus dan institusi #1","Logo kampus di catatan, warna aksen ikut warna kampus.",0,"Kenalan yuk: *kampus #1*","l",["Cover logo","Profil singkat","Prodi unggulan","Jalur beasiswa","Temui di booth"],"Kenalan dulu sebelum ketemu di Expo."],
+    [1,27,"Carousel","Speaker reveal #1","Slide 1 siluet misterius, slide 2 foto asli tertempel di catatan.",0,"Speaker *reveal* #1","b",["Siluet: tebak siapa?","Foto dan nama","Topik sesi","Jadwal sesi"],"Tebak siapa yang akan hadir."],
+    [1,25,"Reels","Behind the scenes persiapan","Footage asli panitia, teks tulisan tangan di atas video.",0,"Behind the *scenes*","l",["Rapat panitia","Proses desain","Cek venue","Tim melambaikan tangan"],"Ini yang terjadi di balik layar."],
+    [1,23,"Carousel","Pengenalan peserta #2","Sama dengan kampus #1 agar seri terlihat konsisten.",0,"Kenalan yuk: *kampus #2*","b",["Cover logo","Profil singkat","Prodi unggulan","Jalur beasiswa","Temui di booth"],"Peserta kedua sudah siap."],
+    [1,21,"Carousel","Tips memilih jurusan dan kampus","Gaya checklist di atas kertas catatan, mudah di-save.",0,"Bingung pilih *jurusan?*","l",["Cover","Kenali minatmu","Cek prospek kerja","Tanya kakak tingkat","Konsultasi di Expo"],"Simpan ini sebelum kamu menentukan pilihan."],
+    [2,19,"Carousel","Info beasiswa dan jalur masuk kuliah","Angka dan nama beasiswa ditulis besar dengan warna emas.",0,"Kuliah *gratis?* Bisa!","b",["Cover","KIP-K","Beasiswa daerah","Jalur prestasi","Tanya langsung di Expo"],"Kuliah tanpa biaya itu mungkin."],
+    [2,17,"Feed","Countdown H-15 dan speaker reveal #2","Catatan countdown, foto pembicara ditempel di pojok.",0,"*15 days* to go!","l",[],"Dua minggu lagi, dan pembicara kedua sudah siap."],
+    [2,15,"Reels","Daftar lengkap kampus peserta","Logo muncul satu per satu mengikuti beat musik.",0,"Siapa saja yang *hadir?*","b",["Pertanyaan pembuka","Logo bergantian","Total peserta","Tanggal hari H"],"Semua kampus ini akan ada di Sintang."],
+    [2,13,"Carousel","Rundown acara lengkap","Tabel waktu di atas catatan, slide akhir peta ruangan.",0,"*Rundown* acara","l",["Cover","Sesi pagi","Sesi siang","Sesi sore","Peta ruangan"],"Screenshot jadwal ini."],
+    [2,11,"Story","Giveaway atau kuis berhadiah","Hadiah di tengah catatan, stiker countdown untuk deadline.",0,"*Giveaway* time!","b",["Hadiah","Syarat ikut","Deadline dan stiker countdown"],"Ada hadiah untuk kamu."],
+    [2,9,"Carousel","Panduan datang: lokasi, parkir, dan tips","Peta sederhana gaya ilustrasi, pin lokasi warna emas.",0,"Panduan *datang* ke Expo","b",["Cover","Peta lokasi","Area parkir","Barang yang dibawa","Tips berkunjung"],"Biar kunjunganmu lancar."],
+    [3,7,"Feed","Countdown H-7: seminggu lagi","Template countdown yang sama.",0,"*7 days* to go!","l",[],"Seminggu lagi."],
+    [3,6,"Carousel","FAQ: pertanyaan yang sering muncul","Format tanya jawab, satu pertanyaan per catatan.",0,"Yang sering *ditanya*","b",["Cover","Gratis atau berbayar?","Boleh bawa orang tua?","Dapat apa saja?","Jam berapa?"],"Pertanyaanmu sudah kami jawab."],
+    [3,5,"Reels","Pesan singkat dari pembicara","Video vertikal pembicara, nama di lower third gaya catatan.",0,"Pesan dari *pembicara*","l",["Perkenalan","Pesan utama","Ajakan datang"],"Pesan dari pembicara untuk kamu."],
+    [3,3,"Feed","Countdown H-3 dan daftar doorprize","Hadiah ditempel di sekitar catatan countdown.",0,"*3 days* to go!","b",[],"Tiga hari lagi, dan doorprize-nya sudah siap."],
+    [3,2,"Story","Pengumuman pemenang giveaway","Nama pemenang di catatan, confetti emas.",0,"Selamat *pemenang!*","l",["Nama pemenang","Cara klaim hadiah"],"Cek, siapa tahu namamu di sini."],
+    [3,1,"Feed","Besok! Reminder terakhir","Countdown terakhir, tanggal dan jam paling menonjol.",0,"Sampai jumpa *besok!*","l",[],"Besok kita bertemu."],
+    [4,0,"Story","Hari H: live report","Foto asli, bingkai catatan kecil di pojok sebagai branding.",0,"*Live* dari Expo","b",["Opening","Suasana booth","Talkshow","Penutup"],"Kami sudah di lokasi."],
+    [4,-1,"Feed","Terima kasih dan recap","Kolase foto tertempel di catatan, angka pengunjung warna emas.",0,"Terima *kasih*, Sintang!","b",[],"Terima kasih sudah datang."],
+    [4,-3,"Reels","Aftermovie","Rangkuman 30 sampai 60 detik, tutup dengan logo dan teks sampai jumpa.",0,"*Aftermovie* 2027","l",["Pembukaan","Suasana booth","Talkshow","Momen pengunjung","Logo penutup"],"Momen yang patut diulang."],
+    [4,-5,"Carousel","Galeri momen terbaik","Setiap foto ditempel dengan selotip, gaya scrapbook.",0,"Momen *terbaik*","b",["Cover","Foto 1 sampai 8","Terima kasih"],"Kamu ada di salah satu foto ini?"],
+    [4,-7,"Feed","Sampai jumpa di edisi berikutnya","Penutup seri, kembali ke gaya teaser pertama.",0,"Sampai jumpa di *edisi berikutnya*","l",[],"Ini belum selesai."]
+  ];
+
+  // App State
+  let state = loadState();
+  let activeTab = 'dashboard';
+  let filters = { q: '', phase: 'all', format: 'all', status: 'all', pic: 'all', overdue: false };
+  let collapsedPhases = {};
+  let calYear = 2026, calMonth = 11; // Dec 2026 (0-indexed: 11)
+  let currentDrawerId = null;
+  let dragItemId = null;
+
+  const MONTHS_ID = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const MONTHS_FULL = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const DAYS_ID = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+
+  function todayMidnight() {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+
+  function buildSeedState() {
+    let legacy = {};
+    try { legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || '{}'); } catch {}
+
+    const items = SEED_ITEMS.map((d, idx) => {
+      const done = legacy[idx] !== undefined ? !!legacy[idx] : !!d[5];
+      let status = 'idea';
+      let checkedCount = 0;
+      if (done) {
+        status = 'published';
+        checkedCount = 4;
+      } else if (d[1] >= 43) {
+        status = 'ready';
+        checkedCount = 3;
+      } else if (d[1] >= 41) {
+        status = 'review';
+        checkedCount = 2;
+      } else if (d[1] >= 35) {
+        status = 'design';
+        checkedCount = 1;
+      }
+      const pic = d[2] === 'Reels' ? 'dimas' : (d[2] === 'Story' ? 'nadia' : (d[1] >= 39 ? 'bima' : 'sari'));
+      const priority = d[1] <= 7 && d[1] >= 0 ? 'high' : (d[1] >= 35 ? 'high' : 'medium');
+      return {
+        id: idx + 1,
+        phase: d[0],
+        h: d[1],
+        format: d[2],
+        title: d[3],
+        notes: d[4],
+        status,
+        pic,
+        priority,
+        headline: d[6],
+        bg: d[7],
+        slides: d[8].slice(),
+        caption: d[9],
+        assetLink: '',
+        subtasks: DEFAULT_SUBTASKS.map((t, k) => ({ text: t, done: k < checkedCount })),
+        comments: []
+      };
+    });
+
+    return {
+      version: 2,
+      eventDate: '2027-01-14',
+      theme: 'light',
+      team: DEFAULT_TEAM.map(m => ({ ...m })),
+      items
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.items)) return parsed;
+      }
+    } catch {}
+    return buildSeedState();
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {}
+  }
+
+  // Utilities
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeUrl(url) {
+    const s = String(url || '').trim();
+    if (!s) return '';
+    return /^https?:\/\//i.test(s) ? s : 'https://' + s;
+  }
+
+  function getEventDate() {
+    const val = state.eventDate || '2027-01-14';
+    const d = new Date(val + 'T00:00:00');
+    return isNaN(d.getTime()) ? new Date('2027-01-14T00:00:00') : d;
+  }
+
+  function itemDate(h) {
+    const d = getEventDate();
+    d.setDate(d.getDate() - Number(h || 0));
+    return d;
+  }
+
+  function hLabel(h) {
+    const n = Number(h);
+    if (n > 0) return 'H-' + n;
+    if (n === 0) return 'Hari H';
+    return 'H+' + Math.abs(n);
+  }
+
+  function fmtDateShort(d) {
+    return `${d.getDate()} ${MONTHS_ID[d.getMonth()]}`;
+  }
+
+  function fmtDateFull(d) {
+    return `${d.getDate()} ${MONTHS_ID[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function isOverdue(item) {
+    if (item.status === 'published') return false;
+    return itemDate(item.h) < todayMidnight();
+  }
+
+  function isToday(item) {
+    return itemDate(item.h).getTime() === todayMidnight().getTime();
+  }
+
+  function getStatus(id) {
+    return STATUSES.find(s => s.id === id) || STATUSES[0];
+  }
+
+  function getPhase(id) {
+    return PHASES.find(p => p.id === Number(id)) || PHASES[0];
+  }
+
+  function getMember(id) {
+    return state.team.find(m => m.id === id) || null;
+  }
+
+  function initials(name) {
+    const parts = String(name || '?').trim().split(/\s+/);
+    return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+  }
+
+  function renderHeadline(s) {
+    return esc(s)
+      .replace('{date}', fmtDateFull(getEventDate()))
+      .replace(/\*(.+?)\*/g, '<span class="g">$1</span>');
+  }
+
+  function renderMockup(item, opts = {}) {
+    const fmt = opts.grid ? (item.format === 'Carousel' ? 'Carousel' : 'Feed') : item.format;
+    const tall = fmt === 'Reels' || fmt === 'Story';
+    return `
+      <div class="mk ${item.bg === 'b' ? 'mb' : 'ml'}${tall ? ' tall' : ''}${opts.grid ? ' sq' : ''}">
+        <div class="lg">SE</div>
+        <div class="nw">
+          <div class="pb"></div>
+          <div class="pp">
+            <div class="tp"></div>
+            <div class="cl"></div>
+            <i class="ti ti-sparkles s1" aria-hidden="true"></i>
+            <i class="ti ti-school s2" aria-hidden="true"></i>
+            <div class="hd">${renderHeadline(item.headline)}</div>
+          </div>
+        </div>
+        <div class="ft"><span></span><span></span></div>
+        ${fmt === 'Reels' ? '<div class="ov"><i class="ti ti-player-play"></i></div>' : ''}
+        ${fmt === 'Carousel' ? '<div class="cr"><i class="ti ti-copy"></i></div>' : ''}
+        ${opts.grid && item.format === 'Reels' ? '<div class="cr"><i class="ti ti-movie"></i></div>' : ''}
+      </div>
+    `;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function copyText(txt, msg = 'Disalin ke clipboard') {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt, msg));
+    } else {
+      fallbackCopy(txt, msg);
+    }
+  }
+
+  function fallbackCopy(txt, msg) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(msg); } catch {}
+    document.body.removeChild(ta);
+  }
+
+  // Filtering
+  function getFilteredItems() {
+    const q = filters.q.trim().toLowerCase();
+    return state.items
+      .filter(it => {
+        if (filters.phase !== 'all' && it.phase !== Number(filters.phase)) return false;
+        if (filters.format !== 'all' && it.format !== filters.format) return false;
+        if (filters.status !== 'all' && it.status !== filters.status) return false;
+        if (filters.pic === 'unassigned' && it.pic) return false;
+        if (filters.pic !== 'all' && filters.pic !== 'unassigned' && it.pic !== filters.pic) return false;
+        if (filters.overdue && !isOverdue(it)) return false;
+        if (q) {
+          const hay = [it.title, it.notes, it.caption, it.headline, hLabel(it.h), ...it.slides].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => b.h - a.h); // H-45 first, H+7 last
+  }
+
+  function hasActiveFilter() {
+    return filters.q || filters.phase !== 'all' || filters.format !== 'all' || filters.status !== 'all' || filters.pic !== 'all' || filters.overdue;
+  }
+
+  function populateFilterSelects() {
+    const pSel = document.getElementById('fPhase');
+    const curP = pSel.value;
+    pSel.innerHTML = '<option value="all">Semua Fase</option>' +
+      PHASES.map(p => `<option value="${p.id}">${esc(p.name)} (${p.range})</option>`).join('');
+    pSel.value = curP || 'all';
+
+    const sSel = document.getElementById('fStatus');
+    const curS = sSel.value;
+    sSel.innerHTML = '<option value="all">Semua Status</option>' +
+      STATUSES.map(s => `<option value="${s.id}">${esc(s.label)}</option>`).join('');
+    sSel.value = curS || 'all';
+
+    const picSel = document.getElementById('fPic');
+    const curPic = picSel.value;
+    picSel.innerHTML = '<option value="all">Semua PIC</option><option value="unassigned">Belum Ditugaskan</option>' +
+      state.team.map(m => `<option value="${esc(m.id)}">${esc(m.name)} (${esc(m.role)})</option>`).join('');
+    picSel.value = curPic || 'all';
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme || 'light');
+    const ic = document.getElementById('themeIcon');
+    ic.className = state.theme === 'dark' ? 'ti ti-sun' : 'ti ti-moon';
+  }
+
+  function updateHeader() {
+    const evInput = document.getElementById('evDate');
+    if (evInput.value !== state.eventDate) evInput.value = state.eventDate;
+
+    const dl = Math.round((getEventDate() - todayMidnight()) / 86400000);
+    const cText = dl > 0 ? `H-${dl} (${dl} hari lagi)` : (dl === 0 ? 'HARI INI!' : `H+${Math.abs(dl)} (Selesai)`);
+    document.getElementById('countdownText').textContent = cText;
+
+    const total = state.items.length;
+    const pub = state.items.filter(i => i.status === 'published').length;
+    const wip = state.items.filter(i => i.status !== 'published' && i.status !== 'idea').length;
+    const pct = total ? Math.round((pub / total) * 100) : 0;
+
+    document.getElementById('topProgressFill').style.width = pct + '%';
+    document.getElementById('topProgressText').textContent = `${pub} / ${total} konten terbit (${pct}%)`;
+    document.getElementById('topWipText').textContent = `${wip} dalam produksi/review`;
+
+    const overCnt = state.items.filter(isOverdue).length;
+    document.getElementById('overdueCount').textContent = overCnt;
+    document.getElementById('cntKanban').textContent = total;
+    document.getElementById('fOverdue').classList.toggle('active', filters.overdue);
+    document.getElementById('btnResetFilter').style.display = hasActiveFilter() ? 'inline-flex' : 'none';
+    document.getElementById('filterBar').style.display = (activeTab === 'dashboard' || activeTab === 'brand') ? 'none' : 'flex';
+  }
+
+  // Status & PIC quick mutations
+  function setItemStatus(id, newStatus) {
+    const it = state.items.find(x => x.id === id);
+    if (!it) return;
+    it.status = newStatus;
+    if (newStatus === 'published') it.subtasks.forEach(s => s.done = true);
+    saveState();
+    render();
+    showToast(`Status "${it.title.slice(0, 26)}..." → ${getStatus(newStatus).label}`);
+  }
+
+  function setItemPic(id, picId) {
+    const it = state.items.find(x => x.id === id);
+    if (!it) return;
+    it.pic = picId;
+    saveState();
+    render();
+  }
+
+  function subtaskProgress(item) {
+    const tot = item.subtasks.length;
+    const dn = item.subtasks.filter(s => s.done).length;
+    return { dn, tot };
+  }
+
+  function deadlineBadge(item) {
+    if (item.status === 'published') return '';
+    if (isOverdue(item)) return '<span class="pill pill-danger"><i class="ti ti-alert-circle"></i>Terlambat</span>';
+    if (isToday(item)) return '<span class="pill pill-warning"><i class="ti ti-flame"></i>Hari Ini</span>';
+    return '';
+  }
+
+  function avatarBadge(picId, showName = true) {
+    const m = getMember(picId);
+    if (!m) return '<span style="font-size:11px;color:var(--text-muted)">Belum ada PIC</span>';
+    return `<span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500">
+      <span class="avatar" style="background:${esc(m.color)}">${esc(initials(m.name))}</span>
+      ${showName ? `<span>${esc(m.name)}</span>` : ''}
+    </span>`;
+  }
+
+  // ==================== VIEW 1: DASHBOARD ====================
+  function renderDashboard(root) {
+    const items = state.items;
+    const total = items.length;
+    const pub = items.filter(i => i.status === 'published').length;
+    const wip = items.filter(i => ['design', 'review', 'ready'].includes(i.status)).length;
+    const readyCnt = items.filter(i => i.status === 'ready' || i.status === 'review').length;
+    const overdueList = items.filter(isOverdue).sort((a, b) => b.h - a.h);
+    const todayMs = todayMidnight().getTime();
+    const upcoming = items
+      .filter(i => i.status !== 'published' && itemDate(i.h).getTime() >= todayMs)
+      .sort((a, b) => b.h - a.h)
+      .slice(0, 6);
+    const nextUp = items.filter(i => i.status !== 'published').sort((a, b) => b.h - a.h)[0];
+
+    root.innerHTML = `
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Konten Terbit</span><i class="ti ti-circle-check" style="color:#059669;font-size:18px"></i></div>
+          <div class="kpi-val">${pub} <span style="font-size:15px;font-weight:500;color:var(--text-muted)">/ ${total}</span></div>
+          <div class="kpi-sub">${total ? Math.round(pub / total * 100) : 0}% dari target kampanye Expo 2027</div>
+        </div>
+        <div class="kpi-card clickable" id="kpiWip">
+          <div class="kpi-label"><span>Sedang Berjalan (WIP)</span><i class="ti ti-loader-2" style="color:#2563EB;font-size:18px"></i></div>
+          <div class="kpi-val">${wip}</div>
+          <div class="kpi-sub">${readyCnt} menunggu review / siap posting</div>
+        </div>
+        <div class="kpi-card clickable" id="kpiOverdue">
+          <div class="kpi-label"><span>Terlambat / Lewat Jadwal</span><i class="ti ti-alert-triangle" style="color:${overdueList.length ? '#DC2626' : '#64748B'};font-size:18px"></i></div>
+          <div class="kpi-val" style="color:${overdueList.length ? '#DC2626' : 'inherit'}">${overdueList.length}</div>
+          <div class="kpi-sub">${overdueList.length ? 'Klik untuk filter konten terlambat' : 'Semua jadwal masih aman'}</div>
+        </div>
+        <div class="kpi-card clickable" id="kpiNext" data-id="${nextUp ? nextUp.id : ''}">
+          <div class="kpi-label"><span>Prioritas Terdekat</span><i class="ti ti-arrow-right-circle" style="color:#EFA300;font-size:18px"></i></div>
+          <div style="font-size:14px;font-weight:700;line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">
+            ${nextUp ? esc(nextUp.title) : 'Semua konten telah terbit!'}
+          </div>
+          <div class="kpi-sub">${nextUp ? `${hLabel(nextUp.h)} &bull; ${fmtDateShort(itemDate(nextUp.h))} &bull; ${nextUp.format}` : ''}</div>
+        </div>
+      </div>
+
+      <div class="dash-2col">
+        <div class="panel">
+          <div class="panel-title">
+            <span><i class="ti ti-chart-bar" style="color:var(--brand-blue);margin-right:6px"></i>Progres per Fase Kampanye</span>
+            <span style="font-size:11px;font-weight:500;color:var(--text-muted)">Hijau = Terbit &bull; Biru/Kuning = WIP</span>
+          </div>
+          ${PHASES.map(p => {
+            const arr = items.filter(i => i.phase === p.id);
+            const totP = arr.length || 1;
+            const pPub = arr.filter(i => i.status === 'published').length;
+            const pWip = arr.filter(i => ['design','review','ready'].includes(i.status)).length;
+            return `
+              <div class="phase-row">
+                <div class="phase-head">
+                  <span style="font-weight:600;display:flex;align-items:center;gap:6px">
+                    <span class="kb-dot" style="background:${p.color}"></span>${esc(p.name)}
+                    <span style="color:var(--text-muted);font-weight:400">${esc(p.range)}</span>
+                  </span>
+                  <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary)">${pPub}/${arr.length} terbit</span>
+                </div>
+                <div class="stack-bar">
+                  <div style="width:${(pPub / totP * 100)}%;background:#059669" title="Terbit: ${pPub}"></div>
+                  <div style="width:${(pWip / totP * 100)}%;background:#3B82F6" title="Proses: ${pWip}"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span><i class="ti ti-users" style="color:var(--brand-blue);margin-right:6px"></i>Beban Kerja Tim (PIC)</span>
+            <button class="btn btn-sm" id="dashManageTeam">Atur Tim</button>
+          </div>
+          ${state.team.map(m => {
+            const mine = items.filter(i => i.pic === m.id);
+            const mPub = mine.filter(i => i.status === 'published').length;
+            const mWip = mine.filter(i => i.status !== 'published').length;
+            const mLate = mine.filter(isOverdue).length;
+            return `
+              <div class="team-row" data-pic="${esc(m.id)}">
+                <span class="avatar avatar-lg" style="background:${esc(m.color)}">${esc(initials(m.name))}</span>
+                <div style="flex:1;min-width:0">
+                  <div style="font-weight:600;font-size:13px">${esc(m.name)} <span style="font-weight:400;color:var(--text-muted);font-size:12px">&bull; ${esc(m.role)}</span></div>
+                  <div style="font-size:11px;color:var(--text-secondary)">${mPub} terbit &bull; ${mWip} aktif ${mLate ? `&bull; <span style="color:#DC2626;font-weight:600">${mLate} terlambat</span>` : ''}</div>
+                </div>
+                <span class="pill pill-neutral pill-mono">${mine.length} tugas</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="dash-2col">
+        <div class="panel">
+          <div class="panel-title">
+            <span><i class="ti ti-calendar-up" style="color:var(--brand-blue);margin-right:6px"></i>Antrean Jadwal Terdekat</span>
+            <button class="btn btn-sm" id="dashGoTimeline">Lihat Semua</button>
+          </div>
+          ${upcoming.length ? upcoming.map(it => {
+            const st = getStatus(it.status);
+            return `
+              <div class="mini-item" data-open="${it.id}">
+                <span class="pill pill-mono pill-neutral">${hLabel(it.h)}</span>
+                <div style="flex:1;min-width:0">
+                  <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.title)}</div>
+                  <div style="font-size:11px;color:var(--text-muted)">${fmtDateFull(itemDate(it.h))} &bull; ${it.format}</div>
+                </div>
+                ${avatarBadge(it.pic, false)}
+                <span class="pill ${st.cls}">${esc(st.label)}</span>
+              </div>
+            `;
+          }).join('') : '<div style="font-size:13px;color:var(--text-muted)">Tidak ada jadwal mendatang yang belum terbit.</div>'}
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span><i class="ti ti-eye-check" style="color:#D97706;margin-right:6px"></i>Perlu Review / Tindakan Segera</span>
+            <button class="btn btn-sm" id="dashGoKanban">Buka Kanban</button>
+          </div>
+          ${(() => {
+            const actionItems = items
+              .filter(i => i.status === 'review' || i.status === 'ready' || isOverdue(i))
+              .sort((a, b) => b.h - a.h)
+              .slice(0, 6);
+            if (!actionItems.length) return '<div style="font-size:13px;color:var(--text-muted)">Semua aman, tidak ada item tertunda atau menunggu review.</div>';
+            return actionItems.map(it => {
+              const st = getStatus(it.status);
+              return `
+                <div class="mini-item" data-open="${it.id}">
+                  <span class="pill pill-mono pill-neutral">${hLabel(it.h)}</span>
+                  <div style="flex:1;min-width:0">
+                    <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.title)}</div>
+                    <div style="font-size:11px;color:var(--text-muted)">${fmtDateShort(itemDate(it.h))} &bull; ${it.format}</div>
+                  </div>
+                  ${deadlineBadge(it)}
+                  <span class="pill ${st.cls}">${esc(st.label)}</span>
+                </div>
+              `;
+            }).join('');
+          })()}
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openDrawer(Number(el.dataset.open)));
+    root.querySelectorAll('[data-pic]').forEach(el => el.onclick = () => {
+      filters.pic = el.dataset.pic;
+      document.getElementById('fPic').value = filters.pic;
+      switchTab('timeline');
+    });
+    document.getElementById('kpiOverdue').onclick = () => {
+      filters.overdue = true;
+      switchTab('timeline');
+    };
+    document.getElementById('kpiWip').onclick = () => switchTab('kanban');
+    const kpiNext = document.getElementById('kpiNext');
+    if (kpiNext.dataset.id) kpiNext.onclick = () => openDrawer(Number(kpiNext.dataset.id));
+    document.getElementById('dashManageTeam').onclick = openTeamModal;
+    document.getElementById('dashGoTimeline').onclick = () => switchTab('timeline');
+    document.getElementById('dashGoKanban').onclick = () => switchTab('kanban');
+  }
+
+  // ==================== VIEW 2: KANBAN BOARD ====================
+  function renderKanban(root) {
+    const items = getFilteredItems();
+
+    root.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;color:var(--text-muted)">
+        <span><i class="ti ti-hand-grab"></i> Tarik &amp; lepas (drag &amp; drop) kartu atau klik panah &larr;/&rarr; untuk memindahkan tahap produksi.</span>
+        <span>Menampilkan <b>${items.length}</b> konten</span>
+      </div>
+      <div class="kanban-wrap">
+        ${STATUSES.map((st, sIdx) => {
+          const colItems = items.filter(i => i.status === st.id);
+          return `
+            <div class="kb-col" data-status="${st.id}">
+              <div class="kb-col-head">
+                <div class="kb-col-title">
+                  <span class="kb-dot" style="background:${st.color}"></span>
+                  <span>${esc(st.label)}</span>
+                  <span class="pill pill-neutral pill-mono">${colItems.length}</span>
+                </div>
+                <button class="btn btn-sm btn-icon" data-add-status="${st.id}" title="Tambah di ${esc(st.label)}" style="width:26px;height:26px"><i class="ti ti-plus"></i></button>
+              </div>
+              ${colItems.length ? colItems.map(it => {
+                const ph = getPhase(it.phase);
+                const sub = subtaskProgress(it);
+                return `
+                  <div class="kb-card" draggable="true" data-id="${it.id}">
+                    <div class="kb-card-top">
+                      <div style="display:flex;gap:4px;flex-wrap:wrap">
+                        <span class="pill pill-mono pill-neutral">${hLabel(it.h)}</span>
+                        <span class="pill pill-neutral"><i class="ti ${FORMAT_ICONS[it.format] || 'ti-file'}"></i>${it.format}</span>
+                      </div>
+                      ${deadlineBadge(it)}
+                    </div>
+                    <div class="kb-card-title">${esc(it.title)}</div>
+                    <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:11px;color:var(--text-muted)">
+                      <span class="kb-dot" style="background:${ph.color};width:7px;height:7px"></span>
+                      <span>${fmtDateShort(itemDate(it.h))}</span>
+                      <span>&bull;</span>
+                      <span><i class="ti ti-checkbox"></i> ${sub.dn}/${sub.tot}</span>
+                      ${it.priority === 'high' ? '<span style="color:#DC2626;font-weight:700">&bull; Penting</span>' : ''}
+                    </div>
+                    <div class="kb-card-foot">
+                      ${avatarBadge(it.pic, true)}
+                      <div class="kb-move-btns">
+                        ${sIdx > 0 ? `<button class="kb-move-btn" data-move="${it.id}:${STATUSES[sIdx-1].id}" title="Mundurkan ke ${STATUSES[sIdx-1].label}"><i class="ti ti-chevron-left"></i></button>` : ''}
+                        ${sIdx < STATUSES.length - 1 ? `<button class="kb-move-btn" data-move="${it.id}:${STATUSES[sIdx+1].id}" title="Majukan ke ${STATUSES[sIdx+1].label}"><i class="ti ti-chevron-right"></i></button>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('') : `<div style="text-align:center;padding:24px 10px;font-size:12px;color:var(--text-muted);border:1px dashed var(--border-strong);border-radius:10px">Kosong</div>`}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    // Drag & Drop handlers
+    root.querySelectorAll('.kb-card').forEach(card => {
+      card.addEventListener('dragstart', e => {
+        dragItemId = Number(card.dataset.id);
+        card.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      card.addEventListener('dragend', () => {
+        card.classList.remove('dragging');
+        root.querySelectorAll('.kb-col').forEach(c => c.classList.remove('drag-over'));
+      });
+      card.addEventListener('click', e => {
+        if (e.target.closest('[data-move]')) return;
+        openDrawer(Number(card.dataset.id));
+      });
+    });
+
+    root.querySelectorAll('.kb-col').forEach(col => {
+      col.addEventListener('dragover', e => {
+        e.preventDefault();
+        col.classList.add('drag-over');
+      });
+      col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+      col.addEventListener('drop', e => {
+        e.preventDefault();
+        col.classList.remove('drag-over');
+        if (dragItemId != null) {
+          const targetStatus = col.dataset.status;
+          const it = state.items.find(x => x.id === dragItemId);
+          if (it && it.status !== targetStatus) setItemStatus(dragItemId, targetStatus);
+          dragItemId = null;
+        }
+      });
+    });
+
+    root.querySelectorAll('[data-move]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const [id, st] = btn.dataset.move.split(':');
+        setItemStatus(Number(id), st);
+      });
+    });
+
+    root.querySelectorAll('[data-add-status]').forEach(btn => {
+      btn.addEventListener('click', () => openNewContentModal({ status: btn.dataset.addStatus }));
+    });
+  }
+
+  // ==================== VIEW 3: TIMELINE & FASE ====================
+  function renderTimeline(root) {
+    const items = getFilteredItems();
+    if (!items.length) {
+      root.innerHTML = `<div class="empty-state"><i class="ti ti-filter-off" style="font-size:32px"></i><div style="margin-top:8px;font-weight:600">Tidak ada konten yang cocok dengan filter</div></div>`;
+      return;
+    }
+
+    let html = '';
+    PHASES.forEach(ph => {
+      const phItems = items.filter(i => i.phase === ph.id);
+      if (!phItems.length) return;
+      const pubCnt = phItems.filter(i => i.status === 'published').length;
+      const isCol = !!collapsedPhases[ph.id];
+
+      html += `
+        <div class="phase-section">
+          <div class="phase-banner" data-toggle-phase="${ph.id}">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span class="kb-dot" style="background:${ph.color};width:11px;height:11px"></span>
+              <span style="font-weight:700;font-size:14px">${esc(ph.name)}</span>
+              <span class="pill pill-neutral">${esc(ph.range)}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-secondary)">
+              <span><b>${pubCnt}</b> / ${phItems.length} terbit</span>
+              <i class="ti ti-chevron-${isCol ? 'right' : 'down'}"></i>
+            </div>
+          </div>
+          ${isCol ? '' : `
+          <div class="tl-table-wrap">
+            <table class="tl-table">
+              <thead>
+                <tr>
+                  <th style="width:95px">Jadwal</th>
+                  <th style="width:52px">Sketsa</th>
+                  <th>Konten &amp; Catatan</th>
+                  <th style="width:105px">Format</th>
+                  <th style="width:155px">Status</th>
+                  <th style="width:140px">PIC</th>
+                  <th style="width:85px">Checklist</th>
+                  <th style="width:70px">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${phItems.map(it => {
+                  const d = itemDate(it.h);
+                  const st = getStatus(it.status);
+                  const sub = subtaskProgress(it);
+                  return `
+                    <tr>
+                      <td>
+                        <div style="font-weight:700;font-size:13px">${DAYS_ID[d.getDay()]}, ${fmtDateShort(d)}</div>
+                        <div style="display:flex;gap:4px;margin-top:3px;flex-wrap:wrap">
+                          <span class="pill pill-mono pill-neutral">${hLabel(it.h)}</span>
+                          ${deadlineBadge(it)}
+                        </div>
+                      </td>
+                      <td>
+                        <div style="width:42px;cursor:pointer" data-open="${it.id}">${renderMockup(it)}</div>
+                      </td>
+                      <td>
+                        <div style="font-weight:600;font-size:13px;cursor:pointer;${it.status==='published'?'text-decoration:line-through;color:var(--text-muted)':''}" data-open="${it.id}">
+                          ${esc(it.title)}
+                        </div>
+                        <div style="font-size:11px;color:var(--text-muted);margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden">
+                          ${esc(it.notes)}
+                        </div>
+                      </td>
+                      <td>
+                        <span class="pill pill-neutral"><i class="ti ${FORMAT_ICONS[it.format] || 'ti-file'}"></i>${it.format}</span>
+                      </td>
+                      <td>
+                        <select class="inline-select ${st.cls}" data-inline-status="${it.id}">
+                          ${STATUSES.map(s => `<option value="${s.id}" ${s.id === it.status ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td>
+                        <select class="select-ctrl" style="padding:4px 8px;font-size:12px;min-width:120px" data-inline-pic="${it.id}">
+                          <option value="">-- Pilih PIC --</option>
+                          ${state.team.map(m => `<option value="${esc(m.id)}" ${m.id === it.pic ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td>
+                        <span class="pill pill-mono ${sub.dn === sub.tot ? 'st-published' : 'pill-neutral'}">${sub.dn}/${sub.tot}</span>
+                      </td>
+                      <td>
+                        <button class="btn btn-sm" data-open="${it.id}">Detail</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>`}
+        </div>
+      `;
+    });
+
+    root.innerHTML = html;
+
+    root.querySelectorAll('[data-toggle-phase]').forEach(el => {
+      el.onclick = () => {
+        const pid = Number(el.dataset.togglePhase);
+        collapsedPhases[pid] = !collapsedPhases[pid];
+        render();
+      };
+    });
+    root.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openDrawer(Number(el.dataset.open)));
+    root.querySelectorAll('[data-inline-status]').forEach(sel => {
+      sel.onchange = () => setItemStatus(Number(sel.dataset.inlineStatus), sel.value);
+    });
+    root.querySelectorAll('[data-inline-pic]').forEach(sel => {
+      sel.onchange = () => setItemPic(Number(sel.dataset.inlinePic), sel.value);
+    });
+  }
+
+  // ==================== VIEW 4: KALENDER ====================
+  function renderCalendar(root) {
+    const items = getFilteredItems();
+    const firstDay = new Date(calYear, calMonth, 1);
+    const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+    const startDate = new Date(calYear, calMonth, 1 - startOffset);
+    const evMs = getEventDate().getTime();
+    const tdMs = todayMidnight().getTime();
+
+    const byDate = {};
+    items.forEach(it => {
+      const d = itemDate(it.h);
+      const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+      if (!byDate[key]) byDate[key] = [];
+      byDate[key].push(it);
+    });
+
+    let cellsHtml = '';
+    for (let i = 0; i < 42; i++) {
+      const cur = new Date(startDate);
+      cur.setDate(startDate.getDate() + i);
+      const key = `${cur.getFullYear()}-${cur.getMonth()}-${cur.getDate()}`;
+      const isOther = cur.getMonth() !== calMonth;
+      const isTod = cur.getTime() === tdMs;
+      const isEv = cur.getTime() === evMs;
+      const list = byDate[key] || [];
+      const hFromEv = Math.round((getEventDate() - cur) / 86400000);
+
+      cellsHtml += `
+        <div class="cal-cell ${isOther ? 'other' : ''} ${isTod ? 'today' : ''} ${isEv ? 'evday' : ''}">
+          <div class="cal-day-num">
+            <span>
+              ${cur.getDate()}
+              ${isTod ? '<span class="pill pill-accent" style="font-size:9px;padding:0 5px">Hari Ini</span>' : ''}
+              ${isEv ? '<span class="pill" style="background:#EFA300;color:#1B2F6E;font-size:9px;padding:0 5px">HARI H</span>' : ''}
+            </span>
+            <button class="cal-add-btn" data-add-h="${hFromEv}" title="Tambah konten di tanggal ini"><i class="ti ti-plus"></i></button>
+          </div>
+          ${list.map(it => {
+            const st = getStatus(it.status);
+            return `
+              <div class="cal-chip" data-open="${it.id}" style="border-left-color:${st.color}" title="${esc(it.title)} (${esc(st.label)})">
+                <b>${hLabel(it.h)}</b> ${esc(it.title)}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    root.innerHTML = `
+      <div class="panel">
+        <div class="cal-header">
+          <div style="display:flex;align-items:center;gap:8px">
+            <button class="btn btn-sm btn-icon" id="calPrev" aria-label="Bulan sebelumnya"><i class="ti ti-chevron-left"></i></button>
+            <h2 style="font-size:17px;font-weight:700;min-width:160px;text-align:center">${MONTHS_FULL[calMonth]} ${calYear}</h2>
+            <button class="btn btn-sm btn-icon" id="calNext" aria-label="Bulan berikutnya"><i class="ti ti-chevron-right"></i></button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-sm" data-jump="2026-10">Nov 2026</button>
+            <button class="btn btn-sm" data-jump="2026-11">Des 2026</button>
+            <button class="btn btn-sm" data-jump="2027-0">Jan 2027</button>
+          </div>
+        </div>
+        <div class="cal-grid">
+          ${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d => `<div class="cal-dow">${d}</div>`).join('')}
+          ${cellsHtml}
+        </div>
+      </div>
+    `;
+
+    document.getElementById('calPrev').onclick = () => {
+      calMonth--;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      render();
+    };
+    document.getElementById('calNext').onclick = () => {
+      calMonth++;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      render();
+    };
+    root.querySelectorAll('[data-jump]').forEach(b => {
+      b.onclick = () => {
+        const [y, m] = b.dataset.jump.split('-').map(Number);
+        calYear = y; calMonth = m;
+        render();
+      };
+    });
+    root.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openDrawer(Number(el.dataset.open)));
+    root.querySelectorAll('[data-add-h]').forEach(btn => {
+      btn.onclick = () => openNewContentModal({ h: Number(btn.dataset.addH) });
+    });
+  }
+
+  // ==================== VIEW 5: SKETSA & BRIEF ====================
+  function renderSketches(root) {
+    const items = getFilteredItems();
+    if (!items.length) {
+      root.innerHTML = `<div class="empty-state"><i class="ti ti-pencil-off" style="font-size:32px"></i><div style="margin-top:8px;font-weight:600">Tidak ada sketsa yang cocok dengan filter</div></div>`;
+      return;
+    }
+
+    root.innerHTML = items.map(it => {
+      const ph = getPhase(it.phase);
+      const st = getStatus(it.status);
+      const tall = it.format === 'Reels' || it.format === 'Story';
+      const slideLbl = it.format === 'Carousel' ? 'Struktur Slide' : (it.format === 'Reels' ? 'Storyboard' : 'Frame Story');
+      const strip = it.format === 'Carousel' && it.slides.length ? `
+        <div style="display:flex;gap:4px;margin-top:8px">
+          ${it.slides.map((s, idx) => `
+            <div title="${esc(s)}" style="flex:1;aspect-ratio:4/5;border-radius:4px;border:1px solid var(--border);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;background:${idx === 0 ? (it.bg === 'b' ? '#1F4FD1' : '#EEF4FD') : 'var(--bg-subtle)'};color:${idx === 0 ? (it.bg === 'b' ? '#fff' : '#1B2F6E') : 'var(--text-secondary)'}">${idx + 1}</div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      return `
+        <div class="sketch-card">
+          <div style="width:${tall ? 155 : 200}px;flex:none;margin:0 auto">
+            ${renderMockup(it)}
+            ${strip}
+          </div>
+          <div style="flex:1;min-width:250px">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+                <span class="kb-dot" style="background:${ph.color}"></span>
+                <span style="font-size:12px;font-weight:600;color:var(--text-secondary)">${esc(ph.name)}</span>
+                <span class="pill pill-mono pill-neutral">${hLabel(it.h)}</span>
+                <span class="pill pill-neutral"><i class="ti ti-calendar"></i>${fmtDateFull(itemDate(it.h))}</span>
+                <span class="pill pill-neutral"><i class="ti ${FORMAT_ICONS[it.format] || 'ti-file'}"></i>${it.format} (${tall ? '9:16' : '4:5'})</span>
+                ${deadlineBadge(it)}
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                ${avatarBadge(it.pic, true)}
+                <select class="inline-select ${st.cls}" data-inline-status="${it.id}">
+                  ${STATUSES.map(s => `<option value="${s.id}" ${s.id === it.status ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <h3 style="font-size:17px;font-weight:700;margin-top:10px;line-height:1.35">${esc(it.title)}</h3>
+
+            ${it.slides.length ? `
+              <div class="sec-lbl">${slideLbl}</div>
+              ${it.slides.map((s, k) => `<div class="slide-row"><span class="slide-num">${k + 1}</span><span>${esc(s)}</span></div>`).join('')}
+            ` : `
+              <div class="sec-lbl">Layout Standar</div>
+              <div class="slide-row"><span class="slide-num">1</span>Logo tab di tengah atas</div>
+              <div class="slide-row"><span class="slide-num">2</span>Catatan &amp; paper clip, headline 2 warna</div>
+              <div class="slide-row"><span class="slide-num">3</span>Footer: akun IG &amp; alamat venue</div>
+            `}
+
+            <div class="sec-lbl">Ide Visual &amp; Catatan</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.6">${esc(it.notes)}</div>
+
+            <div class="sec-lbl">Hook / Caption</div>
+            <div class="caption-box">
+              <span style="font-style:italic">${esc(it.caption)}</span>
+              <button class="btn btn-sm" data-copy-cap="${it.id}" title="Salin caption"><i class="ti ti-copy"></i>Salin</button>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+              <button class="btn btn-primary btn-sm" data-open="${it.id}"><i class="ti ti-edit"></i>Edit Brief &amp; Checklist</button>
+              ${it.assetLink ? `<a class="btn btn-sm" href="${esc(safeUrl(it.assetLink))}" target="_blank" rel="noopener"><i class="ti ti-external-link"></i>Buka Aset Desain</a>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    root.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openDrawer(Number(el.dataset.open)));
+    root.querySelectorAll('[data-inline-status]').forEach(sel => {
+      sel.onchange = () => setItemStatus(Number(sel.dataset.inlineStatus), sel.value);
+    });
+    root.querySelectorAll('[data-copy-cap]').forEach(btn => {
+      btn.onclick = () => {
+        const it = state.items.find(x => x.id === Number(btn.dataset.copyCap));
+        if (it) copyText(it.caption, 'Hook caption disalin!');
+      };
+    });
+  }
+
+  // ==================== VIEW 6: BRAND & GRID IG ====================
+  function renderBrand(root) {
+    const swatches = [
+      ['#1B2F6E', 'Navy', 'Headline utama'],
+      ['#1F4FD1', 'Royal Blue', 'Latar post biru'],
+      ['#EFA300', 'Gold', 'Kata kunci / aksen'],
+      ['#EEF4FD', 'Sky Grid', 'Latar post terang'],
+      ['#FBFAF6', 'Paper', 'Kertas catatan'],
+      ['#C79A3B', 'Clip', 'Paper clip']
+    ];
+    const gridItems = state.items
+      .filter(i => i.format !== 'Story')
+      .slice()
+      .sort((a, b) => a.h - b.h); // newest (lowest H / H+7) first at top-left!
+
+    root.innerHTML = `
+      <div class="dash-2col">
+        <div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="panel-title"><span>Palet Warna Resmi (Klik untuk Salin Hex)</span></div>
+            <div class="swatch-grid">
+              ${swatches.map(s => `
+                <div class="swatch" data-hex="${s[0]}">
+                  <div style="height:54px;background:${s[0]}"></div>
+                  <div style="padding:8px 10px">
+                    <div style="font-size:13px;font-weight:700">${s[1]}</div>
+                    <div style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted)">${s[0]}</div>
+                    <div style="font-size:11px;color:var(--text-secondary)">${s[2]}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:16px">
+            <div class="panel-title"><span>Tipografi</span></div>
+            <div class="form-grid">
+              <div style="background:var(--bg-subtle);padding:12px;border-radius:10px">
+                <div style="font-size:11px;color:var(--text-muted);font-weight:600">Headline (Permanent Marker)</div>
+                <div style="font-family:var(--font-marker);font-size:24px;color:#1F4FD1;margin-top:4px;line-height:1.15">READY FOR <span style="color:#EFA300">THE NEXT</span></div>
+              </div>
+              <div style="background:var(--bg-subtle);padding:12px;border-radius:10px">
+                <div style="font-size:11px;color:var(--text-muted);font-weight:600">Info &amp; Footer (Sans-serif)</div>
+                <div style="font-size:14px;font-weight:600;margin-top:6px">Kab. Sintang, Kalimantan Barat</div>
+                <div style="font-size:12px;color:var(--text-secondary)">Untuk tanggal, lokasi venue, &amp; detail kecil</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><span>Elemen Wajib &amp; Aturan Layout</span></div>
+            <ul style="padding-left:18px;font-size:13px;color:var(--text-secondary);line-height:1.9">
+              <li><b>Logo tab</b> di tengah atas dengan latar putih.</li>
+              <li><b>Kertas catatan miring</b> dengan selotip di pojok dan paper clip emas.</li>
+              <li><b>Maksimal 2 warna</b> di headline: Navy untuk teks utama, Gold untuk kata kunci.</li>
+              <li><b>Selang-seling</b> latar Terang dan Biru agar grid membentuk pola checkerboard.</li>
+              <li><b>Ukuran Ekspor:</b> Feed/Carousel <code>1080 × 1350</code> (4:5), Reels/Story <code>1080 × 1920</code> (9:16).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span><i class="ti ti-brand-instagram" style="color:#DB2777;margin-right:6px"></i>Preview Grid Instagram</span>
+            <button class="btn btn-sm" id="btnAutoChecker"><i class="ti ti-wand"></i>Rapikan Pola Selang-Seling</button>
+          </div>
+          <div class="ig-phone">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+              <div style="width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid #EFA300;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1B2F6E;font-size:17px;flex:none">SE</div>
+              <div style="display:flex;gap:18px;font-size:12px;color:var(--text-secondary);text-align:center">
+                <div><div style="font-size:15px;font-weight:700;color:var(--text-primary)">${gridItems.length}</div>post</div>
+                <div><div style="font-size:15px;font-weight:700;color:var(--text-primary)">${state.items.filter(i=>i.format==='Reels').length}</div>reels</div>
+                <div><div style="font-size:15px;font-weight:700;color:var(--text-primary)">${state.items.filter(i=>i.format==='Story').length}</div>story</div>
+              </div>
+            </div>
+            <div style="font-size:13px;font-weight:700">sintangeducationexpo</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px">
+              Postingan terbaru di kiri atas. Klik kotak untuk edit brief atau ubah warna latar.
+            </div>
+            <div class="ig-grid">
+              ${gridItems.map(it => {
+                const st = getStatus(it.status);
+                return `
+                  <div class="ig-tile" data-open="${it.id}" title="${hLabel(it.h)} - ${esc(it.title)}">
+                    ${renderMockup(it, { grid: true })}
+                    <span class="ig-tile-badge" style="border-left:3px solid ${st.color}">${hLabel(it.h)}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll('[data-hex]').forEach(el => {
+      el.onclick = () => copyText(el.dataset.hex, `Kode warna ${el.dataset.hex} disalin!`);
+    });
+    root.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openDrawer(Number(el.dataset.open)));
+    document.getElementById('btnAutoChecker').onclick = () => {
+      const sorted = state.items.filter(i => i.format !== 'Story').slice().sort((a, b) => b.h - a.h);
+      sorted.forEach((it, idx) => { it.bg = idx % 2 === 0 ? 'b' : 'l'; });
+      saveState();
+      render();
+      showToast('Pola grid dirapikan selang-seling Biru & Terang!');
+    };
+  }
+
+  // ==================== SLIDE-OVER DETAIL DRAWER ====================
+  function openDrawer(id) {
+    const it = state.items.find(x => x.id === id);
+    if (!it) return;
+    currentDrawerId = id;
+
+    document.getElementById('drCode').textContent = hLabel(it.h);
+    document.getElementById('drHeaderTitle').textContent = it.title;
+
+    const tall = it.format === 'Reels' || it.format === 'Story';
+    const body = document.getElementById('drawerBody');
+    body.innerHTML = `
+      <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:16px;flex-wrap:wrap">
+        <div style="width:${tall ? 110 : 135}px;flex:none">${renderMockup(it)}</div>
+        <div style="flex:1;min-width:210px">
+          <div class="field">
+            <label>Judul Konten</label>
+            <input class="input-ctrl" id="edTitle" value="${esc(it.title)}">
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Status Produksi</label>
+              <select class="select-ctrl" style="width:100%" id="edStatus">
+                ${STATUSES.map(s => `<option value="${s.id}" ${s.id === it.status ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>PIC / Penanggung Jawab</label>
+              <select class="select-ctrl" style="width:100%" id="edPic">
+                <option value="">-- Belum Ditugaskan --</option>
+                ${state.team.map(m => `<option value="${esc(m.id)}" ${m.id === it.pic ? 'selected' : ''}>${esc(m.name)} (${esc(m.role)})</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Fase Kampanye</label>
+          <select class="select-ctrl" style="width:100%" id="edPhase">
+            ${PHASES.map(p => `<option value="${p.id}" ${p.id === it.phase ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>H-Minus (Contoh: 15 = H-15, -3 = H+3)</label>
+          <input type="number" class="input-ctrl" id="edH" value="${it.h}">
+        </div>
+        <div class="field">
+          <label>Format Konten</label>
+          <select class="select-ctrl" style="width:100%" id="edFormat">
+            ${['Feed','Carousel','Reels','Story'].map(f => `<option value="${f}" ${f === it.format ? 'selected' : ''}>${f}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Latar Desain &amp; Prioritas</label>
+          <div style="display:flex;gap:6px">
+            <select class="select-ctrl" style="flex:1;min-width:0" id="edBg">
+              <option value="b" ${it.bg === 'b' ? 'selected' : ''}>Biru</option>
+              <option value="l" ${it.bg === 'l' ? 'selected' : ''}>Terang</option>
+            </select>
+            <select class="select-ctrl" style="flex:1;min-width:0" id="edPriority">
+              ${PRIORITIES.map(p => `<option value="${p.id}" ${p.id === it.priority ? 'selected' : ''}>${p.label}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Headline di Gambar (gunakan *kata* untuk warna emas, {date} untuk tanggal)</label>
+        <input class="input-ctrl" id="edHeadline" value="${esc(it.headline)}">
+      </div>
+
+      <div class="field">
+        <label>Struktur Slide / Storyboard (satu baris per slide/frame)</label>
+        <textarea class="textarea-ctrl" rows="3" id="edSlides">${esc(it.slides.join('\n'))}</textarea>
+      </div>
+
+      <div class="field">
+        <label>Ide Visual / Brief Desainer</label>
+        <textarea class="textarea-ctrl" rows="2" id="edNotes">${esc(it.notes)}</textarea>
+      </div>
+
+      <div class="field">
+        <label style="display:flex;justify-content:space-between">
+          <span>Hook / Draft Caption</span>
+          <button type="button" class="btn btn-sm" id="btnCopyDrawerCap" style="padding:1px 8px;font-size:11px"><i class="ti ti-copy"></i>Salin</button>
+        </label>
+        <textarea class="textarea-ctrl" rows="2" id="edCaption">${esc(it.caption)}</textarea>
+      </div>
+
+      <div class="field">
+        <label>Link Aset Desain (Canva / Google Drive / Figma)</label>
+        <input class="input-ctrl" id="edAsset" placeholder="https://..." value="${esc(it.assetLink || '')}">
+      </div>
+
+      <div class="sec-lbl">Checklist Produksi</div>
+      <div id="drSubtasks">
+        ${it.subtasks.map((st, idx) => `
+          <label class="subtask-row ${st.done ? 'done' : ''}">
+            <input type="checkbox" data-sub="${idx}" ${st.done ? 'checked' : ''}>
+            <span>${esc(st.text)}</span>
+          </label>
+        `).join('')}
+      </div>
+
+      <div class="sec-lbl">Catatan Review / Komentar Tim (${it.comments.length})</div>
+      <div id="drComments">
+        ${it.comments.map(c => `
+          <div class="comment-item">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:2px">
+              <b>${esc(c.author)}</b>
+              <span>${esc(c.time)}</span>
+            </div>
+            <div style="font-size:13px">${esc(c.text)}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <select class="select-ctrl" id="cmtAuthor" style="min-width:110px">
+          ${state.team.map(m => `<option value="${esc(m.name)}">${esc(m.name)}</option>`).join('')}
+        </select>
+        <input class="input-ctrl" id="cmtText" placeholder="Tulis catatan revisi atau update...">
+        <button type="button" class="btn btn-sm btn-primary" id="btnAddComment">Kirim</button>
+      </div>
+    `;
+
+    body.querySelectorAll('[data-sub]').forEach(cb => {
+      cb.onchange = () => {
+        const idx = Number(cb.dataset.sub);
+        it.subtasks[idx].done = cb.checked;
+        cb.closest('.subtask-row').classList.toggle('done', cb.checked);
+        saveState();
+        render();
+      };
+    });
+
+    document.getElementById('btnCopyDrawerCap').onclick = () => copyText(document.getElementById('edCaption').value, 'Caption disalin!');
+    document.getElementById('btnAddComment').onclick = () => {
+      const txt = document.getElementById('cmtText').value.trim();
+      if (!txt) return;
+      const author = document.getElementById('cmtAuthor').value || 'Tim';
+      const now = new Date();
+      const time = `${now.getDate()} ${MONTHS_ID[now.getMonth()]} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      it.comments.push({ author, text: txt, time });
+      saveState();
+      openDrawer(id);
+      showToast('Catatan tim ditambahkan');
+    };
+
+    document.getElementById('backdrop').classList.add('open');
+    document.getElementById('detailDrawer').classList.add('open');
+  }
+
+  function closeDrawer() {
+    document.getElementById('detailDrawer').classList.remove('open');
+    if (!document.getElementById('appModal').classList.contains('open')) {
+      document.getElementById('backdrop').classList.remove('open');
+    }
+    currentDrawerId = null;
+  }
+
+  function saveDrawerChanges() {
+    const it = state.items.find(x => x.id === currentDrawerId);
+    if (!it) return;
+    it.title = document.getElementById('edTitle').value.trim() || it.title;
+    it.status = document.getElementById('edStatus').value;
+    it.pic = document.getElementById('edPic').value;
+    it.phase = Number(document.getElementById('edPhase').value);
+    it.h = Number(document.getElementById('edH').value);
+    it.format = document.getElementById('edFormat').value;
+    it.bg = document.getElementById('edBg').value;
+    it.priority = document.getElementById('edPriority').value;
+    it.headline = document.getElementById('edHeadline').value;
+    it.slides = document.getElementById('edSlides').value.split('\n').map(s => s.trim()).filter(Boolean);
+    it.notes = document.getElementById('edNotes').value;
+    it.caption = document.getElementById('edCaption').value;
+    it.assetLink = document.getElementById('edAsset').value.trim();
+    if (it.status === 'published') it.subtasks.forEach(s => s.done = true);
+
+    saveState();
+    closeDrawer();
+    render();
+    showToast('Perubahan konten disimpan!');
+  }
+
+  // ==================== MODALS ====================
+  function openModal(title, bodyHtml, footHtml) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = bodyHtml;
+    document.getElementById('modalFoot').innerHTML = footHtml;
+    document.getElementById('backdrop').classList.add('open');
+    document.getElementById('appModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('appModal').classList.remove('open');
+    if (!document.getElementById('detailDrawer').classList.contains('open')) {
+      document.getElementById('backdrop').classList.remove('open');
+    }
+  }
+
+  function openNewContentModal(preset = {}) {
+    const hVal = preset.h !== undefined ? preset.h : 20;
+    const stVal = preset.status || 'idea';
+    openModal(
+      'Tambah Konten Baru',
+      `
+        <div class="field">
+          <label>Judul Konten</label>
+          <input class="input-ctrl" id="newTitle" placeholder="Contoh: Pengenalan Peserta: Kampus #3">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Fase</label>
+            <select class="select-ctrl" style="width:100%" id="newPhase">
+              ${PHASES.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label>H-Minus (Contoh: 20 = H-20, -2 = H+2)</label>
+            <input type="number" class="input-ctrl" id="newH" value="${hVal}">
+          </div>
+          <div class="field">
+            <label>Format</label>
+            <select class="select-ctrl" style="width:100%" id="newFormat">
+              <option value="Carousel">Carousel (4:5)</option>
+              <option value="Feed">Feed (4:5)</option>
+              <option value="Reels">Reels (9:16)</option>
+              <option value="Story">Story (9:16)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>PIC</label>
+            <select class="select-ctrl" style="width:100%" id="newPic">
+              <option value="">-- Pilih PIC --</option>
+              ${state.team.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label>Status Awal</label>
+            <select class="select-ctrl" style="width:100%" id="newStatus">
+              ${STATUSES.map(s => `<option value="${s.id}" ${s.id === stVal ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label>Latar Desain</label>
+            <select class="select-ctrl" style="width:100%" id="newBg">
+              <option value="b">Biru (#1F4FD1)</option>
+              <option value="l">Terang (#EEF4FD)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Headline di Gambar (*kata* untuk warna emas)</label>
+          <input class="input-ctrl" id="newHeadline" placeholder="Kenalan yuk: *kampus #3*">
+        </div>
+        <div class="field">
+          <label>Ide Visual / Catatan</label>
+          <textarea class="textarea-ctrl" rows="2" id="newNotes" placeholder="Konsep visual atau instruksi desain..."></textarea>
+        </div>
+        <div class="field">
+          <label>Hook Caption</label>
+          <input class="input-ctrl" id="newCaption" placeholder="Kalimat pembuka caption Instagram...">
+        </div>
+      `,
+      `
+        <span></span>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-sm" id="mdlCancel">Batal</button>
+          <button class="btn btn-primary btn-sm" id="mdlCreate"><i class="ti ti-plus"></i>Tambah ke Plan</button>
+        </div>
+      `
+    );
+    document.getElementById('mdlCancel').onclick = closeModal;
+    document.getElementById('mdlCreate').onclick = () => {
+      const title = document.getElementById('newTitle').value.trim();
+      if (!title) { showToast('Judul konten wajib diisi'); return; }
+      const nextId = state.items.reduce((m, x) => Math.max(m, x.id), 0) + 1;
+      const newSt = document.getElementById('newStatus').value;
+      state.items.push({
+        id: nextId,
+        phase: Number(document.getElementById('newPhase').value),
+        h: Number(document.getElementById('newH').value),
+        format: document.getElementById('newFormat').value,
+        title,
+        notes: document.getElementById('newNotes').value.trim() || 'Sesuaikan dengan panduan visual SEE 2027.',
+        status: newSt,
+        pic: document.getElementById('newPic').value,
+        priority: 'medium',
+        headline: document.getElementById('newHeadline').value.trim() || title,
+        bg: document.getElementById('newBg').value,
+        slides: [],
+        caption: document.getElementById('newCaption').value.trim() || title,
+        assetLink: '',
+        subtasks: DEFAULT_SUBTASKS.map(t => ({ text: t, done: newSt === 'published' })),
+        comments: []
+      });
+      saveState();
+      closeModal();
+      render();
+      showToast('Konten baru ditambahkan!');
+    };
+  }
+
+  function openTeamModal() {
+    const palette = ['#7C3AED','#2563EB','#D97706','#059669','#DB2777','#DC2626','#0891B2'];
+    openModal(
+      'Kelola Anggota Tim & PIC',
+      `
+        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px">
+          Sesuaikan nama anggota tim agar setiap konten dapat dipantau penanggung jawabnya.
+        </div>
+        <div id="teamList">
+          ${state.team.map((m, idx) => `
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+              <span class="avatar avatar-lg" style="background:${esc(m.color)}">${esc(initials(m.name))}</span>
+              <input class="input-ctrl" style="flex:1" data-tm-name="${idx}" value="${esc(m.name)}" placeholder="Nama">
+              <input class="input-ctrl" style="flex:1" data-tm-role="${idx}" value="${esc(m.role)}" placeholder="Peran">
+              <button class="btn btn-sm btn-danger" data-tm-del="${idx}" title="Hapus"><i class="ti ti-trash"></i></button>
+            </div>
+          `).join('')}
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px">Tambah Anggota Baru</div>
+          <div style="display:flex;gap:8px">
+            <input class="input-ctrl" id="addTmName" placeholder="Nama anggota">
+            <input class="input-ctrl" id="addTmRole" placeholder="Peran (mis: Fotografer)">
+            <button class="btn btn-primary btn-sm" id="btnAddTm"><i class="ti ti-plus"></i>Tambah</button>
+          </div>
+        </div>
+      `,
+      `
+        <span></span>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-sm" id="mdlCloseTm">Tutup</button>
+          <button class="btn btn-primary btn-sm" id="mdlSaveTm">Simpan Tim</button>
+        </div>
+      `
+    );
+
+    document.querySelectorAll('[data-tm-del]').forEach(btn => {
+      btn.onclick = () => {
+        if (state.team.length <= 1) { showToast('Minimal harus ada 1 anggota tim'); return; }
+        const removed = state.team.splice(Number(btn.dataset.tmDel), 1)[0];
+        state.items.forEach(it => { if (it.pic === removed.id) it.pic = ''; });
+        saveState();
+        openTeamModal();
+      };
+    });
+
+    document.getElementById('btnAddTm').onclick = () => {
+      const name = document.getElementById('addTmName').value.trim();
+      const role = document.getElementById('addTmRole').value.trim() || 'Tim Konten';
+      if (!name) return;
+      const id = 'tm_' + Date.now();
+      const color = palette[state.team.length % palette.length];
+      state.team.push({ id, name, role, color });
+      saveState();
+      openTeamModal();
+    };
+
+    document.getElementById('mdlCloseTm').onclick = () => { closeModal(); render(); };
+    document.getElementById('mdlSaveTm').onclick = () => {
+      document.querySelectorAll('[data-tm-name]').forEach(inp => {
+        const idx = Number(inp.dataset.tmName);
+        if (state.team[idx]) state.team[idx].name = inp.value.trim() || state.team[idx].name;
+      });
+      document.querySelectorAll('[data-tm-role]').forEach(inp => {
+        const idx = Number(inp.dataset.tmRole);
+        if (state.team[idx]) state.team[idx].role = inp.value.trim() || state.team[idx].role;
+      });
+      saveState();
+      closeModal();
+      render();
+      showToast('Daftar tim diperbarui!');
+    };
+  }
+
+  function openDataModal() {
+    openModal(
+      'Sinkronisasi, Backup & Export Tim',
+      `
+        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">
+          Karena aplikasi ini berjalan langsung di browser tanpa server, gunakan <b>Export JSON</b> untuk membagikan progres terbaru ke tim lewat WhatsApp / Google Drive, lalu anggota lain tinggal klik <b>Import JSON</b>.
+        </div>
+        <div style="display:grid;gap:10px">
+          <button class="btn" id="expJson" style="justify-content:flex-start"><i class="ti ti-download"></i>Export Progres Lengkap (.JSON) — untuk dibagikan ke tim</button>
+          <button class="btn" id="expCsv" style="justify-content:flex-start"><i class="ti ti-file-spreadsheet"></i>Export Tabel Jadwal (.CSV) — buka di Excel / Google Sheets</button>
+          <label class="btn" style="justify-content:flex-start;cursor:pointer">
+            <i class="ti ti-upload"></i>Import File Progres Tim (.JSON)
+            <input type="file" id="impJson" accept=".json" style="display:none">
+          </label>
+          <button class="btn btn-danger" id="btnResetDefault" style="justify-content:flex-start;margin-top:8px"><i class="ti ti-refresh"></i>Reset Semua Data ke Template Awal</button>
+        </div>
+      `,
+      `<button class="btn btn-sm" id="mdlCloseData">Tutup</button>`
+    );
+
+    document.getElementById('mdlCloseData').onclick = closeModal;
+    document.getElementById('expJson').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      downloadBlob(blob, `SEE2027_Content_Plan_${new Date().toISOString().slice(0,10)}.json`);
+      showToast('File JSON berhasil diunduh!');
+    };
+    document.getElementById('expCsv').onclick = () => {
+      const headers = ['H-Minus','Tanggal','Fase','Format','Judul','Status','PIC','Prioritas','Caption','Link Aset'];
+      const rows = state.items.slice().sort((a,b) => b.h - a.h).map(it => [
+        hLabel(it.h),
+        fmtDateFull(itemDate(it.h)),
+        getPhase(it.phase).name,
+        it.format,
+        it.title,
+        getStatus(it.status).label,
+        (getMember(it.pic) || {}).name || '-',
+        it.priority,
+        it.caption,
+        it.assetLink || ''
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      downloadBlob(blob, `SEE2027_Jadwal_Konten.csv`);
+      showToast('File CSV berhasil diunduh!');
+    };
+    document.getElementById('impJson').onchange = e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.items)) throw new Error('Invalid');
+          state = parsed;
+          saveState();
+          closeModal();
+          applyTheme();
+          render();
+          showToast('Data progres tim berhasil dimuat!');
+        } catch {
+          showToast('Format file JSON tidak valid!');
+        }
+      };
+      reader.readAsText(file);
+    };
+    document.getElementById('btnResetDefault').onclick = () => {
+      if (confirm('Yakin reset semua progres, perubahan jadwal, dan komentar ke template awal?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        state = buildSeedState();
+        saveState();
+        closeModal();
+        render();
+        showToast('Data dikembalikan ke template awal');
+      }
+    };
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function copyWhatsAppReport() {
+    const total = state.items.length;
+    const pub = state.items.filter(i => i.status === 'published').length;
+    const review = state.items.filter(i => i.status === 'review');
+    const ready = state.items.filter(i => i.status === 'ready');
+    const late = state.items.filter(isOverdue);
+    const dl = Math.round((getEventDate() - todayMidnight()) / 86400000);
+
+    const lines = [
+      `*UPDATE CONTENT PLAN - SINTANG EDUCATION EXPO 2027*`,
+      `Hari H: ${fmtDateFull(getEventDate())} (${dl > 0 ? `H-${dl}` : dl === 0 ? 'Hari Ini' : 'Selesai'})`,
+      `Progres Terbit: *${pub}/${total}* (${total ? Math.round(pub/total*100) : 0}%)`,
+      ``
+    ];
+    if (ready.length) {
+      lines.push(`*Siap Posting (${ready.length}):*`);
+      ready.forEach(i => lines.push(`- [${hLabel(i.h)}] ${i.title} (PIC: ${(getMember(i.pic)||{}).name || '-'})`));
+      lines.push('');
+    }
+    if (review.length) {
+      lines.push(`*Butuh Review Tim (${review.length}):*`);
+      review.forEach(i => lines.push(`- [${hLabel(i.h)}] ${i.title} (PIC: ${(getMember(i.pic)||{}).name || '-'})`));
+      lines.push('');
+    }
+    if (late.length) {
+      lines.push(`*Perlu Dikejar / Lewat Jadwal (${late.length}):*`);
+      late.forEach(i => lines.push(`- [${hLabel(i.h)} - ${fmtDateShort(itemDate(i.h))}] ${i.title} (${getStatus(i.status).label})`));
+    }
+    copyText(lines.join('\n'), 'Laporan progres siap tempel di WhatsApp!');
+  }
+
+  // ==================== MAIN RENDER & EVENTS ====================
+  function switchTab(name) {
+    activeTab = name;
+    render();
+  }
+
+  function render() {
+    populateFilterSelects();
+    updateHeader();
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+
+    const root = document.getElementById('viewRoot');
+    if (activeTab === 'dashboard') renderDashboard(root);
+    else if (activeTab === 'kanban') renderKanban(root);
+    else if (activeTab === 'timeline') renderTimeline(root);
+    else if (activeTab === 'calendar') renderCalendar(root);
+    else if (activeTab === 'sketches') renderSketches(root);
+    else if (activeTab === 'brand') renderBrand(root);
+  }
+
+  // Wire global events
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+  document.getElementById('evDate').onchange = e => {
+    if (!e.target.value) return;
+    state.eventDate = e.target.value;
+    saveState();
+    render();
+    showToast('Tanggal Hari H diperbarui');
+  };
+
+  document.getElementById('btnTheme').onclick = () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    saveState();
+    applyTheme();
+  };
+
+  document.getElementById('fSearch').oninput = e => { filters.q = e.target.value; render(); };
+  document.getElementById('fPhase').onchange = e => { filters.phase = e.target.value; render(); };
+  document.getElementById('fFormat').onchange = e => { filters.format = e.target.value; render(); };
+  document.getElementById('fStatus').onchange = e => { filters.status = e.target.value; render(); };
+  document.getElementById('fPic').onchange = e => { filters.pic = e.target.value; render(); };
+  document.getElementById('fOverdue').onclick = () => { filters.overdue = !filters.overdue; render(); };
+  document.getElementById('btnResetFilter').onclick = () => {
+    filters = { q: '', phase: 'all', format: 'all', status: 'all', pic: 'all', overdue: false };
+    document.getElementById('fSearch').value = '';
+    document.getElementById('fPhase').value = 'all';
+    document.getElementById('fFormat').value = 'all';
+    document.getElementById('fStatus').value = 'all';
+    document.getElementById('fPic').value = 'all';
+    render();
+  };
+
+  document.getElementById('btnNewContent').onclick = () => openNewContentModal();
+  document.getElementById('btnTeamModal').onclick = openTeamModal;
+  document.getElementById('btnDataModal').onclick = openDataModal;
+  document.getElementById('btnWaReport').onclick = copyWhatsAppReport;
+
+  document.getElementById('btnCloseDrawer').onclick = closeDrawer;
+  document.getElementById('btnCancelDrawer').onclick = closeDrawer;
+  document.getElementById('btnSaveDrawer').onclick = saveDrawerChanges;
+  document.getElementById('btnDeleteItem').onclick = () => {
+    if (!confirm('Hapus konten ini dari daftar?')) return;
+    state.items = state.items.filter(x => x.id !== currentDrawerId);
+    saveState();
+    closeDrawer();
+    render();
+    showToast('Konten dihapus');
+  };
+  document.getElementById('btnDupItem').onclick = () => {
+    const it = state.items.find(x => x.id === currentDrawerId);
+    if (!it) return;
+    const copy = JSON.parse(JSON.stringify(it));
+    copy.id = state.items.reduce((m, x) => Math.max(m, x.id), 0) + 1;
+    copy.title = it.title + ' (Salinan)';
+    copy.status = 'idea';
+    copy.subtasks.forEach(s => s.done = false);
+    copy.comments = [];
+    state.items.push(copy);
+    saveState();
+    openDrawer(copy.id);
+    render();
+    showToast('Konten diduplikasi!');
+  };
+
+  document.getElementById('btnCloseModal').onclick = closeModal;
+  document.getElementById('backdrop').onclick = () => { closeDrawer(); closeModal(); };
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeDrawer(); closeModal(); }
+    if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) {
+      e.preventDefault();
+      if (activeTab === 'dashboard' || activeTab === 'brand') switchTab('timeline');
+      document.getElementById('fSearch').focus();
+    }
+  });
+
+  applyTheme();
+  render();
+})();
+</script>
+</body>
+</html>
