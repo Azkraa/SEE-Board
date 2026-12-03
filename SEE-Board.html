@@ -3509,16 +3509,20 @@ a { color: var(--brand-blue); text-decoration: none; }
         render();
         return;
       }
-      localStorage.setItem(GAS_URL_KEY, url);
       stEl.innerHTML = '<span style="color:var(--text-secondary)">Menguji koneksi ke Apps Script...</span>';
       try {
-        const ping = await gasGet('ping');
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(url + sep + 'action=ping&t=' + Date.now(), { method: 'GET', redirect: 'follow' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const ping = await res.json();
         if (!ping.ok) throw new Error(ping.error || 'Ping gagal');
+        localStorage.setItem(GAS_URL_KEY, url);
         stEl.innerHTML = '<span style="color:var(--status-published-fg);font-weight:600">Terhubung ke Google Apps Script! Silakan Login untuk mulai upload & approval.</span>';
         await syncFromServer(true);
         updateAuthUI();
       } catch (e) {
-        stEl.innerHTML = `<span style="color:var(--danger-fg)">Gagal terhubung: ${esc(e.message)}</span>`;
+        localStorage.removeItem(GAS_URL_KEY);
+        stEl.innerHTML = `<span style="color:var(--danger-fg)">Gagal terhubung (${esc(e.message)}). Pastikan URL berakhiran <code>/exec</code> dan saat Deploy di Apps Script pilih <b>Who has access: Anyone (Siapa saja)</b>.</span>`;
       }
     };
 
