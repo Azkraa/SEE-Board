@@ -107,6 +107,7 @@ html, body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
@@ -871,6 +872,154 @@ a { color: var(--brand-blue); text-decoration: none; }
   border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.6);
   background: #fff;
 }
+
+/* Filter toggle & Calendar scroll wrapper */
+.tabs {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab { scroll-snap-align: start; }
+
+.filter-controls { display: contents; }
+.btn-filter-toggle { display: none; }
+.cal-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-lg); }
+.approval-card > div, .sketch-card > div { min-width: 0; }
+
+/* Responsive Breakpoints */
+@media (hover: none) {
+  .cal-add-btn { opacity: 0.75; background: var(--bg-subtle); }
+}
+
+@media (max-width: 1100px) {
+  .kanban-wrap {
+    grid-template-columns: repeat(5, minmax(265px, 82vw));
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .kb-col {
+    scroll-snap-align: start;
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 960px) {
+  .topbar-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .topbar-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-shell { padding: 12px 12px 64px; }
+  .topbar { padding: 14px 16px; border-radius: var(--radius-lg); margin-bottom: 12px; }
+  .topbar-deco { font-size: 96px; right: -10px; bottom: -18px; }
+  .brand-badge { width: 42px; height: 42px; border-radius: 10px; }
+  .brand-title { font-size: 17px; }
+  .brand-kicker { font-size: 10px; gap: 6px; flex-wrap: wrap; }
+  .topbar-controls { gap: 6px; }
+  .topbar-controls > .btn,
+  .topbar-controls > .auth-pill { min-height: 34px; }
+  .progress-track { min-width: 100%; }
+  .progress-meta { width: 100%; justify-content: space-between; font-size: 11px; flex-wrap: wrap; gap: 6px; }
+
+  .kb-move-btn { width: 30px; height: 30px; font-size: 15px; }
+
+  /* Timeline table -> Mobile Card List */
+  .tl-table-wrap {
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .tl-table { min-width: 0; display: block; }
+  .tl-table thead { display: none; }
+  .tl-table tbody { display: flex; flex-direction: column; gap: 10px; }
+  .tl-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    box-shadow: var(--shadow-xs);
+  }
+  .tl-table tbody tr:hover { background: var(--bg-surface); }
+  .tl-table td { border: none; padding: 0; display: block; }
+  .tl-table td:nth-child(2) { order: 1; flex: 0 0 44px; }
+  .tl-table td:nth-child(3) { order: 2; flex: 1 1 calc(100% - 58px); min-width: 0; }
+  .tl-table td:nth-child(3) span[style*="max-width:260px"] { max-width: 100% !important; white-space: normal !important; }
+  .tl-table td:nth-child(1) {
+    order: 3; flex: 1 1 100%;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    padding-top: 8px; border-top: 1px solid var(--border);
+  }
+  .tl-table td:nth-child(4) { order: 4; }
+  .tl-table td:nth-child(7) { order: 5; margin-right: auto; }
+  .tl-table td:nth-child(5) { order: 6; flex: 1 1 calc(50% - 5px); }
+  .tl-table td:nth-child(6) { order: 7; flex: 1 1 calc(50% - 5px); }
+  .tl-table td:nth-child(8) { order: 8; flex: 1 1 100%; padding-top: 2px; }
+  .tl-table td:nth-child(5) .inline-select { width: 100%; padding: 6px 10px; font-size: 12px; }
+  .tl-table td:nth-child(6) .select-ctrl { width: 100% !important; min-width: 0 !important; padding: 6px 8px !important; }
+  .tl-table td:nth-child(8) .btn { width: 100%; padding: 7px 12px; }
+}
+
+@media (max-width: 640px) {
+  .tab { padding: 7px 11px; font-size: 12.5px; gap: 5px; }
+  .filter-bar { padding: 8px 10px; gap: 8px; }
+  .search-wrap { min-width: 0; flex: 1 1 auto; }
+  .btn-filter-toggle { display: inline-flex; min-height: 36px; }
+  .filter-controls { display: none; }
+  .filter-bar.filters-open .filter-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+  .filter-controls .select-ctrl { width: 100%; min-width: 0; }
+  .filter-controls .filter-chip { justify-content: center; }
+  .filter-controls #btnResetFilter { grid-column: 1 / -1; justify-content: center; }
+
+  .search-input, .input-ctrl, .textarea-ctrl { font-size: 16px; }
+
+  .kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpi-card { padding: 12px; }
+  .kpi-val { font-size: 22px; }
+  .panel { padding: 13px; }
+  .panel-title { flex-wrap: wrap; }
+  .phase-head { flex-wrap: wrap; gap: 4px; }
+  .mini-item { flex-wrap: wrap; gap: 6px; }
+
+  .cal-grid { min-width: 620px; }
+  .cal-header h2 { min-width: 130px !important; font-size: 15px !important; }
+
+  .sketch-card { flex-direction: column; padding: 14px; gap: 14px; }
+  .sketch-card > div:last-child { min-width: 0 !important; width: 100%; }
+  .caption-box { flex-wrap: wrap; }
+  .approval-card { padding: 13px; gap: 14px; }
+  .ig-phone { padding: 12px; }
+
+  .drawer-head, .drawer-body, .drawer-foot { padding: 12px 14px; }
+  .drawer-foot { flex-wrap: wrap; }
+  .modal { width: calc(100vw - 16px); max-height: 92dvh; border-radius: 14px; }
+  .lightbox { padding: 12px; }
+  .lightbox img { max-width: 96vw; max-height: 74dvh; }
+  .toast { left: 12px; right: 12px; bottom: 12px; justify-content: center; text-align: center; }
+}
+
+@media (max-width: 400px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .topbar-controls > .btn-gold { flex: 1 1 100%; }
+}
 </style>
 </head>
 <body>
@@ -954,31 +1103,36 @@ a { color: var(--brand-blue); text-decoration: none; }
       <i class="ti ti-search" aria-hidden="true"></i>
       <input type="text" class="search-input" id="fSearch" placeholder="Cari judul, ide visual, atau caption... (tekan /)">
     </div>
-    <select class="select-ctrl" id="fPhase" aria-label="Filter fase">
-      <option value="all">Semua Fase</option>
-    </select>
-    <select class="select-ctrl" id="fFormat" aria-label="Filter format">
-      <option value="all">Semua Format</option>
-      <option value="Feed">Feed (4:5)</option>
-      <option value="Carousel">Carousel (4:5)</option>
-      <option value="Reels">Reels (9:16)</option>
-      <option value="Story">Story (9:16)</option>
-    </select>
-    <select class="select-ctrl" id="fStatus" aria-label="Filter status">
-      <option value="all">Semua Status</option>
-    </select>
-    <select class="select-ctrl" id="fApproval" aria-label="Filter approval">
-      <option value="all">Semua Approval</option>
-      <option value="pending">Menunggu Approval</option>
-      <option value="approved">Disetujui Eric</option>
-      <option value="revision">Perlu Revisi</option>
-      <option value="none">Belum Diajukan</option>
-    </select>
-    <select class="select-ctrl" id="fPic" aria-label="Filter PIC">
-      <option value="all">Semua PIC</option>
-    </select>
-    <button class="filter-chip" id="fOverdue"><i class="ti ti-alert-triangle"></i>Terlambat (<span id="overdueCount">0</span>)</button>
-    <button class="btn btn-sm" id="btnResetFilter" style="display:none"><i class="ti ti-x"></i>Reset</button>
+    <button type="button" class="btn btn-sm btn-filter-toggle" id="btnToggleFilters">
+      <i class="ti ti-adjustments-horizontal"></i><span id="filterToggleLbl">Filter</span>
+    </button>
+    <div class="filter-controls" id="filterControls">
+      <select class="select-ctrl" id="fPhase" aria-label="Filter fase">
+        <option value="all">Semua Fase</option>
+      </select>
+      <select class="select-ctrl" id="fFormat" aria-label="Filter format">
+        <option value="all">Semua Format</option>
+        <option value="Feed">Feed (4:5)</option>
+        <option value="Carousel">Carousel (4:5)</option>
+        <option value="Reels">Reels (9:16)</option>
+        <option value="Story">Story (9:16)</option>
+      </select>
+      <select class="select-ctrl" id="fStatus" aria-label="Filter status">
+        <option value="all">Semua Status</option>
+      </select>
+      <select class="select-ctrl" id="fApproval" aria-label="Filter approval">
+        <option value="all">Semua Approval</option>
+        <option value="pending">Menunggu Approval</option>
+        <option value="approved">Disetujui Eric</option>
+        <option value="revision">Perlu Revisi</option>
+        <option value="none">Belum Diajukan</option>
+      </select>
+      <select class="select-ctrl" id="fPic" aria-label="Filter PIC">
+        <option value="all">Semua PIC</option>
+      </select>
+      <button class="filter-chip" id="fOverdue"><i class="ti ti-alert-triangle"></i>Terlambat (<span id="overdueCount">0</span>)</button>
+      <button class="btn btn-sm" id="btnResetFilter" style="display:none"><i class="ti ti-x"></i>Reset</button>
+    </div>
   </div>
 
   <!-- VIEW CONTAINER -->
@@ -1739,6 +1893,9 @@ a { color: var(--brand-blue); text-decoration: none; }
     document.getElementById('fOverdue').classList.toggle('active', filters.overdue);
     document.getElementById('btnResetFilter').style.display = hasActiveFilter() ? 'inline-flex' : 'none';
     document.getElementById('filterBar').style.display = (activeTab === 'dashboard' || activeTab === 'brand') ? 'none' : 'flex';
+    const activeFilterCnt = ['phase','format','status','approval','pic'].filter(k => filters[k] !== 'all').length + (filters.overdue ? 1 : 0);
+    const ftLbl = document.getElementById('filterToggleLbl');
+    if (ftLbl) ftLbl.textContent = activeFilterCnt ? `Filter (${activeFilterCnt})` : 'Filter';
   }
 
   // Status & PIC quick mutations
@@ -2478,9 +2635,11 @@ a { color: var(--brand-blue); text-decoration: none; }
             <button class="btn btn-sm" data-jump="2027-0">Jan 2027</button>
           </div>
         </div>
-        <div class="cal-grid">
-          ${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d => `<div class="cal-dow">${d}</div>`).join('')}
-          ${cellsHtml}
+        <div class="cal-scroll">
+          <div class="cal-grid">
+            ${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d => `<div class="cal-dow">${d}</div>`).join('')}
+            ${cellsHtml}
+          </div>
         </div>
       </div>
     `;
@@ -3777,6 +3936,9 @@ a { color: var(--brand-blue); text-decoration: none; }
     applyTheme();
   };
 
+  document.getElementById('btnToggleFilters').onclick = () => {
+    document.getElementById('filterBar').classList.toggle('filters-open');
+  };
   document.getElementById('fSearch').oninput = e => { filters.q = e.target.value; render(); };
   document.getElementById('fPhase').onchange = e => { filters.phase = e.target.value; render(); };
   document.getElementById('fFormat').onchange = e => { filters.format = e.target.value; render(); };
