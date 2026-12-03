@@ -1054,6 +1054,9 @@ a { color: var(--brand-blue); text-decoration: none; }
   const AUTH_USER_KEY = 'see27_auth_user';
   const APPROVER_NAME = 'Eric Sanjaya';
   const DEFAULT_GAS_URL = '';
+  const LOCKED_STATUSES = ['ready', 'published']; // butuh approval Eric
+  const PIC_WARNING_DAYS = 7;
+  const LOCKED_MSG = 'Status ini terkunci sampai desain disetujui Eric Sanjaya.';
 
   const APPROVAL_META = {
     none: { label: 'Belum Diajukan', cls: 'ap-none', icon: 'ti-clock-pause' },
@@ -1214,18 +1217,20 @@ a { color: var(--brand-blue); text-decoration: none; }
       eventDate: '2027-01-14',
       theme: 'light',
       team: DEFAULT_TEAM.map(m => ({ ...m })),
-      items
+      items: items.map(normalizeItem)
     };
   }
 
   function normalizeItem(it) {
+    const approval = it.approvalStatus || (it.status === 'published' ? 'approved' : 'none');
     return {
       ...it,
+      status: it.status === 'ready' && approval !== 'approved' ? 'review' : it.status,
       slides: Array.isArray(it.slides) ? it.slides : [],
       subtasks: Array.isArray(it.subtasks) ? it.subtasks : DEFAULT_SUBTASKS.map(t => ({ text: t, done: false })),
       comments: Array.isArray(it.comments) ? it.comments : [],
       designs: Array.isArray(it.designs) ? it.designs : [],
-      approvalStatus: it.approvalStatus || (it.status === 'published' ? 'approved' : 'none'),
+      approvalStatus: approval,
       approvalBy: it.approvalBy || '',
       approvalAt: it.approvalAt || '',
       approvalNote: it.approvalNote || ''
@@ -1285,6 +1290,23 @@ a { color: var(--brand-blue); text-decoration: none; }
     return !!a && a.role === 'approver' && a.name === APPROVER_NAME;
   }
 
+  // Menu Server / Sync: hanya Eric. #admin dipakai untuk setup awal, sebelum bisa login.
+  // Ini hanya menyembunyikan tampilan; pengamanan sebenarnya ada di Code.gs dan token GitHub.
+  function canManageServer() {
+    return isApprover() || location.hash === '#admin';
+  }
+
+  function canUseStatus(item, status) {
+    return !LOCKED_STATUSES.includes(status) || item.approvalStatus === 'approved' || item.status === status;
+  }
+
+  function statusOptions(item) {
+    return STATUSES.map(s => {
+      const locked = !canUseStatus(item, s.id);
+      return `<option value="${s.id}" ${s.id === item.status ? 'selected' : ''} ${locked ? 'disabled' : ''}>${esc(s.label)}${locked ? ' (butuh approval)' : ''}</option>`;
+    }).join('');
+  }
+
   function requireAuth(msg = 'Silakan login terlebih dahulu untuk menyimpan perubahan.') {
     if (!getGasUrl()) return true;
     if (isLoggedIn()) return true;
@@ -1339,7 +1361,10 @@ a { color: var(--brand-blue); text-decoration: none; }
     if (!getGasUrl() || !isLoggedIn()) return;
     try {
       const res = await gasPost({ action: 'upsertItem', item });
-      if (!res.ok) showToast(res.error || 'Gagal sinkron ke Google Sheets');
+      if (!res.ok) {
+        await syncFromServer(false);
+        showToast(res.error || 'Gagal sinkron ke Google Sheets');
+      }
     } catch (e) {
       showToast('Gagal koneksi ke server: ' + e.message);
     }
@@ -1410,7 +1435,11 @@ a { color: var(--brand-blue); text-decoration: none; }
         else if (remoteRev && lastRev && remoteRev !== lastRev) showToast('Data tim terbaru disinkronkan dari web!');
         return true;
       } else if (remoteRev && remoteRev !== lastRev) {
-        showToast('Ada update baru di web. Buka Server / Sync untuk muat ulang.');
+        if (canManageServer()) {
+          showToast('Ada update baru di web. Buka Server / Sync untuk muat ulang.');
+        } else if (confirm('Ada update baru di web. Muat sekarang? Perubahan lokal di perangkat ini akan diganti.')) {
+          return await syncFromServer(true);
+        }
       }
     } catch {}
     return false;
@@ -1660,6 +1689,8 @@ a { color: var(--brand-blue); text-decoration: none; }
   }
 
   function updateAuthUI() {
+    const btnData = document.getElementById('btnDataModal');
+    if (btnData) btnData.style.display = canManageServer() ? '' : 'none';
     const btn = document.getElementById('btnAuth');
     const lbl = document.getElementById('authLabel');
     if (!btn || !lbl) return;
@@ -1715,6 +1746,11 @@ a { color: var(--brand-blue); text-decoration: none; }
     if (!requireAuth()) return;
     const it = state.items.find(x => x.id === id);
     if (!it) return;
+    if (!canUseStatus(it, newStatus)) {
+      render();
+      showToast(LOCKED_MSG);
+      return;
+    }
     it.status = newStatus;
     if (newStatus === 'published') it.subtasks.forEach(s => s.done = true);
     saveState();
@@ -1851,8 +1887,11 @@ a { color: var(--brand-blue); text-decoration: none; }
           uploadedBy: uploader + ' (Lokal)',
           uploadedAt: new Date().toISOString()
         });
-        if (it.approvalStatus !== 'approved') {
+        // File baru wajib disetujui ulang, kecuali konten yang sudah terbit & disetujui
+        if (!(it.status === 'published' && it.approvalStatus === 'approved')) {
           it.approvalStatus = 'pending';
+          it.approvalBy = '';
+          it.approvalAt = '';
           if (it.status !== 'published') it.status = 'review';
         }
       }
@@ -1876,7 +1915,10 @@ a { color: var(--brand-blue); text-decoration: none; }
       saveState(false);
     } else {
       it.designs = it.designs.filter(d => d.id !== designId && d.fileId !== designId);
-      if (it.designs.length === 0 && it.approvalStatus === 'pending') it.approvalStatus = 'none';
+      if (it.designs.length === 0 && it.status !== 'published' && (it.approvalStatus === 'pending' || (it.approvalStatus === 'approved' && !it.assetLink))) {
+        it.approvalStatus = 'none';
+        if (it.status === 'ready') it.status = 'review';
+      }
       saveState();
     }
     render();
@@ -1945,11 +1987,23 @@ a { color: var(--brand-blue); text-decoration: none; }
     return { dn, tot };
   }
 
+  function needsPic(item) {
+    if (item.status === 'published' || getMember(item.pic)) return false;
+    return Math.round((itemDate(item.h) - todayMidnight()) / 86400000) <= PIC_WARNING_DAYS;
+  }
+
+  function isNotSubmitted(item) {
+    return item.status !== 'published' && (item.approvalStatus || 'none') === 'none' &&
+      (['design', 'review'].includes(item.status) || isOverdue(item));
+  }
+
   function deadlineBadge(item) {
     if (item.status === 'published') return '';
-    if (isOverdue(item)) return '<span class="pill pill-danger"><i class="ti ti-alert-circle"></i>Terlambat</span>';
-    if (isToday(item)) return '<span class="pill pill-warning"><i class="ti ti-flame"></i>Hari Ini</span>';
-    return '';
+    let html = '';
+    if (isOverdue(item)) html = '<span class="pill pill-danger"><i class="ti ti-alert-circle"></i>Terlambat</span>';
+    else if (isToday(item)) html = '<span class="pill pill-warning"><i class="ti ti-flame"></i>Hari Ini</span>';
+    if (needsPic(item)) html += '<span class="pill pill-danger"><i class="ti ti-user-exclamation"></i>Belum ada PIC</span>';
+    return html;
   }
 
   function avatarBadge(picId, showName = true) {
@@ -1970,6 +2024,24 @@ a { color: var(--brand-blue); text-decoration: none; }
     const readyCnt = items.filter(i => i.status === 'ready' || i.status === 'review').length;
     const pendingApList = items.filter(i => i.approvalStatus === 'pending').sort((a, b) => b.h - a.h);
     const approvedCnt = items.filter(i => i.approvalStatus === 'approved').length;
+    const notSubmittedList = items.filter(isNotSubmitted).sort((a, b) => b.h - a.h);
+    const revisionList = items.filter(i => i.approvalStatus === 'revision').sort((a, b) => b.h - a.h);
+    const noPicList = items.filter(needsPic).sort((a, b) => b.h - a.h);
+    const queueRow = (it, extra) => `
+      <div class="mini-item" data-open="${it.id}">
+        <span class="pill pill-mono pill-neutral">${hLabel(it.h)}</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.title)}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${it.designs.length} file desain &bull; ${fmtDateShort(itemDate(it.h))}</div>
+        </div>
+        ${extra}
+      </div>
+    `;
+    const queueSection = (label, list, extraFn) => `
+      <div class="sec-lbl">${label} (${list.length})</div>
+      ${list.length ? list.slice(0, 5).map(it => queueRow(it, extraFn(it))).join('') : '<div style="font-size:13px;color:var(--text-muted)">Tidak ada.</div>'}
+      ${list.length > 5 ? `<div style="font-size:11px;color:var(--text-muted);margin-top:4px">dan ${list.length - 5} lainnya</div>` : ''}
+    `;
     const overdueList = items.filter(isOverdue).sort((a, b) => b.h - a.h);
     const todayMs = todayMidnight().getTime();
     const upcoming = items
@@ -1979,6 +2051,13 @@ a { color: var(--brand-blue); text-decoration: none; }
     const nextUp = items.filter(i => i.status !== 'published').sort((a, b) => b.h - a.h)[0];
 
     root.innerHTML = `
+      ${noPicList.length ? `
+      <div class="panel" style="margin-bottom:14px;border-color:#DC2626">
+        <div class="panel-title">
+          <span><i class="ti ti-user-exclamation" style="color:#DC2626;margin-right:6px"></i>${noPicList.length} konten belum punya PIC (tayang &le; ${PIC_WARNING_DAYS} hari atau sudah lewat)</span>
+        </div>
+        ${noPicList.map(it => queueRow(it, deadlineBadge(it))).join('')}
+      </div>` : ''}
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-label"><span>Konten Terbit</span><i class="ti ti-circle-check" style="color:#059669;font-size:18px"></i></div>
@@ -1988,7 +2067,7 @@ a { color: var(--brand-blue); text-decoration: none; }
         <div class="kpi-card clickable" id="kpiApproval">
           <div class="kpi-label"><span>Menunggu Approval Eric</span><i class="ti ti-rosette-discount-check" style="color:#D97706;font-size:18px"></i></div>
           <div class="kpi-val" style="color:${pendingApList.length ? '#D97706' : 'inherit'}">${pendingApList.length}</div>
-          <div class="kpi-sub">${pendingApList.length ? 'Klik untuk buka antrean Desain & Approval' : 'Tidak ada antrean approval'}</div>
+          <div class="kpi-sub">${notSubmittedList.length} konten belum diajukan</div>
         </div>
         <div class="kpi-card clickable" id="kpiOverdue">
           <div class="kpi-label"><span>Terlambat / Lewat Jadwal</span><i class="ti ti-alert-triangle" style="color:${overdueList.length ? '#DC2626' : '#64748B'};font-size:18px"></i></div>
@@ -2084,36 +2163,9 @@ a { color: var(--brand-blue); text-decoration: none; }
             <span><i class="ti ti-rosette-discount-check" style="color:#D97706;margin-right:6px"></i>Antrean Approval Eric Sanjaya</span>
             <button class="btn btn-sm" id="dashGoApproval">Buka Approval</button>
           </div>
-          ${(() => {
-            if (!pendingApList.length) {
-              const fallback = items.filter(i => i.status === 'review' || i.status === 'ready' || isOverdue(i)).sort((a, b) => b.h - a.h).slice(0, 5);
-              if (!fallback.length) return '<div style="font-size:13px;color:var(--text-muted)">Belum ada desain yang menunggu approval Eric Sanjaya.</div>';
-              return fallback.map(it => {
-                const st = getStatus(it.status);
-                return `
-                  <div class="mini-item" data-open="${it.id}">
-                    <span class="pill pill-mono pill-neutral">${hLabel(it.h)}</span>
-                    <div style="flex:1;min-width:0">
-                      <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.title)}</div>
-                      <div style="font-size:11px;color:var(--text-muted)">${fmtDateShort(itemDate(it.h))} &bull; ${it.format}</div>
-                    </div>
-                    ${deadlineBadge(it)}
-                    <span class="pill ${st.cls}">${esc(st.label)}</span>
-                  </div>
-                `;
-              }).join('');
-            }
-            return pendingApList.slice(0, 6).map(it => `
-              <div class="mini-item" data-open="${it.id}">
-                <span class="pill pill-mono pill-neutral">${hLabel(it.h)}</span>
-                <div style="flex:1;min-width:0">
-                  <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.title)}</div>
-                  <div style="font-size:11px;color:var(--text-muted)">${it.designs.length} file desain &bull; ${fmtDateShort(itemDate(it.h))}</div>
-                </div>
-                ${approvalBadge(it)}
-              </div>
-            `).join('');
-          })()}
+          ${queueSection('Menunggu approval', pendingApList, it => approvalBadge(it))}
+          ${revisionList.length ? queueSection('Perlu revisi', revisionList, it => approvalBadge(it)) : ''}
+          ${queueSection('Belum diajukan', notSubmittedList, it => deadlineBadge(it) + `<span class="pill ${getStatus(it.status).cls}">${esc(getStatus(it.status).label)}</span>`)}
         </div>
       </div>
     `;
@@ -2156,7 +2208,7 @@ a { color: var(--brand-blue); text-decoration: none; }
                   <span>${esc(st.label)}</span>
                   <span class="pill pill-neutral pill-mono">${colItems.length}</span>
                 </div>
-                <button class="btn btn-sm btn-icon" data-add-status="${st.id}" title="Tambah di ${esc(st.label)}" style="width:26px;height:26px"><i class="ti ti-plus"></i></button>
+                ${LOCKED_STATUSES.includes(st.id) ? '' : `<button class="btn btn-sm btn-icon" data-add-status="${st.id}" title="Tambah di ${esc(st.label)}" style="width:26px;height:26px"><i class="ti ti-plus"></i></button>`}
               </div>
               ${colItems.length ? colItems.map(it => {
                 const ph = getPhase(it.phase);
@@ -2319,7 +2371,7 @@ a { color: var(--brand-blue); text-decoration: none; }
                       </td>
                       <td>
                         <select class="inline-select ${st.cls}" data-inline-status="${it.id}">
-                          ${STATUSES.map(s => `<option value="${s.id}" ${s.id === it.status ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
+                          ${statusOptions(it)}
                         </select>
                       </td>
                       <td>
@@ -2565,6 +2617,7 @@ a { color: var(--brand-blue); text-decoration: none; }
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span class="pill ap-none">Belum diajukan: ${state.items.filter(isNotSubmitted).length}</span>
           <span class="pill ap-pending">Menunggu: ${pendingCnt}</span>
           <span class="pill ap-revision">Revisi: ${revCnt}</span>
           <span class="pill ap-approved">Disetujui: ${approvedCnt}</span>
@@ -2832,7 +2885,7 @@ a { color: var(--brand-blue); text-decoration: none; }
             <div class="field">
               <label>Status Produksi</label>
               <select class="select-ctrl" style="width:100%" id="edStatus">
-                ${STATUSES.map(s => `<option value="${s.id}" ${s.id === it.status ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
+                ${statusOptions(it)}
               </select>
             </div>
             <div class="field">
@@ -3064,8 +3117,22 @@ a { color: var(--brand-blue); text-decoration: none; }
     if (!requireAuth()) return;
     const it = state.items.find(x => x.id === currentDrawerId);
     if (!it) return;
+    let newStatus = document.getElementById('edStatus').value;
+    const newAsset = document.getElementById('edAsset').value.trim();
+    const resetApproval = !isApprover() && it.status !== 'published' && it.approvalStatus === 'approved' && newAsset !== (it.assetLink || '');
+    if (resetApproval) {
+      if (LOCKED_STATUSES.includes(newStatus)) newStatus = 'review';
+    } else if (!canUseStatus(it, newStatus)) {
+      showToast(LOCKED_MSG);
+      return;
+    }
+    if (resetApproval) {
+      it.approvalStatus = 'none';
+      it.approvalBy = '';
+      it.approvalAt = '';
+    }
     it.title = document.getElementById('edTitle').value.trim() || it.title;
-    it.status = document.getElementById('edStatus').value;
+    it.status = newStatus;
     it.pic = document.getElementById('edPic').value;
     it.phase = Number(document.getElementById('edPhase').value);
     it.h = Number(document.getElementById('edH').value);
@@ -3076,14 +3143,14 @@ a { color: var(--brand-blue); text-decoration: none; }
     it.slides = document.getElementById('edSlides').value.split('\n').map(s => s.trim()).filter(Boolean);
     it.notes = document.getElementById('edNotes').value;
     it.caption = document.getElementById('edCaption').value;
-    it.assetLink = document.getElementById('edAsset').value.trim();
+    it.assetLink = newAsset;
     if (it.status === 'published') it.subtasks.forEach(s => s.done = true);
 
     saveState();
     await pushGasItem(it);
     closeDrawer();
     render();
-    showToast('Perubahan konten disimpan!');
+    showToast(resetApproval ? 'Disimpan. Link berubah, jadi perlu approval ulang.' : 'Perubahan konten disimpan!');
   }
 
   // ==================== MODALS ====================
@@ -3142,7 +3209,7 @@ a { color: var(--brand-blue); text-decoration: none; }
           <div class="field">
             <label>Status Awal</label>
             <select class="select-ctrl" style="width:100%" id="newStatus">
-              ${STATUSES.map(s => `<option value="${s.id}" ${s.id === stVal ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
+              ${STATUSES.filter(s => !LOCKED_STATUSES.includes(s.id)).map(s => `<option value="${s.id}" ${s.id === stVal ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
             </select>
           </div>
           <div class="field">
@@ -3196,11 +3263,11 @@ a { color: var(--brand-blue); text-decoration: none; }
         slides: [],
         caption: document.getElementById('newCaption').value.trim() || title,
         assetLink: '',
-        subtasks: DEFAULT_SUBTASKS.map(t => ({ text: t, done: newSt === 'published' })),
+        subtasks: DEFAULT_SUBTASKS.map(t => ({ text: t, done: false })),
         comments: [],
         designs: [],
-        approvalStatus: newSt === 'published' ? 'approved' : 'none',
-        approvalBy: newSt === 'published' ? APPROVER_NAME : '',
+        approvalStatus: 'none',
+        approvalBy: '',
         approvalAt: '',
         approvalNote: ''
       };
@@ -3319,7 +3386,8 @@ a { color: var(--brand-blue); text-decoration: none; }
       }
       closeModal();
       render();
-      openDataModal(true);
+      if (canManageServer()) openDataModal(true);
+      else showToast('Tersimpan di perangkat ini. Publish hanya bisa dilakukan Eric Sanjaya.');
     };
   }
 
@@ -3335,7 +3403,7 @@ a { color: var(--brand-blue); text-decoration: none; }
             <b>Server Google Apps Script belum terhubung.</b><br>
             Agar autentikasi <b>Eric Sanjaya</b>, upload Google Drive, dan status approval aktif secara aman untuk semua perangkat tim, hubungkan URL Web App Google Apps Script terlebih dahulu di menu <b>Server / Sync</b>.
           </div>
-          <button class="btn btn-primary btn-sm" id="lgGoSetup"><i class="ti ti-plug-connected"></i>Buka Pengaturan Server / Sync</button>
+          ${canManageServer() ? '<button class="btn btn-primary btn-sm" id="lgGoSetup"><i class="ti ti-plug-connected"></i>Buka Pengaturan Server / Sync</button>' : '<div style="font-size:13px">Hubungi Eric Sanjaya untuk menghubungkan server.</div>'}
         `;
       }
       if (auth) {
@@ -3440,6 +3508,10 @@ a { color: var(--brand-blue); text-decoration: none; }
   }
 
   function openDataModal(focusToken = false) {
+    if (!canManageServer()) {
+      showToast('Menu Server / Sync hanya untuk Eric Sanjaya.');
+      return;
+    }
     const savedToken = localStorage.getItem(GH_TOKEN_KEY) || '';
     const savedGasUrl = getGasUrl();
     const lastRev = state.updatedAt ? new Date(state.updatedAt).toLocaleString('id-ID') : 'Belum tersinkron';
@@ -3652,6 +3724,12 @@ a { color: var(--brand-blue); text-decoration: none; }
       review.forEach(i => lines.push(`- [${hLabel(i.h)}] ${i.title} (PIC: ${(getMember(i.pic)||{}).name || '-'})`));
       lines.push('');
     }
+    const noPic = state.items.filter(needsPic);
+    if (noPic.length) {
+      lines.push(`*Belum Ada PIC, Segera Tentukan (${noPic.length}):*`);
+      noPic.forEach(i => lines.push(`- [${hLabel(i.h)} - ${fmtDateShort(itemDate(i.h))}] ${i.title}`));
+      lines.push('');
+    }
     if (late.length) {
       lines.push(`*Perlu Dikejar / Lewat Jadwal (${late.length}):*`);
       late.forEach(i => lines.push(`- [${hLabel(i.h)} - ${fmtDateShort(itemDate(i.h))}] ${i.title} (${getStatus(i.status).label})`));
@@ -3776,6 +3854,8 @@ a { color: var(--brand-blue); text-decoration: none; }
       document.getElementById('fSearch').focus();
     }
   });
+
+  window.addEventListener('hashchange', updateAuthUI);
 
   applyTheme();
   render();

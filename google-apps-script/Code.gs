@@ -21,6 +21,7 @@ const APPROVER_NAME = 'Eric Sanjaya';
 const SHEET_CONFIG = 'Config';
 const SHEET_CONTENTS = 'Contents';
 const DRIVE_ROOT_NAME = 'SEE-Board 2027 - Desain Final';
+const LOCKED_STATUSES = ['ready', 'published']; // butuh approval
 
 const CONTENT_HEADERS = [
   'id', 'phase', 'h', 'format', 'title', 'notes', 'status', 'pic', 'priority',
@@ -94,6 +95,11 @@ function doPost(e) {
       return jsonOut_({ ok: false, code: 401, error: 'Silakan login terlebih dahulu.' });
     }
 
+    // Aksi yang menimpa seluruh data: khusus approver
+    if ((action === 'bootstrapSeed' || action === 'bulkUpdateItems') && !isApproverSession_(session)) {
+      return jsonOut_({ ok: false, code: 403, error: 'Akses ditolak: hanya Eric Sanjaya yang dapat menimpa seluruh data.' });
+    }
+
     if (action === 'bootstrapSeed') {
       const current = readBoardData_();
       if (current.items.length === 0 && req.data) {
@@ -115,7 +121,7 @@ function doPost(e) {
     }
 
     if (action === 'upsertItem') {
-      upsertItemRow_(req.item);
+      upsertItemRow_(guardItem_(req.item, session));
       touchUpdatedAt_();
       return jsonOut_({ ok: true, data: readBoardData_() });
     }
@@ -157,7 +163,7 @@ function doPost(e) {
 
     // KHUSUS ERIC SANJAYA (Server-side enforcement!)
     if (action === 'approveDesign') {
-      if (session.role !== 'approver' || session.name !== APPROVER_NAME) {
+      if (!isApproverSession_(session)) {
         return jsonOut_({ ok: false, code: 403, error: 'Akses ditolak: Approval hanya dapat dilakukan oleh Eric Sanjaya.' });
       }
       const decision = req.decision === 'approved' ? 'approved' : 'revision';
@@ -202,7 +208,10 @@ function handleLogin_(req) {
 
   // Team login
   const expectedPin = props.getProperty('TEAM_PIN_HASH');
-  if (expectedPin && sha256_(password) !== expectedPin) {
+  if (!expectedPin) {
+    return { ok: false, error: 'Server belum disetup: jalankan fungsi setupAwal() di Apps Script.' };
+  }
+  if (sha256_(password) !== expectedPin) {
     return { ok: false, error: 'PIN Tim salah.' };
   }
   const memberName = String(req.memberName || 'Anggota Tim').trim() || 'Anggota Tim';
@@ -213,6 +222,41 @@ function handleLogin_(req) {
   const sess = { name: memberName, role: 'team', loginAt: new Date().toISOString() };
   CacheService.getScriptCache().put('sess_' + token, JSON.stringify(sess), 21600);
   return { ok: true, token, session: sess };
+}
+
+function isApproverSession_(session) {
+  return !!session && session.role === 'approver' && session.name === APPROVER_NAME;
+}
+
+/**
+ * Menyaring item kiriman browser: kolom approval & daftar desain tidak bisa diubah
+ * lewat upsert, dan status "Siap Posting" / "Sudah Terbit" butuh approval.
+ */
+function guardItem_(incoming, session) {
+  if (!incoming || !Number(incoming.id)) throw new Error('Data konten tidak valid');
+  const existing = readBoardData_().items.find(x => x.id === Number(incoming.id)) || null;
+  const item = Object.assign({}, incoming);
+  item.approvalStatus = existing ? existing.approvalStatus : 'none';
+  item.approvalBy = existing ? existing.approvalBy : '';
+  item.approvalAt = existing ? existing.approvalAt : '';
+  item.approvalNote = existing ? existing.approvalNote : '';
+  item.designs = existing ? existing.designs : [];
+
+  const resetApproval = !!existing && !isApproverSession_(session) &&
+    existing.status !== 'published' && existing.approvalStatus === 'approved' &&
+    String(item.assetLink || '') !== existing.assetLink;
+  if (resetApproval) {
+    item.approvalStatus = 'none';
+    item.approvalBy = '';
+    item.approvalAt = '';
+    if (LOCKED_STATUSES.indexOf(item.status) !== -1) item.status = 'review';
+  }
+
+  if (LOCKED_STATUSES.indexOf(item.status) !== -1 && item.approvalStatus !== 'approved' &&
+      !(existing && existing.status === item.status)) {
+    throw new Error('Status ini terkunci sampai desain disetujui ' + APPROVER_NAME + '.');
+  }
+  return item;
 }
 
 function getSession_(token) {
@@ -450,8 +494,11 @@ function appendDesignToItem_(itemId, design) {
   if (!it) throw new Error('Konten tidak ditemukan');
   it.designs = it.designs || [];
   it.designs.push(design);
-  if (it.approvalStatus !== 'approved') {
+  // File baru wajib disetujui ulang, kecuali konten yang sudah terbit & disetujui
+  if (!(it.status === 'published' && it.approvalStatus === 'approved')) {
     it.approvalStatus = 'pending';
+    it.approvalBy = '';
+    it.approvalAt = '';
     if (it.status !== 'published') it.status = 'review';
   }
   upsertItemRow_(it);
@@ -464,8 +511,10 @@ function removeDesignFromItem_(itemId, targetId) {
   const it = data.items.find(x => x.id === itemId);
   if (!it) throw new Error('Konten tidak ditemukan');
   it.designs = (it.designs || []).filter(d => d.id !== targetId && d.fileId !== targetId);
-  if (it.designs.length === 0 && it.approvalStatus === 'pending') {
+  if (it.designs.length === 0 && it.status !== 'published' &&
+      (it.approvalStatus === 'pending' || (it.approvalStatus === 'approved' && !it.assetLink))) {
     it.approvalStatus = 'none';
+    if (it.status === 'ready') it.status = 'review';
   }
   upsertItemRow_(it);
   touchUpdatedAt_();
